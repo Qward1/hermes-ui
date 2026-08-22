@@ -7,10 +7,16 @@ export const metadata: Metadata = {
   description: "Список и доска задач: сроки, приоритеты, исполнители и работа агентов.",
 }
 
-export default function Page() {
+export default async function Page({
+  searchParams,
+}: {
+  searchParams: Promise<{ task?: string }>
+}) {
+  const { task } = await searchParams
+
   return (
     <AppShell>
-      <TasksPage />
+      <TasksPage linkedTaskId={task} />
     </AppShell>
   )
 }

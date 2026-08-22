@@ -26,7 +26,7 @@ export const primaryNav: NavItem[] = [
   { id: "chats", label: "Чаты", icon: MessageSquare, href: "/chats" },
   { id: "projects", label: "Проекты", icon: FolderKanban, href: "/projects" },
   { id: "tasks", label: "Задачи", icon: ListChecks, badge: String(taskCounts.active), href: "/tasks" },
-  { id: "codex", label: "Codex", icon: Terminal },
+  { id: "codex", label: "Codex", icon: Terminal, href: "/codex" },
   { id: "memory", label: "Память", icon: Brain },
   { id: "automations", label: "Автоматизации", icon: Zap },
 ]

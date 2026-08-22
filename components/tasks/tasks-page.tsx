@@ -27,13 +27,15 @@ function groupByDue(list: Task[]) {
     .filter((group) => group.items.length > 0)
 }
 
-export function TasksPage() {
+export function TasksPage({ linkedTaskId }: { linkedTaskId?: string }) {
   const [allTasks, setAllTasks] = useState<Task[]>(initialTasks)
   const [view, setView] = useState<TaskView>("list")
   const [query, setQuery] = useState("")
   const [filters, setFilters] = useState<TaskFilters>(emptyFilters)
   const [filtersOpen, setFiltersOpen] = useState(false)
-  const [selectedId, setSelectedId] = useState<string | null>(null)
+  const [selectedId, setSelectedId] = useState<string | null>(() =>
+    linkedTaskId && initialTasks.some((task) => task.id === linkedTaskId) ? linkedTaskId : null,
+  )
   const [draggingId, setDraggingId] = useState<string | null>(null)
 
   const filtered = useMemo(() => {
