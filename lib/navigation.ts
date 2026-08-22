@@ -1,5 +1,6 @@
 import {
   Activity,
+  Bot,
   Brain,
   CalendarDays,
   FolderKanban,
@@ -26,6 +27,7 @@ export const primaryNav: NavItem[] = [
   { id: "chats", label: "Чаты", icon: MessageSquare, href: "/chats" },
   { id: "projects", label: "Проекты", icon: FolderKanban, href: "/projects" },
   { id: "tasks", label: "Задачи", icon: ListChecks, badge: String(taskCounts.active), href: "/tasks" },
+  { id: "agents", label: "Агенты", icon: Bot, href: "/agents" },
   { id: "codex", label: "Codex", icon: Terminal, href: "/codex" },
   { id: "memory", label: "Память", icon: Brain, href: "/memory" },
   { id: "automations", label: "Автоматизации", icon: Zap, href: "/automations" },

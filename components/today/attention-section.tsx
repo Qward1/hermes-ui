@@ -20,7 +20,7 @@ export function AttentionSection() {
 
                   {/* Meta wraps under the copy on narrow screens; no separators to dangle. */}
                   <span className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 sm:hidden">
-                    <ProjectTag name={item.project} className="text-[11px]" />
+                    <ProjectTag name={item.project} className="text-[0.6875rem]" />
                     {item.due ? (
                       <Tag tone={item.overdue ? "danger" : "neutral"} filled={item.overdue}>
                         {item.due}
@@ -31,7 +31,7 @@ export function AttentionSection() {
                 </span>
 
                 <span className="hidden shrink-0 items-center gap-3.5 sm:flex">
-                  <ProjectTag name={item.project} className="text-[11px]" />
+                  <ProjectTag name={item.project} className="text-[0.6875rem]" />
                   <PriorityTag priority={item.priority} />
                   {item.due ? (
                     <Tag tone={item.overdue ? "danger" : "neutral"} filled={item.overdue}>

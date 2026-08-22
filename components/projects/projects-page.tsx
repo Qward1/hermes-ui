@@ -22,11 +22,11 @@ export function ProjectsPage() {
   }, [query, filter])
 
   return (
-    <div className="mx-auto w-full max-w-[1180px] px-3 py-6 md:px-7 md:py-8">
+    <div className="mx-auto w-full max-w-[1320px] px-3 py-6 md:px-7 md:py-8">
       <header className="flex flex-col gap-4 px-2">
         <div className="flex flex-col gap-1">
-          <h1 className="text-[22px] leading-tight font-semibold tracking-tight">Проекты</h1>
-          <p className="text-[13px] text-muted-foreground">
+          <h1 className="text-[1.375rem] leading-tight font-semibold tracking-tight">Проекты</h1>
+          <p className="text-[0.8125rem] text-muted-foreground">
             <span className="tabular-nums">{projectCounts.active}</span> активных
             <span aria-hidden className="mx-1.5 text-subtle/70">
               ·

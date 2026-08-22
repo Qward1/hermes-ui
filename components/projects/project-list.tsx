@@ -6,7 +6,7 @@ export function ProjectList({ projects }: { projects: ProjectSummary[] }) {
   if (projects.length === 0) {
     return (
       <Panel className="px-4 py-10">
-        <p className="text-center text-[13px] text-muted-foreground">Ничего не найдено</p>
+        <p className="text-center text-[0.8125rem] text-muted-foreground">Ничего не найдено</p>
         <p className="mt-1 text-center text-xs text-subtle">Измените запрос или снимите фильтр</p>
       </Panel>
     )

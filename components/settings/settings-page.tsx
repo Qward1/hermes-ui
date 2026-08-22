@@ -36,7 +36,7 @@ function SavedBadge({ visible }: { visible: boolean }) {
       role="status"
       aria-live="polite"
       className={cn(
-        "inline-flex items-center gap-1.5 text-[12px] text-success transition-opacity",
+        "inline-flex items-center gap-1.5 text-[0.75rem] text-success transition-opacity",
         visible ? "opacity-100" : "opacity-0",
       )}
     >
@@ -75,7 +75,7 @@ function SourcesSheet({ open, onClose }: { open: boolean; onClose: () => void })
         className="fixed inset-0 z-50 flex flex-col bg-surface md:inset-y-0 md:right-0 md:left-auto md:w-[400px] md:border-l md:border-border"
       >
         <header className="flex shrink-0 items-start gap-3 px-4 pt-4 pb-3 md:px-5">
-          <h2 className="flex-1 text-[15px] font-semibold">Источники данных</h2>
+          <h2 className="flex-1 text-[0.9375rem] font-semibold">Источники данных</h2>
           <button
             type="button"
             onClick={onClose}
@@ -98,8 +98,8 @@ function SourcesSheet({ open, onClose }: { open: boolean; onClose: () => void })
                   className="flex w-full items-center gap-3 rounded-lg px-2 py-3 text-left transition-colors outline-none hover:bg-elevated/60 focus-visible:ring-2 focus-visible:ring-ring/60"
                 >
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-[13px] text-foreground">{source.name}</span>
-                    <span className="mt-0.5 block text-[11px] text-subtle">{sourceStateLabel[source.state]}</span>
+                    <span className="block truncate text-[0.8125rem] text-foreground">{source.name}</span>
+                    <span className="mt-0.5 block text-[0.6875rem] text-subtle">{sourceStateLabel[source.state]}</span>
                   </span>
                   <ChevronRight
                     className={cn("size-3.5 shrink-0 text-subtle transition-transform", expanded && "rotate-90")}
@@ -110,12 +110,12 @@ function SourcesSheet({ open, onClose }: { open: boolean; onClose: () => void })
                   <dl className="mb-2 flex flex-col gap-2 rounded-lg bg-elevated/60 p-3">
                     {source.facts.map((fact) => (
                       <div key={fact.label} className="flex items-baseline justify-between gap-4">
-                        <dt className="text-[11px] text-subtle">{fact.label}</dt>
-                        <dd className="text-right text-[12px] text-muted-foreground">{fact.value}</dd>
+                        <dt className="text-[0.6875rem] text-subtle">{fact.label}</dt>
+                        <dd className="text-right text-[0.75rem] text-muted-foreground">{fact.value}</dd>
                       </div>
                     ))}
                     {source.note ? (
-                      <p className="text-[11px] leading-relaxed text-subtle">{source.note}</p>
+                      <p className="text-[0.6875rem] leading-relaxed text-subtle">{source.note}</p>
                     ) : null}
                   </dl>
                 ) : null}
@@ -177,7 +177,7 @@ export function SettingsPage() {
               <button
                 type="button"
                 onClick={() => setMobileSection(null)}
-                className="-ml-2 flex items-center gap-1 rounded-lg px-2 py-1.5 text-[13px] text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/60"
+                className="-ml-2 flex items-center gap-1 rounded-lg px-2 py-1.5 text-[0.8125rem] text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/60"
               >
                 <ChevronLeft className="size-4" aria-hidden />
                 Настройки
@@ -189,8 +189,8 @@ export function SettingsPage() {
         ) : (
           <div className="flex flex-col gap-5 px-4 py-6">
             <header className="flex flex-col gap-1">
-              <h1 className="text-[22px] font-semibold tracking-tight">Настройки</h1>
-              <p className="text-[13px] text-muted-foreground">Поведение Hermes и интерфейса</p>
+              <h1 className="text-[1.375rem] font-semibold tracking-tight">Настройки</h1>
+              <p className="text-[0.8125rem] text-muted-foreground">Поведение Hermes и интерфейса</p>
             </header>
             <ul className="flex flex-col divide-y divide-border/60">
               {sections.map((section) => (
@@ -200,7 +200,7 @@ export function SettingsPage() {
                     onClick={() => setMobileSection(section.id)}
                     className="flex w-full items-center gap-3 rounded-lg px-2.5 py-3.5 text-left transition-colors outline-none hover:bg-surface focus-visible:ring-2 focus-visible:ring-ring/60"
                   >
-                    <span className="flex-1 text-[13px] text-foreground">{section.label}</span>
+                    <span className="flex-1 text-[0.8125rem] text-foreground">{section.label}</span>
                     <ChevronRight className="size-3.5 shrink-0 text-subtle" aria-hidden />
                   </button>
                 </li>
@@ -211,7 +211,7 @@ export function SettingsPage() {
       </div>
 
       {/* Desktop: secondary section nav plus the full scrolling page. */}
-      <div className="mx-auto hidden w-full max-w-[1000px] gap-10 px-8 py-8 md:flex">
+      <div className="mx-auto hidden w-full max-w-[1180px] gap-10 px-8 py-8 md:flex">
         <nav aria-label="Разделы настроек" className="w-[168px] shrink-0">
           <div className="sticky top-0 flex flex-col gap-0.5">
             {sections.map((section) => (
@@ -221,7 +221,7 @@ export function SettingsPage() {
                 onClick={() => setActive(section.id)}
                 aria-current={active === section.id ? "true" : undefined}
                 className={cn(
-                  "rounded-lg px-2.5 py-1.5 text-[13px] transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/60",
+                  "rounded-lg px-2.5 py-1.5 text-[0.8125rem] transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/60",
                   active === section.id
                     ? "bg-accent font-medium text-foreground"
                     : "text-muted-foreground hover:bg-accent/60 hover:text-foreground",
@@ -236,8 +236,8 @@ export function SettingsPage() {
         <div className="flex min-w-0 flex-1 flex-col gap-9">
           <header className="flex items-start justify-between gap-4">
             <div className="flex flex-col gap-1">
-              <h1 className="text-[22px] font-semibold tracking-tight">Настройки</h1>
-              <p className="text-[13px] text-muted-foreground">Поведение Hermes и интерфейса</p>
+              <h1 className="text-[1.375rem] font-semibold tracking-tight">Настройки</h1>
+              <p className="text-[0.8125rem] text-muted-foreground">Поведение Hermes и интерфейса</p>
             </div>
             <SavedBadge visible={saved} />
           </header>

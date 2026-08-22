@@ -54,7 +54,7 @@ export function TaskRow({
         <span className="min-w-0 flex-1">
           <span
             className={cn(
-              "block truncate text-[13px] leading-snug",
+              "block truncate text-[0.8125rem] leading-snug",
               isDone ? "text-subtle line-through" : "text-foreground",
             )}
           >
@@ -63,7 +63,7 @@ export function TaskRow({
 
           <span className="mt-px flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
             {showProject ? (
-              <ProjectTag name={task.projectName} className={cn("text-[11px]", isDone && "text-subtle/70")} />
+              <ProjectTag name={task.projectName} className={cn("text-[0.6875rem]", isDone && "text-subtle/70")} />
             ) : null}
             {/* Due repeats here on mobile where the right-side column is hidden. */}
             {task.due && !isDone ? <DueDate due={task.due} className="sm:hidden" /> : null}

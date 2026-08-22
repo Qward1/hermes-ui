@@ -358,10 +358,10 @@ export function DataSettings({ onOpenSources }: SectionProps) {
         </ul>
       </div>
       <div className="flex flex-col gap-1.5 py-3.5">
-        <p className="text-[12px] leading-relaxed text-muted-foreground">
+        <p className="text-[0.75rem] leading-relaxed text-muted-foreground">
           Hermes использует данные только из подключённых источников и текущего разговора.
         </p>
-        <p className="text-[12px] leading-relaxed text-muted-foreground">
+        <p className="text-[0.75rem] leading-relaxed text-muted-foreground">
           Полная история разговоров не загружается автоматически в каждый запрос.
         </p>
       </div>
@@ -370,7 +370,7 @@ export function DataSettings({ onOpenSources }: SectionProps) {
         onClick={onOpenSources}
         className="group mt-3 flex items-center justify-between gap-3 rounded-lg bg-elevated/60 px-3 py-2.5 text-left transition-colors outline-none hover:bg-elevated focus-visible:ring-2 focus-visible:ring-ring/60"
       >
-        <span className="text-[13px] text-muted-foreground group-hover:text-foreground">
+        <span className="text-[0.8125rem] text-muted-foreground group-hover:text-foreground">
           Управление источниками
         </span>
         <ChevronRight className="size-3.5 shrink-0 text-subtle" aria-hidden />

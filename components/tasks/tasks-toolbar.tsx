@@ -48,7 +48,7 @@ function FilterSelect({
       value={value}
       onChange={(event) => onChange(event.target.value)}
       className={cn(
-        "h-8 shrink-0 rounded-lg px-2 text-[13px] transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/60",
+        "h-8 shrink-0 rounded-lg px-2 text-[0.8125rem] transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/60",
         active
           ? "bg-brand-muted font-medium text-brand"
           : "bg-surface text-muted-foreground hover:bg-elevated hover:text-foreground",
@@ -102,7 +102,7 @@ export function TasksToolbar({
               aria-selected={view === item.id}
               onClick={() => onViewChange(item.id)}
               className={cn(
-                "h-7 rounded-[7px] px-2.5 text-[13px] transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/60",
+                "h-7 rounded-[7px] px-2.5 text-[0.8125rem] transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/60",
                 view === item.id
                   ? "bg-elevated font-medium text-foreground"
                   : "text-muted-foreground hover:text-foreground",
@@ -122,7 +122,7 @@ export function TasksToolbar({
               value={query}
               onChange={(event) => onQueryChange(event.target.value)}
               placeholder="Поиск задач"
-              className="h-8 w-full rounded-lg bg-surface pl-8 pr-2.5 text-[13px] text-foreground transition-colors outline-none placeholder:text-subtle hover:bg-elevated focus-visible:ring-2 focus-visible:ring-ring/60 [&::-webkit-search-cancel-button]:hidden"
+              className="h-8 w-full rounded-lg bg-surface pl-8 pr-2.5 text-[0.8125rem] text-foreground transition-colors outline-none placeholder:text-subtle hover:bg-elevated focus-visible:ring-2 focus-visible:ring-ring/60 [&::-webkit-search-cancel-button]:hidden"
             />
           </label>
 
@@ -131,7 +131,7 @@ export function TasksToolbar({
             aria-expanded={filtersOpen}
             onClick={() => onFiltersOpenChange(!filtersOpen)}
             className={cn(
-              "flex h-8 shrink-0 items-center gap-1.5 rounded-lg px-2.5 text-[13px] transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/60",
+              "flex h-8 shrink-0 items-center gap-1.5 rounded-lg px-2.5 text-[0.8125rem] transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/60",
               filtersOpen || activeCount > 0
                 ? "bg-brand-muted font-medium text-brand"
                 : "bg-surface text-muted-foreground hover:bg-elevated hover:text-foreground",
@@ -182,7 +182,7 @@ export function TasksToolbar({
             <button
               type="button"
               onClick={() => onFiltersChange(emptyFilters)}
-              className="flex h-8 shrink-0 items-center gap-1 rounded-lg px-2 text-[13px] text-subtle transition-colors outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/60"
+              className="flex h-8 shrink-0 items-center gap-1 rounded-lg px-2 text-[0.8125rem] text-subtle transition-colors outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/60"
             >
               <X className="size-3.5" />
               Сбросить

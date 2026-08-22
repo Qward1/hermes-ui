@@ -41,7 +41,7 @@ export function SystemDrawer({
       >
         <header className="flex shrink-0 items-start gap-3 px-4 pt-4 pb-3 md:px-5">
           <div className="min-w-0 flex-1">
-            <h2 className="text-[15px] leading-snug font-semibold text-foreground">{component.name}</h2>
+            <h2 className="text-[0.9375rem] leading-snug font-semibold text-foreground">{component.name}</h2>
             <StateDot state={component.state} className="mt-1.5" />
           </div>
           <button
@@ -59,15 +59,15 @@ export function SystemDrawer({
             <dl className="flex flex-col divide-y divide-border/60">
               {component.facts.map((fact) => (
                 <div key={fact.label} className="flex items-baseline justify-between gap-4 py-2.5">
-                  <dt className="text-[12px] text-subtle">{fact.label}</dt>
-                  <dd className="text-right text-[13px] text-foreground tabular-nums">{fact.value}</dd>
+                  <dt className="text-[0.75rem] text-subtle">{fact.label}</dt>
+                  <dd className="text-right text-[0.8125rem] text-foreground tabular-nums">{fact.value}</dd>
                 </div>
               ))}
             </dl>
           ) : null}
 
           {component.note ? (
-            <p className="text-[12px] leading-relaxed text-muted-foreground">{component.note}</p>
+            <p className="text-[0.75rem] leading-relaxed text-muted-foreground">{component.note}</p>
           ) : null}
 
           {component.link ? (
@@ -75,7 +75,7 @@ export function SystemDrawer({
               href={component.link.href}
               className="group mt-auto flex items-center justify-between gap-3 rounded-lg bg-elevated/60 px-3 py-2.5 transition-colors outline-none hover:bg-elevated focus-visible:ring-2 focus-visible:ring-ring/60"
             >
-              <span className="text-[13px] text-muted-foreground group-hover:text-foreground">
+              <span className="text-[0.8125rem] text-muted-foreground group-hover:text-foreground">
                 {component.link.label}
               </span>
               <ChevronRight className="size-3.5 shrink-0 text-subtle" aria-hidden />

@@ -47,11 +47,11 @@ export function AutomationsPage() {
 
   return (
     <>
-      <div className="mx-auto flex w-full max-w-[1000px] flex-col gap-5 px-4 py-6 md:px-8 md:py-8">
+      <div className="mx-auto flex w-full max-w-[1180px] flex-col gap-5 px-4 py-6 md:px-8 md:py-8">
         <header className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div className="flex flex-col gap-1">
-            <h1 className="text-[22px] font-semibold tracking-tight">Автоматизации</h1>
-            <p className="text-[13px] text-muted-foreground">{countsLabel(items)}</p>
+            <h1 className="text-[1.375rem] font-semibold tracking-tight">Автоматизации</h1>
+            <p className="text-[0.8125rem] text-muted-foreground">{countsLabel(items)}</p>
           </div>
           <Button size="sm" onClick={() => setCreateOpen(true)}>
             <Plus />
@@ -72,7 +72,7 @@ export function AutomationsPage() {
               aria-selected={view === option.id}
               onClick={() => setView(option.id)}
               className={cn(
-                "shrink-0 border-b-2 px-2.5 py-2 text-[12px] transition-colors",
+                "shrink-0 border-b-2 px-2.5 py-2 text-[0.75rem] transition-colors",
                 view === option.id
                   ? "border-brand text-foreground"
                   : "border-transparent text-muted-foreground hover:text-foreground",
@@ -88,8 +88,8 @@ export function AutomationsPage() {
             {grouped.map((group) => (
               <section key={group.id} className="flex flex-col gap-1.5">
                 <div className="flex items-baseline justify-between gap-2 px-2.5">
-                  <h2 className="text-[12px] font-medium text-subtle">{group.label}</h2>
-                  <span className="text-[11px] text-subtle tabular-nums">{group.items.length}</span>
+                  <h2 className="text-[0.75rem] font-medium text-subtle">{group.label}</h2>
+                  <span className="text-[0.6875rem] text-subtle tabular-nums">{group.items.length}</span>
                 </div>
                 <ul className="flex flex-col divide-y divide-border/60">
                   {group.items.map((automation) => (
@@ -106,8 +106,8 @@ export function AutomationsPage() {
           </div>
         ) : (
           <div className="flex flex-col items-center gap-2 rounded-xl bg-surface/60 px-6 py-14 text-center">
-            <p className="text-[14px] font-medium">Нет активных автоматизаций</p>
-            <p className="max-w-xs text-[12px] leading-relaxed text-muted-foreground">
+            <p className="text-[0.875rem] font-medium">Нет активных автоматизаций</p>
+            <p className="max-w-xs text-[0.75rem] leading-relaxed text-muted-foreground">
               Попросите Hermes напомнить о чём-нибудь или настроить регулярную работу.
             </p>
             <Button variant="ghost" size="sm" className="mt-1" onClick={() => setCreateOpen(true)}>

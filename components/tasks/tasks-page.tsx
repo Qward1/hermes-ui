@@ -95,11 +95,11 @@ export function TasksPage({ linkedTaskId }: { linkedTaskId?: string }) {
 
   return (
     <>
-      <div className="mx-auto flex w-full max-w-[1180px] flex-col gap-6 px-3 py-6 md:px-7 md:py-8">
+      <div className="mx-auto flex w-full max-w-[1320px] flex-col gap-6 px-3 py-6 md:px-7 md:py-8">
         <header className="flex items-start justify-between gap-4 px-2">
           <div className="flex flex-col gap-1">
-            <h1 className="text-[22px] leading-tight font-semibold tracking-tight">Задачи</h1>
-            <p className="text-[13px] text-muted-foreground">
+            <h1 className="text-[1.375rem] leading-tight font-semibold tracking-tight">Задачи</h1>
+            <p className="text-[0.8125rem] text-muted-foreground">
               <span className="tabular-nums">{activeCount}</span> активных
               {doneTasks.length > 0 ? (
                 <>
@@ -114,7 +114,7 @@ export function TasksPage({ linkedTaskId }: { linkedTaskId?: string }) {
 
           <button
             type="button"
-            className="flex h-8 shrink-0 items-center gap-1.5 rounded-lg bg-brand px-2.5 text-[13px] font-medium text-brand-foreground transition-opacity outline-none hover:opacity-90 focus-visible:ring-2 focus-visible:ring-ring/60"
+            className="flex h-8 shrink-0 items-center gap-1.5 rounded-lg bg-brand px-2.5 text-[0.8125rem] font-medium text-brand-foreground transition-opacity outline-none hover:opacity-90 focus-visible:ring-2 focus-visible:ring-ring/60"
           >
             <Plus className="size-3.5" />
             <span className="hidden sm:inline">Новая задача</span>
@@ -134,7 +134,7 @@ export function TasksPage({ linkedTaskId }: { linkedTaskId?: string }) {
         />
 
         {filtered.length === 0 ? (
-          <p className="rounded-xl bg-surface/60 px-4 py-10 text-center text-[13px] text-subtle">
+          <p className="rounded-xl bg-surface/60 px-4 py-10 text-center text-[0.8125rem] text-subtle">
             Ничего не найдено
           </p>
         ) : isBoard ? (

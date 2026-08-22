@@ -28,7 +28,7 @@ export function Section({
           <h2
             className={cn(
               "font-semibold tracking-tight",
-              quiet ? "text-[13px] text-muted-foreground" : "text-[15px] text-foreground",
+              quiet ? "text-[0.8125rem] text-muted-foreground" : "text-[0.9375rem] text-foreground",
             )}
           >
             {title}

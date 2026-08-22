@@ -49,7 +49,7 @@ function MetaLine({ project }: { project: ProjectSummary }) {
   }
 
   return (
-    <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] leading-4">
+    <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.6875rem] leading-4">
       {parts.map((part, index) => (
         <span key={index} className="flex items-center gap-2">
           {index > 0 ? (
@@ -80,7 +80,7 @@ export function ProjectListItem({ project }: { project: ProjectSummary }) {
         <div className="flex min-w-0 items-baseline gap-3">
           <h3 className="min-w-0 truncate text-sm font-semibold tracking-tight text-foreground">{project.name}</h3>
           <ProjectStatus status={project.status} />
-          <span className="ml-auto hidden shrink-0 text-[11px] whitespace-nowrap text-subtle md:inline">
+          <span className="ml-auto hidden shrink-0 text-[0.6875rem] whitespace-nowrap text-subtle md:inline">
             {project.lastActivity}
           </span>
         </div>
@@ -88,7 +88,7 @@ export function ProjectListItem({ project }: { project: ProjectSummary }) {
         {/* Description is context; on narrow screens the focus line matters more. */}
         <p className="hidden truncate text-xs text-muted-foreground sm:block">{project.description}</p>
 
-        <p className="min-w-0 text-[13px] leading-snug text-foreground/85">
+        <p className="min-w-0 text-[0.8125rem] leading-snug text-foreground/85">
           <span className="text-subtle">Фокус: </span>
           {project.focus}
         </p>

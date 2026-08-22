@@ -25,8 +25,8 @@ export function SettingRow({
       )}
     >
       <div className="min-w-0 flex-1">
-        <p className="text-[13px] text-foreground">{label}</p>
-        {hint ? <p className="mt-1 text-[12px] leading-relaxed text-muted-foreground">{hint}</p> : null}
+        <p className="text-[0.8125rem] text-foreground">{label}</p>
+        {hint ? <p className="mt-1 text-[0.75rem] leading-relaxed text-muted-foreground">{hint}</p> : null}
       </div>
       {control ? <div className="shrink-0 sm:w-auto">{control}</div> : null}
     </div>
@@ -35,7 +35,7 @@ export function SettingRow({
 
 /** Read-only informational value — used where changing it would be unsafe. */
 export function SettingValue({ children }: { children: React.ReactNode }) {
-  return <span className="text-[13px] text-muted-foreground">{children}</span>
+  return <span className="text-[0.8125rem] text-muted-foreground">{children}</span>
 }
 
 export function Segmented<T extends string>({
@@ -66,7 +66,7 @@ export function Segmented<T extends string>({
           disabled={option.disabled}
           onClick={() => onChange(option.id)}
           className={cn(
-            "flex-1 rounded-md px-2.5 py-1.5 text-[12px] whitespace-nowrap transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/60 sm:flex-none",
+            "flex-1 rounded-md px-2.5 py-1.5 text-[0.75rem] whitespace-nowrap transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/60 sm:flex-none",
             value === option.id
               ? "bg-accent font-medium text-foreground"
               : option.disabled
@@ -97,7 +97,7 @@ export function SettingSelect({
       aria-label={label}
       value={value}
       onChange={(event) => onChange(event.target.value)}
-      className="h-8 w-full rounded-lg bg-elevated/70 px-2.5 text-[12px] text-foreground transition-colors outline-none hover:bg-elevated focus-visible:ring-2 focus-visible:ring-ring/60 sm:w-auto"
+      className="h-8 w-full rounded-lg bg-elevated/70 px-2.5 text-[0.75rem] text-foreground transition-colors outline-none hover:bg-elevated focus-visible:ring-2 focus-visible:ring-ring/60 sm:w-auto"
     >
       {options.map((option) => (
         <option key={option.id} value={option.id}>
@@ -130,7 +130,7 @@ export function SettingToggle({
       onClick={() => onChange(!checked)}
       className="flex items-center gap-2.5 rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
     >
-      <span className="text-[12px] text-muted-foreground">{checked ? onLabel : offLabel}</span>
+      <span className="text-[0.75rem] text-muted-foreground">{checked ? onLabel : offLabel}</span>
       <span
         className={cn(
           "relative h-4.5 w-8 shrink-0 rounded-full transition-colors",
@@ -163,10 +163,10 @@ export function SettingsSection({
 }) {
   return (
     <section id={id} aria-labelledby={`${id}-heading`} className="flex flex-col gap-1 scroll-mt-4">
-      <h2 id={`${id}-heading`} className="text-[15px] font-semibold tracking-tight">
+      <h2 id={`${id}-heading`} className="text-[0.9375rem] font-semibold tracking-tight">
         {title}
       </h2>
-      {description ? <p className="text-[12px] leading-relaxed text-muted-foreground">{description}</p> : null}
+      {description ? <p className="text-[0.75rem] leading-relaxed text-muted-foreground">{description}</p> : null}
       <div className="mt-2 flex flex-col divide-y divide-border/60">{children}</div>
     </section>
   )
@@ -179,7 +179,7 @@ export function SettingsLink({ href, label }: { href: string; label: string }) {
       href={href}
       className="group mt-3 flex items-center justify-between gap-3 rounded-lg bg-elevated/60 px-3 py-2.5 transition-colors outline-none hover:bg-elevated focus-visible:ring-2 focus-visible:ring-ring/60"
     >
-      <span className="text-[13px] text-muted-foreground group-hover:text-foreground">{label}</span>
+      <span className="text-[0.8125rem] text-muted-foreground group-hover:text-foreground">{label}</span>
       <ChevronRight className="size-3.5 shrink-0 text-subtle" aria-hidden />
     </Link>
   )
@@ -189,8 +189,8 @@ export function SettingsLink({ href, label }: { href: string; label: string }) {
 export function PolicyNote({ title, body }: { title: string; body: string }) {
   return (
     <div className="mt-3 flex flex-col gap-1 rounded-lg bg-elevated/60 p-3">
-      <p className="text-[12px] text-foreground">{title}</p>
-      <p className="text-[12px] leading-relaxed text-muted-foreground">{body}</p>
+      <p className="text-[0.75rem] text-foreground">{title}</p>
+      <p className="text-[0.75rem] leading-relaxed text-muted-foreground">{body}</p>
     </div>
   )
 }

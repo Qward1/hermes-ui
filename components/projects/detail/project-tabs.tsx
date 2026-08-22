@@ -26,7 +26,7 @@ export function ProjectTabs({
           aria-selected={active === tab.id}
           onClick={() => onChange(tab.id)}
           className={cn(
-            "h-8 shrink-0 rounded-lg px-2.5 text-[13px] transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/60",
+            "h-8 shrink-0 rounded-lg px-2.5 text-[0.8125rem] transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/60",
             active === tab.id
               ? "bg-accent font-medium text-foreground"
               : "text-muted-foreground hover:bg-accent/50 hover:text-foreground",

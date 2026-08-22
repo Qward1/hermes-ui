@@ -20,7 +20,7 @@ export function ConversationList({
       <header className="flex h-14 shrink-0 items-center justify-between gap-3 border-b border-border px-4">
         <div>
           <h1 className="text-sm font-semibold text-foreground">Чаты</h1>
-          <p className="text-[11px] text-subtle">{conversations.length} разговора</p>
+          <p className="text-[0.6875rem] text-subtle">{conversations.length} разговора</p>
         </div>
         <button type="button" aria-label="Новый чат" className="grid size-8 place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-elevated hover:text-foreground">
           <MessageSquarePlus className="size-4" />
@@ -49,12 +49,12 @@ export function ConversationList({
               )}
             >
               <span className="flex w-full items-baseline gap-2">
-                <span className="min-w-0 flex-1 truncate text-[13px] font-medium">{conversation.title}</span>
-                <span className="shrink-0 text-[10px] font-normal text-subtle">{conversation.updatedAt}</span>
+                <span className="min-w-0 flex-1 truncate text-[0.8125rem] font-medium">{conversation.title}</span>
+                <span className="shrink-0 text-[0.625rem] font-normal text-subtle">{conversation.updatedAt}</span>
               </span>
               <span className="flex w-full items-start gap-2">
-                <span className="line-clamp-2 min-w-0 flex-1 text-[11px] leading-relaxed text-subtle">{conversation.preview}</span>
-                {conversation.unread ? <span className="mt-1 grid min-w-4 place-items-center rounded-full bg-brand px-1 text-[10px] font-semibold text-brand-foreground">{conversation.unread}</span> : null}
+                <span className="line-clamp-2 min-w-0 flex-1 text-[0.6875rem] leading-relaxed text-subtle">{conversation.preview}</span>
+                {conversation.unread ? <span className="mt-1 grid min-w-4 place-items-center rounded-full bg-brand px-1 text-[0.625rem] font-semibold text-brand-foreground">{conversation.unread}</span> : null}
               </span>
             </button>
           )

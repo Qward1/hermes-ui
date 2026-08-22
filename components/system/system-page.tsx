@@ -30,14 +30,14 @@ function HermesPatchCard() {
     <div className="flex flex-col gap-3 rounded-xl bg-surface p-3.5">
       <dl className="flex flex-wrap gap-x-8 gap-y-3">
         <div>
-          <dt className="text-[11px] text-subtle">Версия</dt>
-          <dd className="mt-0.5 text-[13px] text-foreground tabular-nums">{hermesPatch.version}</dd>
+          <dt className="text-[0.6875rem] text-subtle">Версия</dt>
+          <dd className="mt-0.5 text-[0.8125rem] text-foreground tabular-nums">{hermesPatch.version}</dd>
         </div>
         <div>
-          <dt className="text-[11px] text-subtle">Compatibility patch</dt>
+          <dt className="text-[0.6875rem] text-subtle">Compatibility patch</dt>
           <dd
             className={cn(
-              "mt-0.5 text-[13px]",
+              "mt-0.5 text-[0.8125rem]",
               hermesPatch.state === "ok" ? "text-success" : "text-warning",
             )}
           >
@@ -45,8 +45,8 @@ function HermesPatchCard() {
           </dd>
         </div>
         <div>
-          <dt className="text-[11px] text-subtle">Проверено</dt>
-          <dd className="mt-0.5 text-[13px] text-muted-foreground">{hermesPatch.checked}</dd>
+          <dt className="text-[0.6875rem] text-subtle">Проверено</dt>
+          <dd className="mt-0.5 text-[0.8125rem] text-muted-foreground">{hermesPatch.checked}</dd>
         </div>
       </dl>
 
@@ -55,14 +55,14 @@ function HermesPatchCard() {
           type="button"
           onClick={() => setOpen((current) => !current)}
           aria-expanded={open}
-          className="self-start rounded-md text-[12px] text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/60"
+          className="self-start rounded-md text-[0.75rem] text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/60"
         >
           {open ? "Скрыть" : "Подробнее"}
         </button>
         {open ? (
           <div className="flex flex-col gap-1.5">
             {hermesPatch.explanation.map((line) => (
-              <p key={line} className="text-[12px] leading-relaxed text-muted-foreground">
+              <p key={line} className="text-[0.75rem] leading-relaxed text-muted-foreground">
                 {line}
               </p>
             ))}
@@ -80,10 +80,10 @@ export function SystemPage() {
 
   return (
     <>
-      <div className="mx-auto flex w-full max-w-[1000px] flex-col gap-7 px-4 py-6 md:px-8 md:py-8">
+      <div className="mx-auto flex w-full max-w-[1180px] flex-col gap-7 px-4 py-6 md:px-8 md:py-8">
         <header className="flex flex-col gap-1">
-          <h1 className="text-[22px] font-semibold tracking-tight">Система</h1>
-          <p className="flex items-center gap-2 text-[13px] text-muted-foreground">
+          <h1 className="text-[1.375rem] font-semibold tracking-tight">Система</h1>
+          <p className="flex items-center gap-2 text-[0.8125rem] text-muted-foreground">
             <span
               className={cn("size-1.5 rounded-full", summary.healthy ? "bg-success" : "bg-warning")}
               aria-hidden
@@ -118,8 +118,8 @@ export function SystemPage() {
             <div className="flex flex-col gap-3 rounded-xl bg-surface p-3.5">
               <div className="flex flex-col gap-1.5">
                 <div className="flex items-baseline justify-between gap-3">
-                  <span className="text-[12px] text-muted-foreground">Codex logs</span>
-                  <span className="text-[12px] text-foreground tabular-nums">
+                  <span className="text-[0.75rem] text-muted-foreground">Codex logs</span>
+                  <span className="text-[0.75rem] text-foreground tabular-nums">
                     {storage.codexLogs.current} / {storage.codexLogs.limit}
                   </span>
                 </div>
@@ -129,18 +129,18 @@ export function SystemPage() {
                     style={{ width: `${storage.codexLogs.percent}%` }}
                   />
                 </div>
-                <span className="text-[11px] text-subtle">{storage.codexLogs.retention}</span>
+                <span className="text-[0.6875rem] text-subtle">{storage.codexLogs.retention}</span>
               </div>
               <dl className="flex flex-col gap-2 border-t border-border/60 pt-2.5">
                 <div className="flex items-baseline justify-between gap-3">
-                  <dt className="text-[11px] text-subtle">Последняя очистка</dt>
-                  <dd className="text-[12px] text-muted-foreground tabular-nums">
+                  <dt className="text-[0.6875rem] text-subtle">Последняя очистка</dt>
+                  <dd className="text-[0.75rem] text-muted-foreground tabular-nums">
                     {storage.codexLogs.lastCleanup}
                   </dd>
                 </div>
                 <div className="flex items-baseline justify-between gap-3">
-                  <dt className="text-[11px] text-subtle">Memory database</dt>
-                  <dd className="text-[12px] text-muted-foreground tabular-nums">{storage.memoryDatabase}</dd>
+                  <dt className="text-[0.6875rem] text-subtle">Memory database</dt>
+                  <dd className="text-[0.75rem] text-muted-foreground tabular-nums">{storage.memoryDatabase}</dd>
                 </div>
               </dl>
             </div>
@@ -168,10 +168,10 @@ export function SystemPage() {
                   return (
                     <li key={issue.id} className="flex flex-col gap-1 px-2.5 py-3">
                       <div className="flex items-center gap-2">
-                        <span className="text-[12px] text-muted-foreground tabular-nums">{issue.at}</span>
+                        <span className="text-[0.75rem] text-muted-foreground tabular-nums">{issue.at}</span>
                         <span
                           className={cn(
-                            "ml-auto inline-flex shrink-0 items-center gap-1 text-[11px]",
+                            "ml-auto inline-flex shrink-0 items-center gap-1 text-[0.6875rem]",
                             issue.level === "warning" ? "text-warning" : "text-success",
                           )}
                         >
@@ -179,13 +179,13 @@ export function SystemPage() {
                           {issueLevelLabel[issue.level]}
                         </span>
                       </div>
-                      <p className="text-[12px] leading-relaxed text-muted-foreground">{issue.text}</p>
+                      <p className="text-[0.75rem] leading-relaxed text-muted-foreground">{issue.text}</p>
                     </li>
                   )
                 })}
               </ul>
             ) : (
-              <p className="px-2.5 py-3 text-[12px] text-subtle">Критических ошибок нет</p>
+              <p className="px-2.5 py-3 text-[0.75rem] text-subtle">Критических ошибок нет</p>
             )}
           </SystemSection>
 
@@ -193,8 +193,8 @@ export function SystemPage() {
             <ul className="flex flex-col divide-y divide-border/60">
               {maintenance.map((item) => (
                 <li key={item.id} className="flex flex-col gap-0.5 px-2.5 py-3">
-                  <span className="text-[13px] text-foreground">{item.label}</span>
-                  <span className="text-[12px] text-muted-foreground">{item.detail}</span>
+                  <span className="text-[0.8125rem] text-foreground">{item.label}</span>
+                  <span className="text-[0.75rem] text-muted-foreground">{item.detail}</span>
                 </li>
               ))}
             </ul>

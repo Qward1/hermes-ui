@@ -5,8 +5,8 @@ import type { ProjectDetail } from "@/lib/projects-data"
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="flex items-baseline justify-between gap-4 px-3 py-1.5">
-      <dt className="shrink-0 text-[11px] text-subtle">{label}</dt>
-      <dd className="min-w-0 truncate text-right text-[13px] text-foreground">{children}</dd>
+      <dt className="shrink-0 text-[0.6875rem] text-subtle">{label}</dt>
+      <dd className="min-w-0 truncate text-right text-[0.8125rem] text-foreground">{children}</dd>
     </div>
   )
 }
@@ -16,7 +16,7 @@ export function ProjectMeta({ project }: { project: ProjectDetail }) {
     <Section title="Проект">
       <dl className="flex flex-col">
         <Row label="Статус">
-          <ProjectStatus status={project.status} className="text-[13px] text-foreground" />
+          <ProjectStatus status={project.status} className="text-[0.8125rem] text-foreground" />
         </Row>
         <Row label="Открытые задачи">
           <span className="tabular-nums">{project.openTasks}</span>
@@ -27,7 +27,7 @@ export function ProjectMeta({ project }: { project: ProjectDetail }) {
           <Row label="Репозиторий">
             <button
               type="button"
-              className="rounded text-[13px] text-brand transition-opacity outline-none hover:opacity-80 focus-visible:ring-2 focus-visible:ring-ring/60"
+              className="rounded text-[0.8125rem] text-brand transition-opacity outline-none hover:opacity-80 focus-visible:ring-2 focus-visible:ring-ring/60"
             >
               {project.repo}
             </button>

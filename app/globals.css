@@ -127,6 +127,11 @@
   * {
     @apply border-border;
   }
+  /* Type sizes and Tailwind spacing are rem-based, so one root nudge scales
+     text, padding and hit targets together — ~12% denser without a redesign. */
+  html {
+    font-size: 112.5%;
+  }
   body {
     @apply bg-background text-foreground;
     -webkit-font-smoothing: antialiased;

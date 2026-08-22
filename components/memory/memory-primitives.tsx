@@ -22,7 +22,7 @@ export const memorySourceIcon: Record<MemorySource, LucideIcon> = {
 export function MemoryTypeTag({ type, className }: { type: MemoryType; className?: string }) {
   const Icon = memoryTypeIcon[type]
   return (
-    <span className={cn("inline-flex items-center gap-1.5 text-[11px]", type === "decision" ? "text-brand/90" : "text-subtle", className)}>
+    <span className={cn("inline-flex items-center gap-1.5 text-[0.6875rem]", type === "decision" ? "text-brand/90" : "text-subtle", className)}>
       <Icon className="size-3" aria-hidden />
       {memoryTypeLabel[type]}
     </span>
@@ -32,7 +32,7 @@ export function MemoryTypeTag({ type, className }: { type: MemoryType; className
 export function SourceLabel({ item, className }: { item: MemoryItem; className?: string }) {
   const Icon = memorySourceIcon[item.source]
   return (
-    <span className={cn("inline-flex min-w-0 items-center gap-1.5 text-[11px] text-subtle", className)}>
+    <span className={cn("inline-flex min-w-0 items-center gap-1.5 text-[0.6875rem] text-subtle", className)}>
       <Icon className="size-3 shrink-0" aria-hidden />
       <span className="truncate">{item.sourceLabel ?? memorySourceLabel[item.source]}</span>
     </span>
@@ -42,7 +42,7 @@ export function SourceLabel({ item, className }: { item: MemoryItem; className?:
 export function StatusLabel({ status }: { status: MemoryItem["status"] }) {
   if (!status) return null
   return (
-    <span className={cn("text-[11px]", status === "confirmed" ? "text-success" : "text-subtle")}>
+    <span className={cn("text-[0.6875rem]", status === "confirmed" ? "text-success" : "text-subtle")}>
       {status === "confirmed" ? "Подтверждено" : "Черновик"}
     </span>
   )
@@ -71,15 +71,15 @@ export function MemoryRow({
       >
         <div className="flex items-center gap-2.5">
           <MemoryTypeTag type={item.type} />
-          <span className="ml-auto shrink-0 text-[11px] text-subtle tabular-nums">{item.occurredAt}</span>
+          <span className="ml-auto shrink-0 text-[0.6875rem] text-subtle tabular-nums">{item.occurredAt}</span>
         </div>
 
-        <p className="text-[13px] leading-snug font-medium text-pretty text-foreground">{item.title}</p>
+        <p className="text-[0.8125rem] leading-snug font-medium text-pretty text-foreground">{item.title}</p>
 
-        <p className="line-clamp-1 text-[12px] leading-snug text-muted-foreground">{item.content}</p>
+        <p className="line-clamp-1 text-[0.75rem] leading-snug text-muted-foreground">{item.content}</p>
 
         <div className="mt-0.5 flex min-w-0 items-center gap-2">
-          {item.projectName ? <span className="shrink-0 text-[11px] text-subtle">{item.projectName}</span> : null}
+          {item.projectName ? <span className="shrink-0 text-[0.6875rem] text-subtle">{item.projectName}</span> : null}
           {item.projectName ? <span aria-hidden className="text-subtle/50">·</span> : null}
           <SourceLabel item={item} className="min-w-0" />
         </div>

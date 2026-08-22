@@ -38,7 +38,7 @@ export function MobileNavigation({ activeId }: { activeId: string }) {
 function NavButton({ item, active }: { item: NavItem; active: boolean }) {
   const Icon = item.icon
   const className = cn(
-    "flex min-h-14 flex-1 flex-col items-center justify-center gap-1 py-2 text-[11px] transition-colors",
+    "flex min-h-14 flex-1 flex-col items-center justify-center gap-1 py-2 text-[0.6875rem] transition-colors",
     active ? "text-foreground" : "text-subtle",
   )
 

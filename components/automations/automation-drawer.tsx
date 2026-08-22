@@ -21,7 +21,7 @@ import { tasks } from "@/lib/tasks-data"
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="flex flex-col gap-2">
-      <h3 className="text-[13px] font-medium text-foreground">{title}</h3>
+      <h3 className="text-[0.8125rem] font-medium text-foreground">{title}</h3>
       {children}
     </section>
   )
@@ -35,8 +35,8 @@ function EntityLink({ label, value, href }: { label: string; value: string; href
         className="group flex items-center justify-between gap-3 rounded-lg px-2 py-2.5 transition-colors outline-none hover:bg-elevated/60 focus-visible:ring-2 focus-visible:ring-ring/60"
       >
         <span className="min-w-0">
-          <span className="block text-[10px] text-subtle">{label}</span>
-          <span className="mt-0.5 block truncate text-[12px] text-muted-foreground group-hover:text-foreground">{value}</span>
+          <span className="block text-[0.625rem] text-subtle">{label}</span>
+          <span className="mt-0.5 block truncate text-[0.75rem] text-muted-foreground group-hover:text-foreground">{value}</span>
         </span>
         <ChevronRight className="size-3.5 shrink-0 text-subtle" />
       </Link>
@@ -52,10 +52,10 @@ function ExecutionRow({ execution }: { execution: AutomationExecution }) {
   const body = (
     <>
       <div className="flex items-center gap-2">
-        <span className="text-[12px] text-muted-foreground tabular-nums">{execution.startedAt}</span>
+        <span className="text-[0.75rem] text-muted-foreground tabular-nums">{execution.startedAt}</span>
         <span
           className={cn(
-            "ml-auto inline-flex shrink-0 items-center gap-1 text-[11px]",
+            "ml-auto inline-flex shrink-0 items-center gap-1 text-[0.6875rem]",
             execution.status === "ok" ? "text-success" : execution.status === "partial" ? "text-brand" : "text-danger",
           )}
         >
@@ -63,8 +63,8 @@ function ExecutionRow({ execution }: { execution: AutomationExecution }) {
           {executionStatusLabel[execution.status]}
         </span>
       </div>
-      {execution.delivered ? <p className="mt-0.5 text-[11px] text-subtle">Доставлено в Telegram</p> : null}
-      {execution.note ? <p className="mt-0.5 text-[11px] leading-snug text-subtle">{execution.note}</p> : null}
+      {execution.delivered ? <p className="mt-0.5 text-[0.6875rem] text-subtle">Доставлено в Telegram</p> : null}
+      {execution.note ? <p className="mt-0.5 text-[0.6875rem] leading-snug text-subtle">{execution.note}</p> : null}
     </>
   )
 
@@ -83,9 +83,9 @@ function ExecutionRow({ execution }: { execution: AutomationExecution }) {
         {body}
         {open ? (
           <div className="mt-2 flex flex-col gap-1 rounded-lg bg-elevated/60 p-2.5">
-            <p className="text-[10px] text-subtle">Результат</p>
+            <p className="text-[0.625rem] text-subtle">Результат</p>
             {execution.summary!.map((line) => (
-              <p key={line} className="text-[12px] leading-snug text-muted-foreground">
+              <p key={line} className="text-[0.75rem] leading-snug text-muted-foreground">
                 {line}
               </p>
             ))}
@@ -149,13 +149,13 @@ export function AutomationDrawer({
       >
         <header className="flex shrink-0 items-start gap-3 px-4 pt-4 pb-3 md:px-5">
           <div className="min-w-0 flex-1">
-            <h2 className="text-[15px] leading-snug font-semibold text-pretty text-foreground">{automation.title}</h2>
+            <h2 className="text-[0.9375rem] leading-snug font-semibold text-pretty text-foreground">{automation.title}</h2>
             <div className="mt-1.5 flex flex-wrap items-center gap-2">
               <StatusTag status={automation.status} />
               <span aria-hidden className="text-subtle/50">·</span>
               <KindTag automation={automation} />
               <span aria-hidden className="text-subtle/50">·</span>
-              <span className="text-[11px] text-subtle">{cadenceLabel[automation.cadence]}</span>
+              <span className="text-[0.6875rem] text-subtle">{cadenceLabel[automation.cadence]}</span>
             </div>
           </div>
 
@@ -174,38 +174,38 @@ export function AutomationDrawer({
             {automation.behavior?.length ? (
               <div className="flex flex-col gap-2">
                 {automation.behavior.map((line) => (
-                  <p key={line} className="text-[13px] leading-relaxed text-muted-foreground">
+                  <p key={line} className="text-[0.8125rem] leading-relaxed text-muted-foreground">
                     {line}
                   </p>
                 ))}
               </div>
             ) : (
-              <p className="text-[13px] leading-relaxed text-muted-foreground">{automation.description}</p>
+              <p className="text-[0.8125rem] leading-relaxed text-muted-foreground">{automation.description}</p>
             )}
           </Section>
 
           <Section title="Когда">
             <div className="flex flex-col gap-1 rounded-xl bg-elevated/60 p-3">
-              <p className="text-[13px] text-foreground">{automation.scheduleRepeat}</p>
-              <p className="text-[13px] text-muted-foreground tabular-nums">{automation.scheduleTime}</p>
+              <p className="text-[0.8125rem] text-foreground">{automation.scheduleRepeat}</p>
+              <p className="text-[0.8125rem] text-muted-foreground tabular-nums">{automation.scheduleTime}</p>
               {automation.nextRunText && automation.status !== "completed" ? (
-                <p className="mt-1.5 text-[12px] text-subtle">
+                <p className="mt-1.5 text-[0.75rem] text-subtle">
                   Следующий запуск: <span className="text-muted-foreground">{automation.nextRunText}</span>
                 </p>
               ) : null}
               {automation.status === "paused" ? (
-                <p className="mt-1.5 text-[12px] text-subtle">Запуски приостановлены</p>
+                <p className="mt-1.5 text-[0.75rem] text-subtle">Запуски приостановлены</p>
               ) : null}
-              {automation.timezone ? <p className="mt-1 text-[10px] text-subtle/80">{automation.timezone}</p> : null}
+              {automation.timezone ? <p className="mt-1 text-[0.625rem] text-subtle/80">{automation.timezone}</p> : null}
             </div>
           </Section>
 
           <Section title="Куда">
             <div className="flex flex-col gap-0.5 rounded-xl bg-elevated/60 p-3">
-              <p className="text-[13px] text-foreground">
+              <p className="text-[0.8125rem] text-foreground">
                 {automation.destination.channel === "telegram" ? "Telegram" : "Web"}
               </p>
-              <p className="text-[12px] text-muted-foreground">{automation.destination.target}</p>
+              <p className="text-[0.75rem] text-muted-foreground">{automation.destination.target}</p>
             </div>
           </Section>
 
@@ -213,7 +213,7 @@ export function AutomationDrawer({
             <Section title="Использует">
               <ul className="flex flex-col gap-1">
                 {automation.uses.map((entry) => (
-                  <li key={entry} className="flex items-baseline gap-2 text-[12px] leading-relaxed text-muted-foreground">
+                  <li key={entry} className="flex items-baseline gap-2 text-[0.75rem] leading-relaxed text-muted-foreground">
                     <span aria-hidden className="text-subtle">•</span>
                     {entry}
                   </li>
@@ -244,13 +244,13 @@ export function AutomationDrawer({
             </Section>
           ) : (
             <Section title="Последние запуски">
-              <p className="text-[12px] text-subtle">Пока не запускалось.</p>
+              <p className="text-[0.75rem] text-subtle">Пока не запускалось.</p>
             </Section>
           )}
 
           <div className="mt-auto flex items-center justify-between gap-2 border-t border-border pt-4">
             {automation.status === "completed" ? (
-              <p className="text-[12px] text-subtle">Напоминание выполнено</p>
+              <p className="text-[0.75rem] text-subtle">Напоминание выполнено</p>
             ) : (
               <Button variant="outline" size="sm" onClick={() => onToggle(automation.id)}>
                 {automation.status === "active" ? <Pause /> : <Play />}
@@ -260,7 +260,7 @@ export function AutomationDrawer({
             <button
               type="button"
               onClick={() => setConfirmDelete(true)}
-              className="h-8 rounded-lg px-2.5 text-[13px] text-subtle transition-colors outline-none hover:bg-danger/10 hover:text-danger focus-visible:ring-2 focus-visible:ring-ring/60"
+              className="h-8 rounded-lg px-2.5 text-[0.8125rem] text-subtle transition-colors outline-none hover:bg-danger/10 hover:text-danger focus-visible:ring-2 focus-visible:ring-ring/60"
             >
               Удалить
             </button>
@@ -283,10 +283,10 @@ export function AutomationDrawer({
             className="relative flex w-full max-w-sm flex-col gap-5 rounded-xl border border-border bg-elevated p-5 shadow-2xl"
           >
             <div className="flex flex-col gap-1.5">
-              <h2 id="delete-automation-title" className="text-[15px] font-semibold">
+              <h2 id="delete-automation-title" className="text-[0.9375rem] font-semibold">
                 Удалить автоматизацию?
               </h2>
-              <p className="text-[13px] leading-relaxed text-muted-foreground">Она больше не будет запускаться.</p>
+              <p className="text-[0.8125rem] leading-relaxed text-muted-foreground">Она больше не будет запускаться.</p>
             </div>
             <div className="flex justify-end gap-2">
               <Button variant="ghost" size="sm" onClick={() => setConfirmDelete(false)}>

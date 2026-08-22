@@ -22,7 +22,7 @@ export function StateDot({ state, className }: { state: ComponentState; classNam
           : "text-success"
 
   return (
-    <span className={cn("inline-flex shrink-0 items-center gap-1.5 text-[11px]", tone, className)}>
+    <span className={cn("inline-flex shrink-0 items-center gap-1.5 text-[0.6875rem]", tone, className)}>
       <span
         className={cn("size-1.5 rounded-full", state === "off" ? "border border-current" : "bg-current")}
         aria-hidden
@@ -46,8 +46,8 @@ export function ComponentRow({
   const body = (
     <>
       <span className="min-w-0 flex-1">
-        <span className="block truncate text-[13px] font-medium text-foreground">{component.name}</span>
-        <span className="mt-0.5 block truncate text-[12px] text-muted-foreground">{component.detail}</span>
+        <span className="block truncate text-[0.8125rem] font-medium text-foreground">{component.name}</span>
+        <span className="mt-0.5 block truncate text-[0.75rem] text-muted-foreground">{component.detail}</span>
       </span>
       <StateDot state={component.state} />
       {interactive ? <ChevronRight className="size-3.5 shrink-0 text-subtle" aria-hidden /> : null}
@@ -83,8 +83,8 @@ export function ResourceBar({ resource }: { resource: Resource }) {
   return (
     <li className="flex flex-col gap-1.5">
       <div className="flex items-baseline justify-between gap-3">
-        <span className="text-[12px] text-muted-foreground">{resource.label}</span>
-        <span className="text-[12px] text-foreground tabular-nums">{resource.value}</span>
+        <span className="text-[0.75rem] text-muted-foreground">{resource.label}</span>
+        <span className="text-[0.75rem] text-foreground tabular-nums">{resource.value}</span>
       </div>
       <div className="h-1 overflow-hidden rounded-full bg-elevated" role="presentation">
         <div
@@ -93,8 +93,8 @@ export function ResourceBar({ resource }: { resource: Resource }) {
         />
       </div>
       <div className="flex items-baseline justify-between gap-3">
-        <span className="text-[11px] text-subtle">{resourceStateLabel[resource.state]}</span>
-        {resource.hint ? <span className="text-[11px] text-subtle tabular-nums">{resource.hint}</span> : null}
+        <span className="text-[0.6875rem] text-subtle">{resourceStateLabel[resource.state]}</span>
+        {resource.hint ? <span className="text-[0.6875rem] text-subtle tabular-nums">{resource.hint}</span> : null}
       </div>
     </li>
   )
@@ -106,8 +106,8 @@ export function SourceRow({ source, onSelect }: { source: DataSource; onSelect?:
   const body = (
     <>
       <span className="min-w-0 flex-1">
-        <span className="block truncate text-[13px] text-foreground">{source.name}</span>
-        <span className="mt-0.5 flex flex-wrap items-center gap-x-2 text-[11px] text-subtle">
+        <span className="block truncate text-[0.8125rem] text-foreground">{source.name}</span>
+        <span className="mt-0.5 flex flex-wrap items-center gap-x-2 text-[0.6875rem] text-subtle">
           <span
             className={cn(
               "inline-flex items-center gap-1.5",
@@ -133,7 +133,7 @@ export function SourceRow({ source, onSelect }: { source: DataSource; onSelect?:
             </>
           ) : null}
         </span>
-        {source.note ? <span className="mt-1 block text-[11px] leading-snug text-subtle">{source.note}</span> : null}
+        {source.note ? <span className="mt-1 block text-[0.6875rem] leading-snug text-subtle">{source.note}</span> : null}
       </span>
       {onSelect ? <ChevronRight className="size-3.5 shrink-0 text-subtle" aria-hidden /> : null}
     </>
@@ -169,7 +169,7 @@ export function SystemSection({
   return (
     <section className="flex flex-col gap-1.5">
       <div className="flex items-baseline justify-between gap-2 px-2.5">
-        <h2 className="text-[12px] font-medium text-subtle">{title}</h2>
+        <h2 className="text-[0.75rem] font-medium text-subtle">{title}</h2>
         {action}
       </div>
       {children}

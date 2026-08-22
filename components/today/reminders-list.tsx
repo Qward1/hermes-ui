@@ -13,13 +13,13 @@ export function RemindersList() {
           >
             <span
               className={cn(
-                "w-12 shrink-0 text-[11px] tabular-nums",
+                "w-12 shrink-0 text-[0.6875rem] tabular-nums",
                 reminder.soon ? "font-medium text-brand" : "text-subtle",
               )}
             >
               {reminder.label}
             </span>
-            <span className="min-w-0 flex-1 truncate text-[13px] text-foreground">{reminder.title}</span>
+            <span className="min-w-0 flex-1 truncate text-[0.8125rem] text-foreground">{reminder.title}</span>
           </li>
         ))}
       </RowList>

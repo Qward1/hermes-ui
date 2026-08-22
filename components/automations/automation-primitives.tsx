@@ -15,7 +15,7 @@ export function KindTag({ automation, className }: { automation: Automation; cla
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 text-[11px]",
+        "inline-flex items-center gap-1.5 text-[0.6875rem]",
         automation.kind === "agent" ? "text-brand/90" : "text-subtle",
         className,
       )}
@@ -30,7 +30,7 @@ export function StatusTag({ status, className }: { status: AutomationStatus; cla
   return (
     <span
       className={cn(
-        "inline-flex shrink-0 items-center gap-1.5 text-[11px]",
+        "inline-flex shrink-0 items-center gap-1.5 text-[0.6875rem]",
         status === "active" ? "text-success" : status === "paused" ? "text-subtle" : "text-muted-foreground",
         className,
       )}
@@ -71,13 +71,13 @@ export function AutomationRow({
         </div>
 
         <div className="flex flex-col gap-0.5">
-          <p className="text-[13px] leading-snug font-medium text-pretty text-foreground">{automation.title}</p>
-          <p className="text-[12px] text-muted-foreground tabular-nums">{automation.scheduleText}</p>
+          <p className="text-[0.8125rem] leading-snug font-medium text-pretty text-foreground">{automation.title}</p>
+          <p className="text-[0.75rem] text-muted-foreground tabular-nums">{automation.scheduleText}</p>
         </div>
 
-        <p className="line-clamp-1 text-[12px] leading-snug text-muted-foreground">{automation.description}</p>
+        <p className="line-clamp-1 text-[0.75rem] leading-snug text-muted-foreground">{automation.description}</p>
 
-        <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-subtle">
+        <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-[0.6875rem] text-subtle">
           {automation.nextRunText && automation.status === "active" ? (
             <span className="shrink-0">Следующий запуск: {automation.nextRunText}</span>
           ) : null}

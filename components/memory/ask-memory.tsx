@@ -109,10 +109,10 @@ export function AskMemory({
       >
         <div className="flex items-start justify-between gap-3">
           <div className="flex flex-col gap-0.5">
-            <h2 id="ask-memory-title" className="text-[15px] font-semibold">
+            <h2 id="ask-memory-title" className="text-[0.9375rem] font-semibold">
               Спросить память
             </h2>
-            <p className="text-[12px] text-muted-foreground">Что хотите найти в памяти?</p>
+            <p className="text-[0.75rem] text-muted-foreground">Что хотите найти в памяти?</p>
           </div>
           <Button variant="ghost" size="icon-sm" onClick={onClose} aria-label="Закрыть">
             <X />
@@ -133,7 +133,7 @@ export function AskMemory({
               value={question}
               onChange={(event) => setQuestion(event.target.value)}
               placeholder="Например: что мы решили по auth refresh?"
-              className="h-11 w-full rounded-lg border border-input bg-surface px-3 text-[13px] text-foreground placeholder:text-subtle sm:h-9"
+              className="h-11 w-full rounded-lg border border-input bg-surface px-3 text-[0.8125rem] text-foreground placeholder:text-subtle sm:h-9"
             />
           </label>
           <Button type="submit" size="sm" disabled={!question.trim()} className="h-11 sm:h-9">
@@ -146,11 +146,11 @@ export function AskMemory({
           {result ? (
             <div className="flex flex-col gap-4">
               <div className="rounded-xl bg-surface p-4">
-                <p className="text-[13px] leading-relaxed text-muted-foreground">{result.answer}</p>
+                <p className="text-[0.8125rem] leading-relaxed text-muted-foreground">{result.answer}</p>
                 {result.bullets?.length ? (
                   <ul className="mt-2.5 flex flex-col gap-1.5">
                     {result.bullets.map((bullet) => (
-                      <li key={bullet} className="flex gap-2 text-[13px] leading-relaxed text-muted-foreground">
+                      <li key={bullet} className="flex gap-2 text-[0.8125rem] leading-relaxed text-muted-foreground">
                         <span className="text-brand">·</span>
                         {bullet}
                       </li>
@@ -158,7 +158,7 @@ export function AskMemory({
                   </ul>
                 ) : null}
                 {result.items.length ? (
-                  <p className="mt-3 border-t border-border pt-3 text-[11px] text-subtle">
+                  <p className="mt-3 border-t border-border pt-3 text-[0.6875rem] text-subtle">
                     Использовано {recordsLabel(result.items.length)}
                   </p>
                 ) : null}
@@ -185,8 +185,8 @@ export function AskMemory({
                             className="flex w-full flex-col gap-1 rounded-lg px-2.5 py-2.5 text-left transition-colors hover:bg-elevated/70"
                           >
                             <MemoryTypeTag type={item.type} />
-                            <span className="text-[12px] leading-snug text-foreground">{item.title}</span>
-                            <span className="text-[11px] text-subtle">
+                            <span className="text-[0.75rem] leading-snug text-foreground">{item.title}</span>
+                            <span className="text-[0.6875rem] text-subtle">
                               {item.projectName ?? "Без проекта"} · {item.occurredAt}
                             </span>
                           </button>
@@ -199,21 +199,21 @@ export function AskMemory({
             </div>
           ) : (
             <div className="flex flex-col gap-2">
-              <p className="text-[11px] text-subtle">Примеры</p>
+              <p className="text-[0.6875rem] text-subtle">Примеры</p>
               <ul className="flex flex-col gap-1.5">
                 {askMemorySuggestions.map((suggestion) => (
                   <li key={suggestion}>
                     <button
                       type="button"
                       onClick={() => ask(suggestion)}
-                      className="w-full rounded-lg bg-surface px-3 py-3 text-left text-[13px] text-muted-foreground transition-colors hover:text-foreground sm:py-2.5"
+                      className="w-full rounded-lg bg-surface px-3 py-3 text-left text-[0.8125rem] text-muted-foreground transition-colors hover:text-foreground sm:py-2.5"
                     >
                       {suggestion}
                     </button>
                   </li>
                 ))}
               </ul>
-              <p className="mt-1 text-[11px] text-subtle">
+              <p className="mt-1 text-[0.6875rem] text-subtle">
                 Поиск идёт по {recordsLabel(memories.length)} в текущем прототипе.
               </p>
             </div>

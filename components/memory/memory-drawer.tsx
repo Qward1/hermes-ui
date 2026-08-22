@@ -15,7 +15,7 @@ import { codexJobs } from "@/lib/codex-data"
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="flex flex-col gap-2">
-      <h3 className="text-[13px] font-medium text-foreground">{title}</h3>
+      <h3 className="text-[0.8125rem] font-medium text-foreground">{title}</h3>
       {children}
     </section>
   )
@@ -29,8 +29,8 @@ function EntityLink({ label, value, href }: { label: string; value: string; href
         className="group flex items-center justify-between gap-3 rounded-lg px-2 py-2.5 transition-colors outline-none hover:bg-elevated/60 focus-visible:ring-2 focus-visible:ring-ring/60"
       >
         <span className="min-w-0">
-          <span className="block text-[10px] text-subtle">{label}</span>
-          <span className="mt-0.5 block truncate text-[12px] text-muted-foreground group-hover:text-foreground">{value}</span>
+          <span className="block text-[0.625rem] text-subtle">{label}</span>
+          <span className="mt-0.5 block truncate text-[0.75rem] text-muted-foreground group-hover:text-foreground">{value}</span>
         </span>
         <ChevronRight className="size-3.5 shrink-0 text-subtle" />
       </Link>
@@ -68,9 +68,9 @@ function Provenance({ item }: { item: MemoryItem }) {
           <Icon className="size-3.5" aria-hidden />
         </span>
         <div className="min-w-0">
-          <p className="text-[12px] text-muted-foreground">{memorySourceLabel[item.source]}</p>
-          {item.sourceLabel ? <p className="mt-0.5 text-[12px] leading-snug break-words text-foreground">{item.sourceLabel}</p> : null}
-          <p className="mt-1 text-[11px] text-subtle">{item.occurredAt}</p>
+          <p className="text-[0.75rem] text-muted-foreground">{memorySourceLabel[item.source]}</p>
+          {item.sourceLabel ? <p className="mt-0.5 text-[0.75rem] leading-snug break-words text-foreground">{item.sourceLabel}</p> : null}
+          <p className="mt-1 text-[0.6875rem] text-subtle">{item.occurredAt}</p>
         </div>
       </div>
     </Section>
@@ -100,33 +100,33 @@ function EditForm({
         onSave({ title, content, type, projectSlug: project?.slug, projectName: project?.name })
       }}
     >
-      <label className="flex flex-col gap-1.5 text-[11px] text-subtle">
+      <label className="flex flex-col gap-1.5 text-[0.6875rem] text-subtle">
         Название
         <input
           value={title}
           onChange={(event) => setTitle(event.target.value)}
           required
-          className="h-9 rounded-lg border border-input bg-elevated px-2.5 text-[13px] text-foreground"
+          className="h-9 rounded-lg border border-input bg-elevated px-2.5 text-[0.8125rem] text-foreground"
         />
       </label>
 
-      <label className="flex flex-col gap-1.5 text-[11px] text-subtle">
+      <label className="flex flex-col gap-1.5 text-[0.6875rem] text-subtle">
         Содержание
         <textarea
           value={content}
           onChange={(event) => setContent(event.target.value)}
           rows={5}
-          className="resize-none rounded-lg border border-input bg-elevated px-2.5 py-2 text-[13px] leading-relaxed text-foreground"
+          className="resize-none rounded-lg border border-input bg-elevated px-2.5 py-2 text-[0.8125rem] leading-relaxed text-foreground"
         />
       </label>
 
       <div className="grid grid-cols-2 gap-3">
-        <label className="flex flex-col gap-1.5 text-[11px] text-subtle">
+        <label className="flex flex-col gap-1.5 text-[0.6875rem] text-subtle">
           Тип
           <select
             value={type}
             onChange={(event) => setType(event.target.value as MemoryType)}
-            className="h-9 rounded-lg border border-input bg-elevated px-2 text-[13px] text-foreground"
+            className="h-9 rounded-lg border border-input bg-elevated px-2 text-[0.8125rem] text-foreground"
           >
             {memoryTypeFilters
               .filter((option) => option.id !== "all")
@@ -138,12 +138,12 @@ function EditForm({
           </select>
         </label>
 
-        <label className="flex flex-col gap-1.5 text-[11px] text-subtle">
+        <label className="flex flex-col gap-1.5 text-[0.6875rem] text-subtle">
           Проект
           <select
             value={projectSlug}
             onChange={(event) => setProjectSlug(event.target.value)}
-            className="h-9 rounded-lg border border-input bg-elevated px-2 text-[13px] text-foreground"
+            className="h-9 rounded-lg border border-input bg-elevated px-2 text-[0.8125rem] text-foreground"
           >
             <option value="">Без проекта</option>
             {projects.map((project) => (
@@ -212,7 +212,7 @@ export function MemoryDrawer({
       >
         <header className="flex shrink-0 items-start gap-3 px-4 pt-4 pb-3 md:px-5">
           <div className="min-w-0 flex-1">
-            <h2 className="text-[15px] leading-snug font-semibold text-pretty text-foreground">{item.title}</h2>
+            <h2 className="text-[0.9375rem] leading-snug font-semibold text-pretty text-foreground">{item.title}</h2>
             <div className="mt-1.5 flex flex-wrap items-center gap-2">
               <MemoryTypeTag type={item.type} />
               {item.projectSlug ? (
@@ -220,7 +220,7 @@ export function MemoryDrawer({
                   <span aria-hidden className="text-subtle/50">·</span>
                   <Link
                     href={`/projects/${item.projectSlug}`}
-                    className="rounded-md text-[11px] text-subtle transition-colors outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/60"
+                    className="rounded-md text-[0.6875rem] text-subtle transition-colors outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/60"
                   >
                     {item.projectName}
                   </Link>
@@ -257,13 +257,13 @@ export function MemoryDrawer({
             />
           ) : (
             <>
-              <p className="text-[13px] leading-relaxed text-muted-foreground">{item.content}</p>
+              <p className="text-[0.8125rem] leading-relaxed text-muted-foreground">{item.content}</p>
 
               <Provenance item={item} />
 
               {item.retentionReason ? (
                 <Section title="Почему сохранено">
-                  <p className="text-[12px] leading-relaxed text-muted-foreground">{item.retentionReason}</p>
+                  <p className="text-[0.75rem] leading-relaxed text-muted-foreground">{item.retentionReason}</p>
                 </Section>
               ) : null}
 
@@ -276,7 +276,7 @@ export function MemoryDrawer({
                 <button
                   type="button"
                   onClick={() => setConfirmForget(true)}
-                  className="h-8 rounded-lg px-2.5 text-[13px] text-subtle transition-colors outline-none hover:bg-danger/10 hover:text-danger focus-visible:ring-2 focus-visible:ring-ring/60"
+                  className="h-8 rounded-lg px-2.5 text-[0.8125rem] text-subtle transition-colors outline-none hover:bg-danger/10 hover:text-danger focus-visible:ring-2 focus-visible:ring-ring/60"
                 >
                   Забыть
                 </button>
@@ -296,10 +296,10 @@ export function MemoryDrawer({
             className="relative flex w-full max-w-sm flex-col gap-5 rounded-xl border border-border bg-elevated p-5 shadow-2xl"
           >
             <div className="flex flex-col gap-1.5">
-              <h2 id="forget-title" className="text-[15px] font-semibold">
+              <h2 id="forget-title" className="text-[0.9375rem] font-semibold">
                 Удалить эту запись из памяти?
               </h2>
-              <p className="text-[13px] leading-relaxed text-muted-foreground">
+              <p className="text-[0.8125rem] leading-relaxed text-muted-foreground">
                 Это действие удалит сохранённую запись из текущего прототипа.
               </p>
             </div>

@@ -46,7 +46,7 @@ function CreateDialog({ open, onClose, onCreate }: { open: boolean; onClose: () 
         className="relative flex w-full flex-col gap-4 rounded-t-2xl border border-border bg-elevated p-4 shadow-2xl sm:max-w-md sm:rounded-xl sm:p-5"
       >
         <div className="flex items-start justify-between gap-3">
-          <h2 id="create-memory-title" className="text-[15px] font-semibold">
+          <h2 id="create-memory-title" className="text-[0.9375rem] font-semibold">
             Добавить в память
           </h2>
           <Button variant="ghost" size="icon-sm" onClick={onClose} aria-label="Закрыть">
@@ -76,12 +76,12 @@ function CreateDialog({ open, onClose, onCreate }: { open: boolean; onClose: () 
           }}
         >
           <div className="grid grid-cols-2 gap-3">
-            <label className="flex flex-col gap-1.5 text-[11px] text-subtle">
+            <label className="flex flex-col gap-1.5 text-[0.6875rem] text-subtle">
               Тип
               <select
                 value={type}
                 onChange={(event) => setType(event.target.value as MemoryType)}
-                className="h-9 rounded-lg border border-input bg-surface px-2 text-[13px] text-foreground"
+                className="h-9 rounded-lg border border-input bg-surface px-2 text-[0.8125rem] text-foreground"
               >
                 {memoryTypeFilters
                   .filter((option) => option.id !== "all")
@@ -93,12 +93,12 @@ function CreateDialog({ open, onClose, onCreate }: { open: boolean; onClose: () 
               </select>
             </label>
 
-            <label className="flex flex-col gap-1.5 text-[11px] text-subtle">
+            <label className="flex flex-col gap-1.5 text-[0.6875rem] text-subtle">
               Проект
               <select
                 value={projectSlug}
                 onChange={(event) => setProjectSlug(event.target.value)}
-                className="h-9 rounded-lg border border-input bg-surface px-2 text-[13px] text-foreground"
+                className="h-9 rounded-lg border border-input bg-surface px-2 text-[0.8125rem] text-foreground"
               >
                 <option value="">Без проекта</option>
                 {projects.map((project) => (
@@ -110,25 +110,25 @@ function CreateDialog({ open, onClose, onCreate }: { open: boolean; onClose: () 
             </label>
           </div>
 
-          <label className="flex flex-col gap-1.5 text-[11px] text-subtle">
+          <label className="flex flex-col gap-1.5 text-[0.6875rem] text-subtle">
             Название
             <input
               value={title}
               onChange={(event) => setTitle(event.target.value)}
               required
               placeholder="Коротко о записи"
-              className="h-9 rounded-lg border border-input bg-surface px-2.5 text-[13px] text-foreground placeholder:text-subtle"
+              className="h-9 rounded-lg border border-input bg-surface px-2.5 text-[0.8125rem] text-foreground placeholder:text-subtle"
             />
           </label>
 
-          <label className="flex flex-col gap-1.5 text-[11px] text-subtle">
+          <label className="flex flex-col gap-1.5 text-[0.6875rem] text-subtle">
             Содержание
             <textarea
               value={content}
               onChange={(event) => setContent(event.target.value)}
               rows={4}
               placeholder="Что нужно запомнить?"
-              className="resize-none rounded-lg border border-input bg-surface px-2.5 py-2 text-[13px] leading-relaxed text-foreground placeholder:text-subtle"
+              className="resize-none rounded-lg border border-input bg-surface px-2.5 py-2 text-[0.8125rem] leading-relaxed text-foreground placeholder:text-subtle"
             />
           </label>
 
@@ -160,12 +160,12 @@ function FilterSelect({
   className?: string
 }) {
   return (
-    <label className={cn("flex min-w-0 flex-col gap-1 text-[11px] text-subtle sm:flex-row sm:items-center sm:gap-2", className)}>
+    <label className={cn("flex min-w-0 flex-col gap-1 text-[0.6875rem] text-subtle sm:flex-row sm:items-center sm:gap-2", className)}>
       <span className="shrink-0">{label}</span>
       <select
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className="h-9 min-w-0 rounded-lg border border-input bg-surface px-2 text-[12px] text-foreground transition-colors hover:bg-elevated sm:h-8"
+        className="h-9 min-w-0 rounded-lg border border-input bg-surface px-2 text-[0.75rem] text-foreground transition-colors hover:bg-elevated sm:h-8"
       >
         {options.map((option) => (
           <option key={option.value} value={option.value}>
@@ -257,11 +257,11 @@ export function MemoryPage() {
 
   return (
     <>
-      <div className="mx-auto flex w-full max-w-[1000px] flex-col gap-5 px-4 py-6 md:px-8 md:py-8">
+      <div className="mx-auto flex w-full max-w-[1180px] flex-col gap-5 px-4 py-6 md:px-8 md:py-8">
         <header className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div className="flex flex-col gap-1">
-            <h1 className="text-[22px] font-semibold tracking-tight">Память</h1>
-            <p className="text-[13px] text-muted-foreground">
+            <h1 className="text-[1.375rem] font-semibold tracking-tight">Память</h1>
+            <p className="text-[0.8125rem] text-muted-foreground">
               {recordsLabel(items.length)} · {projectsLabel(projectOptions.length)}
             </p>
           </div>
@@ -286,7 +286,7 @@ export function MemoryPage() {
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder="Найти решение, событие, заметку..."
-                className="h-10 w-full rounded-lg border border-input bg-surface pr-3 pl-9 text-[13px] text-foreground placeholder:text-subtle"
+                className="h-10 w-full rounded-lg border border-input bg-surface pr-3 pl-9 text-[0.8125rem] text-foreground placeholder:text-subtle"
               />
             </label>
             <Button
@@ -310,7 +310,7 @@ export function MemoryPage() {
                 aria-selected={type === option.id}
                 onClick={() => setType(option.id)}
                 className={cn(
-                  "shrink-0 border-b-2 px-2.5 py-2 text-[12px] transition-colors",
+                  "shrink-0 border-b-2 px-2.5 py-2 text-[0.75rem] transition-colors",
                   type === option.id ? "border-brand text-foreground" : "border-transparent text-muted-foreground hover:text-foreground",
                 )}
               >
@@ -323,8 +323,8 @@ export function MemoryPage() {
 
           {answerIds ? (
             <div className="flex items-center justify-between gap-3 rounded-lg bg-brand-muted px-3 py-2">
-              <p className="text-[12px] text-brand">Записи из ответа памяти · {answerIds.length}</p>
-              <button type="button" onClick={() => setAnswerIds(null)} className="text-[12px] text-brand hover:underline">
+              <p className="text-[0.75rem] text-brand">Записи из ответа памяти · {answerIds.length}</p>
+              <button type="button" onClick={() => setAnswerIds(null)} className="text-[0.75rem] text-brand hover:underline">
                 Показать все
               </button>
             </div>
@@ -336,10 +336,10 @@ export function MemoryPage() {
             {grouped.map((group) => (
               <section key={group.bucket ?? "results"} className="flex flex-col gap-1.5">
                 <div className="flex items-baseline justify-between gap-2 px-2.5">
-                  <h2 className="text-[12px] font-medium text-subtle">
+                  <h2 className="text-[0.75rem] font-medium text-subtle">
                     {group.bucket ? memoryBucketLabel[group.bucket] : "Результаты"}
                   </h2>
-                  <span className="text-[11px] text-subtle tabular-nums">{group.items.length}</span>
+                  <span className="text-[0.6875rem] text-subtle tabular-nums">{group.items.length}</span>
                 </div>
                 <ul className="flex flex-col divide-y divide-border/60">
                   {group.items.map((item) => (
@@ -351,8 +351,8 @@ export function MemoryPage() {
           </div>
         ) : (
           <div className="flex flex-col items-center gap-2 rounded-xl bg-surface/60 px-6 py-14 text-center">
-            <p className="text-[14px] font-medium">Ничего не найдено</p>
-            <p className="max-w-xs text-[12px] leading-relaxed text-muted-foreground">
+            <p className="text-[0.875rem] font-medium">Ничего не найдено</p>
+            <p className="max-w-xs text-[0.75rem] leading-relaxed text-muted-foreground">
               Попробуйте изменить фильтры или спросить Hermes иначе.
             </p>
             <Button variant="ghost" size="sm" className="mt-1" onClick={resetFilters}>
@@ -367,7 +367,7 @@ export function MemoryPage() {
           <button type="button" aria-label="Закрыть фильтры" className="absolute inset-0 bg-background/80" onClick={() => setFiltersOpen(false)} />
           <section role="dialog" aria-modal="true" aria-label="Фильтры памяти" className="relative flex w-full flex-col gap-5 rounded-t-2xl border-t border-border bg-elevated p-4 pb-8">
             <div className="flex items-center justify-between">
-              <h2 className="text-[15px] font-semibold">Фильтры</h2>
+              <h2 className="text-[0.9375rem] font-semibold">Фильтры</h2>
               <Button variant="ghost" size="icon-sm" onClick={() => setFiltersOpen(false)} aria-label="Закрыть">
                 <X />
               </Button>
