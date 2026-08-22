@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react"
 import { Check, ChevronLeft, ChevronRight, X } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { ModelsSettings } from "@/components/settings/models-settings"
 import {
   AutomationSettings,
   CodexSettings,
@@ -19,6 +20,7 @@ import { dataSources, defaultSettings, sourceStateLabel, type UserSettings } fro
 const sections = [
   { id: "general", label: "Общие", Component: GeneralSettings },
   { id: "hermes", label: "Hermes", Component: HermesSettings },
+  { id: "models", label: "Модели", Component: ModelsSettings },
   { id: "telegram", label: "Telegram", Component: TelegramSettings },
   { id: "notifications", label: "Уведомления", Component: NotificationSettings },
   { id: "memory", label: "Память", Component: MemorySettings },

@@ -1,6 +1,8 @@
 "use client"
 
 import { useState } from "react"
+import { ModelControls } from "@/components/models/model-controls"
+import { useModels } from "@/components/models/models-store"
 import { ArrowLeft, ArrowUp, FileText, Lightbulb, ListChecks, PanelRight, Paperclip, Sparkles, Terminal, User } from "lucide-react"
 import { cn } from "@/lib/utils"
 import type { Conversation, ConversationActor, MessageSource } from "@/lib/conversations-data"
@@ -40,6 +42,8 @@ function Sources({ sources }: { sources: MessageSource[] }) {
 
 export function ConversationView({ conversation, onBack, onOpenContext }: { conversation: Conversation; onBack: () => void; onOpenContext: () => void }) {
   const [draft, setDraft] = useState("")
+  const { getPreference, setPreference } = useModels()
+  const preferenceId = `chat-${conversation.id}`
 
   return (
     <section className="flex h-full min-h-0 flex-col bg-background" aria-label={conversation.title}>
@@ -91,6 +95,9 @@ export function ConversationView({ conversation, onBack, onOpenContext }: { conv
       </div>
 
       <footer className="shrink-0 border-t border-border bg-background px-3 py-3 md:px-6">
+  <div className="mx-auto mb-2 max-w-[760px] rounded-xl bg-elevated/60 p-2">
+  <ModelControls compact value={getPreference(preferenceId)} onChange={(value) => setPreference(preferenceId, value)} />
+  </div>
         <form onSubmit={(event) => { event.preventDefault(); setDraft("") }} className="mx-auto flex max-w-[760px] items-end gap-2 rounded-xl bg-elevated p-2 focus-within:ring-2 focus-within:ring-ring/50">
           <button type="button" aria-label="Прикрепить файл" className="grid size-8 shrink-0 place-items-center rounded-lg text-subtle hover:bg-surface hover:text-foreground"><Paperclip className="size-4" /></button>
           <label className="min-w-0 flex-1"><span className="sr-only">Сообщение</span><textarea value={draft} onChange={(event) => setDraft(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing && event.keyCode !== 229) { event.preventDefault(); event.currentTarget.form?.requestSubmit() } }} rows={1} placeholder="Сообщение Hermes…" className="max-h-32 min-h-8 w-full resize-none bg-transparent py-1.5 text-[0.8125rem] text-foreground outline-none placeholder:text-subtle" /></label>

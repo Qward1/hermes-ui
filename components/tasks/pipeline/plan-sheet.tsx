@@ -15,6 +15,7 @@ import {
   type ResourceMode,
 } from "@/lib/pipeline-data"
 import type { Task } from "@/lib/tasks-data"
+import { resourcePolicy } from "@/lib/models-data"
 
 function Block({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -324,7 +325,7 @@ export function PlanSheet({
                   >
                     {mode.label}
                   </span>
-                  <span className="text-[0.6875rem] leading-snug text-muted-foreground">{mode.hint}</span>
+                  <span className="text-[0.6875rem] leading-snug text-muted-foreground">{resourcePolicy[mode.id]?.detail ?? mode.hint}</span>
                 </button>
               ))}
             </div>
