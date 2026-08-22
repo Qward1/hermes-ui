@@ -1,6 +1,7 @@
 "use client"
 
 import { Search, SlidersHorizontal, X } from "lucide-react"
+import { SelectField } from "@/components/ui/select"
 import { cn } from "@/lib/utils"
 import { taskStatuses, executors, type TaskStatus } from "@/lib/tasks-data"
 import { priorityLabel, type Priority } from "@/lib/mock-data"
@@ -29,7 +30,7 @@ const views: { id: TaskView; label: string }[] = [
   { id: "all", label: "Все" },
 ]
 
-/** Compact native select styled to match the existing controls. */
+/** Compact filter pill built on the shared Select primitive. */
 function FilterSelect({
   label,
   value,
@@ -44,24 +45,20 @@ function FilterSelect({
   active: boolean
 }) {
   return (
-    <select
+    <SelectField
       aria-label={label}
+      size="sm"
       value={value}
-      onChange={(event) => onChange(event.target.value)}
+      onValueChange={onChange}
+      options={[{ value: "all", label }, ...options]}
       className={cn(
-        "h-8 shrink-0 rounded-lg px-2 text-[0.8125rem] transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/60",
+        "w-auto shrink-0 border-transparent px-2 text-[0.8125rem]",
         active
-          ? "bg-brand-muted font-medium text-brand"
+          ? "bg-brand-muted font-medium text-brand hover:border-transparent"
           : "bg-surface text-muted-foreground hover:bg-elevated hover:text-foreground",
       )}
-    >
-      <option value="all">{label}</option>
-      {options.map((option) => (
-        <option key={option.value} value={option.value}>
-          {option.label}
-        </option>
-      ))}
-    </select>
+      contentClassName="min-w-[10rem]"
+    />
   )
 }
 

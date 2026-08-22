@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react"
 import { ArrowRight, Sparkles, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { SelectField } from "@/components/ui/select"
 import {
   automationFromInterpretation,
   cadenceLabel,
@@ -69,39 +70,31 @@ function ManualEdit({
       </div>
 
       <div className="grid gap-3 sm:grid-cols-2">
-        <label className="flex flex-col gap-1.5 text-[0.6875rem] text-subtle">
+        <div className="flex flex-col gap-1.5 text-[0.6875rem] text-subtle">
           Проект
-          <select
-            value={draft.projectSlug ?? ""}
-            onChange={(event) => onChange({ projectSlug: event.target.value || undefined })}
-            className="h-9 rounded-lg border border-input bg-surface px-2 text-[0.8125rem] text-foreground"
-          >
-            <option value="">Все проекты</option>
-            {projects.map((project) => (
-              <option key={project.slug} value={project.slug}>
-                {project.name}
-              </option>
-            ))}
-          </select>
-        </label>
+          <SelectField
+            aria-label="Проект"
+            value={draft.projectSlug ?? "all"}
+            onValueChange={(value) => onChange({ projectSlug: value === "all" ? undefined : value })}
+            options={[
+              { value: "all", label: "Все проекты" },
+              ...projects.map((project) => ({ value: project.slug, label: project.name })),
+            ]}
+          />
+        </div>
 
-        <label className="flex flex-col gap-1.5 text-[0.6875rem] text-subtle">
+        <div className="flex flex-col gap-1.5 text-[0.6875rem] text-subtle">
           Куда отправлять
-          <select
+          <SelectField
+            aria-label="Куда отправлять"
             value={`${draft.destination.channel}|${draft.destination.target}`}
-            onChange={(event) => {
-              const [channel, target] = event.target.value.split("|")
+            onValueChange={(value) => {
+              const [channel, target] = value.split("|")
               onChange({ destination: { channel: channel as "telegram" | "web", target } })
             }}
-            className="h-9 rounded-lg border border-input bg-surface px-2 text-[0.8125rem] text-foreground"
-          >
-            {destinations.map((option) => (
-              <option key={option.value} value={option.value}>
-                {option.label}
-              </option>
-            ))}
-          </select>
-        </label>
+            options={destinations}
+          />
+        </div>
       </div>
 
       <div className="flex justify-end">

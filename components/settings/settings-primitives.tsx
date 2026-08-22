@@ -2,6 +2,7 @@
 
 import Link from "next/link"
 import { ChevronRight } from "lucide-react"
+import { SelectField } from "@/components/ui/select"
 import { cn } from "@/lib/utils"
 
 /** One setting per row: label, optional explanation, control on the right. */
@@ -93,18 +94,14 @@ export function SettingSelect({
   label: string
 }) {
   return (
-    <select
+    <SelectField
       aria-label={label}
+      size="sm"
       value={value}
-      onChange={(event) => onChange(event.target.value)}
-      className="h-8 w-full rounded-lg bg-elevated/70 px-2.5 text-[0.75rem] text-foreground transition-colors outline-none hover:bg-elevated focus-visible:ring-2 focus-visible:ring-ring/60 sm:w-auto"
-    >
-      {options.map((option) => (
-        <option key={option.id} value={option.id}>
-          {option.label}
-        </option>
-      ))}
-    </select>
+      onValueChange={onChange}
+      options={options.map((option) => ({ value: option.id, label: option.label }))}
+      className="w-full sm:w-auto sm:min-w-[9rem]"
+    />
   )
 }
 

@@ -3,12 +3,10 @@
 import { useEffect, useState } from "react"
 import { Check, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { SelectField } from "@/components/ui/select"
 import { projects } from "@/lib/projects-data"
 import { chainLabel, projectNameBySlug, stepsLabel, type Workflow } from "@/lib/skills-data"
 import type { WorkflowRunResult } from "@/components/skills/skills-store"
-
-const inputClass =
-  "h-9 w-full rounded-lg border border-input bg-surface px-2.5 text-[0.8125rem] text-foreground transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
 
 export function RunWorkflowSheet({
   workflow,
@@ -133,23 +131,20 @@ export function RunWorkflowSheet({
               <p className="text-[0.6875rem] text-subtle">{stepsLabel(workflow.steps.length)}</p>
             </div>
 
-            <label className="flex flex-col gap-1.5">
+            <div className="flex flex-col gap-1.5">
               <span className="text-[0.75rem] font-medium text-foreground">
                 Проект <span className="font-normal text-subtle">— не обязательно</span>
               </span>
-              <select
-                value={projectSlug}
-                onChange={(event) => setProjectSlug(event.target.value)}
-                className={inputClass}
-              >
-                <option value="">Без проекта</option>
-                {projects.map((project) => (
-                  <option key={project.slug} value={project.slug}>
-                    {project.name}
-                  </option>
-                ))}
-              </select>
-            </label>
+              <SelectField
+                aria-label="Проект"
+                value={projectSlug || "none"}
+                onValueChange={(value) => setProjectSlug(value === "none" ? "" : value)}
+                options={[
+                  { value: "none", label: "Без проекта" },
+                  ...projects.map((project) => ({ value: project.slug, label: project.name })),
+                ]}
+              />
+            </div>
 
             <label className="flex items-start gap-2.5 rounded-lg bg-elevated/40 px-3 py-2.5">
               <input

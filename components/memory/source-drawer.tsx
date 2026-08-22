@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react"
 import { ArrowLeftRight, Pause, Play, Plus, RefreshCw, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { SelectField } from "@/components/ui/select"
 import { cn } from "@/lib/utils"
 import { SourceStatusTag, sourceKindIcon } from "@/components/memory/source-primitives"
 import { ingestedKinds, type MemorySourceEntry } from "@/lib/memory-sources-data"
@@ -49,20 +50,14 @@ function AddFolderForm({
         onAdd(value)
       }}
     >
-      <label className="min-w-0 flex-1">
-        <span className="sr-only">Папка</span>
-        <select
+      <div className="min-w-0 flex-1">
+        <SelectField
+          aria-label="Папка"
           value={value}
-          onChange={(event) => setValue(event.target.value as VaultFolder)}
-          className="h-9 w-full min-w-0 rounded-lg border border-input bg-surface px-2.5 text-[0.8125rem] text-foreground"
-        >
-          {available.map((folder) => (
-            <option key={folder} value={folder}>
-              {folder}
-            </option>
-          ))}
-        </select>
-      </label>
+          onValueChange={(next) => setValue(next as VaultFolder)}
+          options={available.map((folder) => ({ value: folder, label: folder }))}
+        />
+      </div>
       <div className="flex shrink-0 items-center gap-2">
         <Button type="button" variant="ghost" size="sm" className="h-9 px-3" onClick={onCancel}>
           Отмена

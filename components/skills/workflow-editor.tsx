@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react"
 import { ArrowDown, ArrowUp, Plus, Trash2, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { SelectField } from "@/components/ui/select"
 import { cn } from "@/lib/utils"
 import { agents } from "@/lib/agents-data"
 import { projects } from "@/lib/projects-data"
@@ -185,18 +186,14 @@ export function WorkflowEditor({
                         {index + 1}
                       </span>
 
-                      <select
+                      <SelectField
                         aria-label={`Агент шага ${index + 1}`}
+                        size="sm"
                         value={step.agentId}
-                        onChange={(event) => patchStep(index, { agentId: event.target.value })}
-                        className="h-8 min-w-0 flex-1 rounded-md bg-surface px-1.5 text-[0.8125rem] text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
-                      >
-                        {agents.map((agent) => (
-                          <option key={agent.id} value={agent.id}>
-                            {agent.name}
-                          </option>
-                        ))}
-                      </select>
+                        onValueChange={(value) => patchStep(index, { agentId: value })}
+                        options={agents.map((agent) => ({ value: agent.id, label: agent.name }))}
+                        className="min-w-0 flex-1"
+                      />
 
                       <div className="flex shrink-0 items-center gap-0.5">
                         <IconAction
@@ -239,19 +236,18 @@ export function WorkflowEditor({
                       className="h-8 w-full rounded-md bg-surface px-2 text-[0.75rem] text-muted-foreground outline-none placeholder:text-subtle focus-visible:ring-2 focus-visible:ring-ring/60"
                     />
 
-                    <select
+                    <SelectField
                       aria-label={`Навык для шага ${index + 1}`}
-                      value={step.skillId ?? ""}
-                      onChange={(event) => patchStep(index, { skillId: event.target.value || undefined })}
-                      className="h-8 w-full rounded-md bg-surface px-1.5 text-[0.75rem] text-muted-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
-                    >
-                      <option value="">Без навыка</option>
-                      {skills.map((skill) => (
-                        <option key={skill.id} value={skill.id}>
-                          {skill.name}
-                        </option>
-                      ))}
-                    </select>
+                      size="sm"
+                      value={step.skillId ?? "none"}
+                      onValueChange={(value) =>
+                        patchStep(index, { skillId: value === "none" ? undefined : value })
+                      }
+                      options={[
+                        { value: "none", label: "Без навыка" },
+                        ...skills.map((skill) => ({ value: skill.id, label: skill.name })),
+                      ]}
+                    />
                   </li>
                 ))}
               </ol>

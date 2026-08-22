@@ -5,6 +5,7 @@ import Link from "next/link"
 import { ArrowDown, ArrowUp, ChevronRight, Plus, Trash2, X } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
+import { SelectField } from "@/components/ui/select"
 import { useAgents } from "@/components/agents/agents-store"
 import { LimitsBlock } from "@/components/tasks/pipeline/pipeline-primitives"
 import {
@@ -194,22 +195,18 @@ export function PlanSheet({
                     <span className="w-3.5 shrink-0 text-[0.6875rem] text-subtle tabular-nums">{index + 1}</span>
 
                     {editing ? (
-                      <select
+                      <SelectField
                         aria-label={`Агент шага ${index + 1}`}
+                        size="sm"
                         value={step.agentId}
-                        onChange={(event) => {
+                        onValueChange={(value) => {
                           const next = [...plan]
-                          next[index] = { ...step, agentId: event.target.value }
+                          next[index] = { ...step, agentId: value as string }
                           setPlan(next)
                         }}
-                        className="h-7 min-w-0 flex-1 rounded-md bg-surface px-1.5 text-[0.8125rem] text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
-                      >
-                        {selectable.map((agent) => (
-                          <option key={agent.id} value={agent.id}>
-                            {agent.name}
-                          </option>
-                        ))}
-                      </select>
+                        options={selectable.map((agent) => ({ value: agent.id, label: agent.name }))}
+                        className="h-7 min-w-0 flex-1"
+                      />
                     ) : (
                       <span
                         className={cn(

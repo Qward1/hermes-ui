@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react"
 import { X } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { SelectField } from "@/components/ui/select"
 import { cn } from "@/lib/utils"
 import { agents, availableTools, type AgentTool } from "@/lib/agents-data"
 import { projects } from "@/lib/projects-data"
@@ -213,16 +214,18 @@ export function SkillEditor({
             />
           </div>
 
-          <Field label="Статус">
-            <select
+          <div className="flex flex-col gap-1.5">
+            <span className="text-[0.75rem] font-medium text-foreground">Статус</span>
+            <SelectField
+              aria-label="Статус"
               value={draft.enabled ? "on" : "off"}
-              onChange={(event) => patch({ enabled: event.target.value === "on" })}
-              className={inputClass}
-            >
-              <option value="on">Активен</option>
-              <option value="off">Отключён</option>
-            </select>
-          </Field>
+              onValueChange={(value) => patch({ enabled: value === "on" })}
+              options={[
+                { value: "on", label: "Активен" },
+                { value: "off", label: "Отключён" },
+              ]}
+            />
+          </div>
         </div>
 
         <footer className="flex shrink-0 items-center gap-2 border-t border-border px-4 py-3 md:px-5">
