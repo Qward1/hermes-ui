@@ -32,8 +32,8 @@ export const primaryNav: NavItem[] = [
 ]
 
 export const secondaryNav: NavItem[] = [
-  { id: "system", label: "Система", icon: Activity },
-  { id: "settings", label: "Настройки", icon: Settings },
+  { id: "system", label: "Система", icon: Activity, href: "/system" },
+  { id: "settings", label: "Настройки", icon: Settings, href: "/settings" },
 ]
 
 export const mobileNav: NavItem[] = [
