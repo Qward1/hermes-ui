@@ -1,24 +1,39 @@
 "use client"
 
 import { useState } from "react"
-import { ArrowLeft, ArrowUp, FileText, Lightbulb, ListChecks, PanelRight, Paperclip, Sparkles, Terminal } from "lucide-react"
+import { ArrowLeft, ArrowUp, FileText, Lightbulb, ListChecks, PanelRight, Paperclip, Sparkles, Terminal, User } from "lucide-react"
 import { cn } from "@/lib/utils"
 import type { Conversation, ConversationActor, MessageSource } from "@/lib/conversations-data"
 
-const actorMeta: Record<ConversationActor, { label: string; icon: typeof Sparkles }> = {
-  me: { label: "Вы", icon: Sparkles },
-  hermes: { label: "Hermes", icon: Sparkles },
-  codex: { label: "Codex", icon: Terminal },
+const actorMeta: Record<ConversationActor, { label: string; icon: typeof Sparkles; avatar: string }> = {
+  me: { label: "Вы", icon: User, avatar: "bg-elevated text-muted-foreground" },
+  hermes: { label: "Hermes", icon: Sparkles, avatar: "bg-brand-muted text-brand" },
+  codex: { label: "Codex", icon: Terminal, avatar: "bg-elevated text-muted-foreground" },
 }
 const sourceIcon = { file: FileText, decision: Lightbulb, task: ListChecks }
 
 function Sources({ sources }: { sources: MessageSource[] }) {
   return (
-    <div className="mt-3 flex flex-wrap gap-1.5">
-      {sources.map((source) => {
-        const Icon = sourceIcon[source.kind]
-        return <button key={source.id} type="button" className="flex items-center gap-1.5 rounded-lg bg-background/60 px-2 py-1.5 text-left transition-colors hover:bg-elevated"><Icon className="size-3 text-subtle" /><span><span className="block text-[11px] text-muted-foreground">{source.label}</span><span className="block text-[10px] text-subtle">{source.detail}</span></span></button>
-      })}
+    <div className="mt-3 flex flex-col gap-1 border-t border-border/60 pt-2.5">
+      <span className="text-[10px] font-medium tracking-[0.1em] text-subtle uppercase">Источники</span>
+      <div className="flex flex-wrap gap-1.5">
+        {sources.map((source) => {
+          const Icon = sourceIcon[source.kind]
+          return (
+            <button
+              key={source.id}
+              type="button"
+              className="flex items-center gap-1.5 rounded-lg bg-background/70 px-2 py-1.5 text-left transition-colors outline-none hover:bg-background focus-visible:ring-2 focus-visible:ring-ring/60"
+            >
+              <Icon className="size-3 shrink-0 text-subtle" />
+              <span>
+                <span className="block text-[11px] leading-tight text-foreground">{source.label}</span>
+                <span className="block text-[10px] leading-tight text-subtle">{source.detail}</span>
+              </span>
+            </button>
+          )
+        })}
+      </div>
     </div>
   )
 }
@@ -49,11 +64,25 @@ export function ConversationView({ conversation, onBack, onOpenContext }: { conv
             const Icon = meta.icon
             const mine = message.actor === "me"
             return (
-              <article key={message.id} className={cn("flex gap-3", mine && "flex-row-reverse")}>
-                <span className={cn("mt-0.5 grid size-7 shrink-0 place-items-center rounded-lg", mine ? "bg-brand-muted text-brand" : "bg-elevated text-muted-foreground")}><Icon className="size-3.5" /></span>
-                <div className={cn("min-w-0 max-w-[88%]", mine && "text-right")}>
-                  <div className={cn("mb-1 flex items-baseline gap-2", mine && "justify-end")}><span className="text-[11px] font-medium text-muted-foreground">{meta.label}</span><span className="text-[10px] text-subtle/80">{message.at}</span></div>
-                  <div className={cn("rounded-xl px-3.5 py-3 text-left text-[13px] leading-relaxed", mine ? "bg-brand-muted text-foreground" : "bg-surface text-muted-foreground")}><p>{message.text}</p>{message.sources ? <Sources sources={message.sources} /> : null}</div>
+              <article key={message.id} className="flex gap-3">
+                <span className={cn("mt-0.5 grid size-7 shrink-0 place-items-center rounded-lg", meta.avatar)}>
+                  <Icon className="size-3.5" />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <div className="mb-1 flex items-baseline gap-2">
+                    <span className="text-[12px] font-semibold text-foreground">{meta.label}</span>
+                    <span className="text-[10px] text-subtle/80 tabular-nums">{message.at}</span>
+                  </div>
+                  {/* Author + surface carry the distinction — no colored bubbles. */}
+                  <div
+                    className={cn(
+                      "text-[13px] leading-relaxed text-foreground/90",
+                      mine ? "pr-2" : "rounded-xl bg-surface px-3.5 py-3",
+                    )}
+                  >
+                    <p className="text-pretty">{message.text}</p>
+                    {message.sources ? <Sources sources={message.sources} /> : null}
+                  </div>
                 </div>
               </article>
             )
