@@ -1,6 +1,7 @@
 "use client"
 
 import { cn } from "@/lib/utils"
+import { Button } from "@/components/ui/button"
 import { ApprovalBlock, PlanChain } from "@/components/tasks/pipeline/pipeline-primitives"
 import { agentName, formatTokens, totalTokens, type AgentExecution } from "@/lib/pipeline-data"
 import type { Task } from "@/lib/tasks-data"
@@ -52,17 +53,12 @@ export function PipelineCard({
 
       {/* Current worker: status + elapsed only, never a percentage. */}
       {running ? (
-        <div className="flex flex-col gap-0.5">
-          <span className="flex items-center gap-1.5 text-[0.6875rem]">
+        <div className="flex min-w-0 flex-col gap-0.5">
+          <span className="flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[0.6875rem]">
             <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-success" />
-            <span className="font-medium text-muted-foreground">{agentName(running.agentId)} работает</span>
+            <span className="min-w-0 font-medium text-muted-foreground">{agentName(running.agentId)} работает</span>
             {task.run?.elapsed ? (
-              <>
-                <span aria-hidden className="text-subtle/70">
-                  ·
-                </span>
-                <span className="text-subtle tabular-nums">{task.run.elapsed}</span>
-              </>
+              <span className="shrink-0 text-subtle tabular-nums">· {task.run.elapsed}</span>
             ) : null}
           </span>
           {running.lastStep ? (
@@ -95,7 +91,7 @@ export function PipelineCard({
       />
 
       {/* Stage-specific actions. Every one of these does something. */}
-      <div className="flex flex-wrap items-center gap-1">
+      <div className="flex min-w-0 flex-col gap-1">
         {execution.stage === "idea" ? (
           <CardAction label="Разобрать с Hermes" primary onClick={() => onDiscuss(task.id)} />
         ) : null}
@@ -105,18 +101,18 @@ export function PipelineCard({
         ) : null}
 
         {execution.stage === "ready" ? (
-          <>
+          <div className="grid min-w-0 grid-cols-2 gap-1">
             <CardAction label="Запустить" primary onClick={() => onPrepare(task.id)} />
-            <CardAction label="Изменить план" onClick={() => onPrepare(task.id)} />
-          </>
+            <CardAction label="План" accessibleLabel="Изменить план" onClick={() => onPrepare(task.id)} />
+          </div>
         ) : null}
 
         {(execution.stage === "executing" || execution.stage === "checking") && running ? (
-          <CardAction label="Завершить этап" onClick={() => onAdvance(task.id)} />
+          <CardAction label="Завершить" accessibleLabel="Завершить этап" onClick={() => onAdvance(task.id)} />
         ) : null}
 
         {execution.stage === "review" ? (
-          <CardAction label="Посмотреть результат" primary onClick={() => onReview(task.id)} />
+          <CardAction label="Результат" accessibleLabel="Посмотреть результат" primary onClick={() => onReview(task.id)} />
         ) : null}
       </div>
     </article>
@@ -125,28 +121,28 @@ export function PipelineCard({
 
 function CardAction({
   label,
+  accessibleLabel,
   onClick,
   primary,
 }: {
   label: string
+  accessibleLabel?: string
   onClick: () => void
   primary?: boolean
 }) {
   return (
-    <button
+    <Button
       type="button"
+      size="sm"
+      variant={primary ? "secondary" : "ghost"}
+      aria-label={accessibleLabel}
       onClick={(event) => {
         event.stopPropagation()
         onClick()
       }}
-      className={cn(
-        "h-7 rounded-md px-2 text-[0.75rem] transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/60",
-        primary
-          ? "bg-brand-muted font-medium text-brand hover:bg-brand/20"
-          : "text-muted-foreground hover:bg-elevated hover:text-foreground",
-      )}
+      className="min-w-0 w-full"
     >
       {label}
-    </button>
+    </Button>
   )
 }

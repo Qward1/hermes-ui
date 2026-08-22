@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react"
 import { X } from "lucide-react"
+import { Button } from "@/components/ui/button"
 import { StepList, UsageBlock } from "@/components/tasks/pipeline/pipeline-primitives"
 import type { AgentExecution } from "@/lib/pipeline-data"
 import type { Task } from "@/lib/tasks-data"
@@ -128,47 +129,41 @@ export function ReviewSheet({
           ) : null}
         </div>
 
-        <footer className="flex shrink-0 items-center gap-2 border-t border-border bg-surface px-4 py-3 md:px-5">
+        <footer className="grid shrink-0 grid-cols-1 gap-2 border-t border-border bg-surface px-4 py-3 min-[380px]:grid-cols-2 md:px-5">
           {returning ? (
             <>
-              <button
+              <Button
                 type="button"
+                size="lg"
                 disabled={!note.trim()}
                 onClick={() => {
                   onReturn(note.trim())
                   onClose()
                 }}
-                className="h-9 flex-1 rounded-lg bg-brand text-[0.8125rem] font-medium text-brand-foreground transition-opacity outline-none hover:opacity-90 focus-visible:ring-2 focus-visible:ring-ring/60 disabled:opacity-40"
+                className="w-full min-w-0"
               >
                 Вернуть в работу
-              </button>
-              <button
-                type="button"
-                onClick={() => setReturning(false)}
-                className="h-9 rounded-lg px-3 text-[0.8125rem] text-muted-foreground transition-colors outline-none hover:bg-elevated hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/60"
-              >
+              </Button>
+              <Button type="button" size="lg" variant="ghost" onClick={() => setReturning(false)} className="w-full min-w-0">
                 Отмена
-              </button>
+              </Button>
             </>
           ) : (
             <>
-              <button
+              <Button
                 type="button"
+                size="lg"
                 onClick={() => {
                   onAccept()
                   onClose()
                 }}
-                className="h-9 flex-1 rounded-lg bg-brand text-[0.8125rem] font-medium text-brand-foreground transition-opacity outline-none hover:opacity-90 focus-visible:ring-2 focus-visible:ring-ring/60"
+                className="w-full min-w-0"
               >
                 Принять
-              </button>
-              <button
-                type="button"
-                onClick={() => setReturning(true)}
-                className="h-9 rounded-lg px-3 text-[0.8125rem] text-muted-foreground transition-colors outline-none hover:bg-elevated hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/60"
-              >
+              </Button>
+              <Button type="button" size="lg" variant="ghost" onClick={() => setReturning(true)} className="w-full min-w-0">
                 Вернуть в работу
-              </button>
+              </Button>
             </>
           )}
         </footer>

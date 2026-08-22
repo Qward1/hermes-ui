@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { Check, ChevronRight, Minus, X } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { Button } from "@/components/ui/button"
 import {
   agentName,
   formatTokens,
@@ -17,9 +18,9 @@ export function PlanChain({ plan, className }: { plan: AgentStep[]; className?: 
   if (!visible.length) return null
 
   return (
-    <p className={cn("flex flex-wrap items-center gap-x-1 gap-y-0.5 text-[0.75rem]", className)}>
+    <p className={cn("flex min-w-0 flex-wrap items-center gap-x-1 gap-y-0.5 text-[0.75rem] leading-snug", className)}>
       {visible.map((step, index) => (
-        <span key={`${step.agentId}-${index}`} className="flex items-center gap-1">
+        <span key={`${step.agentId}-${index}`} className="inline-flex min-w-0 items-center gap-1">
           {index > 0 ? (
             <span aria-hidden className="text-subtle/60">
               →
@@ -171,9 +172,9 @@ export function UsageBlock({ execution }: { execution: AgentExecution }) {
   return (
     <div className="flex flex-col gap-1">
       {used.map((step, index) => (
-        <div key={`${step.agentId}-${index}`} className="flex items-baseline justify-between gap-2">
-          <span className="text-[0.75rem] text-subtle">{agentName(step.agentId)}</span>
-          <span className="text-[0.75rem] text-subtle tabular-nums">{formatTokens(step.tokens!)} tokens</span>
+        <div key={`${step.agentId}-${index}`} className="flex min-w-0 items-baseline justify-between gap-3">
+          <span className="min-w-0 truncate text-[0.75rem] text-subtle">{agentName(step.agentId)}</span>
+          <span className="shrink-0 whitespace-nowrap text-[0.75rem] text-subtle tabular-nums">{formatTokens(step.tokens!)} tokens</span>
         </div>
       ))}
       <div className="mt-0.5 flex items-baseline justify-between gap-2 border-t border-border/60 pt-1">
@@ -199,27 +200,30 @@ export function ApprovalBlock({
       <p className="text-[0.75rem] font-medium text-warning">Требуется подтверждение</p>
       <p className="mt-1 text-[0.8125rem] leading-snug text-foreground">{execution.pendingApproval.title}</p>
       <p className="mt-1 text-[0.75rem] leading-snug text-muted-foreground">{execution.pendingApproval.detail}</p>
-      <div className="mt-2.5 flex items-center gap-1.5">
-        <button
+      <div className="mt-2.5 grid min-w-0 grid-cols-1 gap-1.5 min-[360px]:grid-cols-2 md:grid-cols-1">
+        <Button
           type="button"
+          size="sm"
           onClick={(event) => {
             event.stopPropagation()
             onResolve(true)
           }}
-          className="h-7 rounded-md bg-brand px-2.5 text-[0.75rem] font-medium text-brand-foreground transition-opacity outline-none hover:opacity-90 focus-visible:ring-2 focus-visible:ring-ring/60"
+          className="w-full min-w-0"
         >
           Подтвердить
-        </button>
-        <button
+        </Button>
+        <Button
           type="button"
+          size="sm"
+          variant="destructive"
           onClick={(event) => {
             event.stopPropagation()
             onResolve(false)
           }}
-          className="h-7 rounded-md px-2.5 text-[0.75rem] text-muted-foreground transition-colors outline-none hover:bg-danger/10 hover:text-danger focus-visible:ring-2 focus-visible:ring-ring/60"
+          className="w-full min-w-0"
         >
           Отклонить
-        </button>
+        </Button>
       </div>
     </div>
   )

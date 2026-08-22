@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react"
 import { X } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { Button } from "@/components/ui/button"
 import { useAgents } from "@/components/agents/agents-store"
 import { AgentStatusTag } from "@/components/agents/agent-primitives"
 
@@ -95,17 +96,18 @@ export function AssignAgentSheet({
         </div>
 
         <footer className="flex shrink-0 items-center gap-2 border-t border-border px-4 py-3">
-          <button
+          <Button
             type="button"
+            size="lg"
             disabled={!selected}
             onClick={() => {
               if (selected) onAssign(selected)
               onClose()
             }}
-            className="h-9 flex-1 rounded-lg bg-brand text-[0.8125rem] font-medium text-brand-foreground transition-opacity outline-none hover:opacity-90 focus-visible:ring-2 focus-visible:ring-ring/60 disabled:opacity-40"
+            className="w-full min-w-0"
           >
             Передать
-          </button>
+          </Button>
         </footer>
       </div>
     </>

@@ -2,6 +2,7 @@
 
 import { useState } from "react"
 import { UserPlus } from "lucide-react"
+import { Button } from "@/components/ui/button"
 import { AssignAgentSheet } from "@/components/tasks/pipeline/assign-agent-sheet"
 import {
   ApprovalBlock,
@@ -15,9 +16,9 @@ import type { Task } from "@/lib/tasks-data"
 
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="flex items-baseline justify-between gap-3">
+    <div className="flex min-w-0 flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
       <span className="shrink-0 text-[0.6875rem] text-subtle">{label}</span>
-      <div className="min-w-0 text-right">{children}</div>
+      <div className="min-w-0 max-w-full text-right break-words">{children}</div>
     </div>
   )
 }
@@ -99,24 +100,26 @@ export function TaskPipelineSection({ task }: { task: Task }) {
         </div>
       ) : null}
 
-      <div className="flex flex-wrap items-center gap-1.5 border-t border-border/60 pt-2.5">
-        <button
+      <div className="grid min-w-0 grid-cols-1 gap-1.5 border-t border-border/60 pt-2.5 sm:grid-cols-2">
+        <Button
           type="button"
+          variant="secondary"
           onClick={() => setAssignOpen(true)}
-          className="flex h-8 items-center gap-1.5 rounded-lg bg-surface px-2.5 text-[0.8125rem] text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/60"
+          className="w-full min-w-0"
         >
-          <UserPlus className="size-3.5" />
+          <UserPlus data-icon="inline-start" />
           Передать агенту
-        </button>
+        </Button>
 
         {running ? (
-          <button
+          <Button
             type="button"
+            variant="ghost"
             onClick={() => pipeline.advance(task.id)}
-            className="h-8 rounded-lg px-2.5 text-[0.8125rem] text-muted-foreground transition-colors outline-none hover:bg-surface hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/60"
+            className="w-full min-w-0"
           >
             Завершить этап
-          </button>
+          </Button>
         ) : null}
       </div>
 

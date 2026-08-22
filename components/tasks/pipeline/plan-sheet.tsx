@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react"
 import Link from "next/link"
 import { ArrowDown, ArrowUp, ChevronRight, Plus, Trash2, X } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { Button } from "@/components/ui/button"
 import { useAgents } from "@/components/agents/agents-store"
 import { LimitsBlock } from "@/components/tasks/pipeline/pipeline-primitives"
 import {
@@ -166,15 +167,16 @@ export function PlanSheet({
 
           {/* Execution preview / editor. */}
           <section className="flex flex-col gap-2">
-            <div className="flex items-baseline justify-between gap-2">
-              <h3 className="text-[0.8125rem] font-medium text-foreground">План выполнения</h3>
-              <button
+            <div className="flex min-w-0 items-center justify-between gap-2">
+              <h3 className="min-w-0 text-[0.8125rem] font-medium text-foreground">План выполнения</h3>
+              <Button
                 type="button"
+                size="sm"
+                variant="ghost"
                 onClick={() => setEditing((value) => !value)}
-                className="h-7 rounded-md px-2 text-[0.75rem] text-muted-foreground transition-colors outline-none hover:bg-elevated hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/60"
               >
                 {editing ? "Готово" : "Изменить план"}
-              </button>
+              </Button>
             </div>
 
             {plan.length === 0 ? (
@@ -342,29 +344,32 @@ export function PlanSheet({
         </div>
 
         {/* Nothing executes until this footer is used. */}
-        <footer className="flex shrink-0 items-center gap-2 border-t border-border bg-surface px-4 py-3 md:px-5">
-          <button
+        <footer className="grid shrink-0 grid-cols-2 gap-2 border-t border-border bg-surface px-4 py-3 md:px-5">
+          <Button
             type="button"
+            size="lg"
             disabled={!canLaunch}
             onClick={() => {
               onSavePlan({ plan, goal, deliverables })
               onLaunch()
               onClose()
             }}
-            className="h-9 flex-1 rounded-lg bg-brand text-[0.8125rem] font-medium text-brand-foreground transition-opacity outline-none hover:opacity-90 focus-visible:ring-2 focus-visible:ring-ring/60 disabled:opacity-40"
+            className="w-full min-w-0"
           >
             Запустить
-          </button>
-          <button
+          </Button>
+          <Button
             type="button"
+            size="lg"
+            variant="ghost"
             onClick={() => {
               commit(plan)
               onClose()
             }}
-            className="h-9 rounded-lg px-3 text-[0.8125rem] text-muted-foreground transition-colors outline-none hover:bg-elevated hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/60"
+            className="w-full min-w-0"
           >
             Сохранить
-          </button>
+          </Button>
         </footer>
       </aside>
     </>
