@@ -28,7 +28,7 @@ export const primaryNav: NavItem[] = [
   { id: "tasks", label: "Задачи", icon: ListChecks, badge: String(taskCounts.active), href: "/tasks" },
   { id: "codex", label: "Codex", icon: Terminal, href: "/codex" },
   { id: "memory", label: "Память", icon: Brain, href: "/memory" },
-  { id: "automations", label: "Автоматизации", icon: Zap },
+  { id: "automations", label: "Автоматизации", icon: Zap, href: "/automations" },
 ]
 
 export const secondaryNav: NavItem[] = [

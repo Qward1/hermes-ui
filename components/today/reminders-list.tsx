@@ -1,12 +1,12 @@
 import { RowList, Section } from "@/components/ui/section"
-import { reminders } from "@/lib/mock-data"
+import { todayReminders } from "@/lib/automations-data"
 import { cn } from "@/lib/utils"
 
 export function RemindersList() {
   return (
     <Section title="Напоминания">
       <RowList className="gap-0.5">
-        {reminders.map((reminder) => (
+        {todayReminders.map((reminder) => (
           <li
             key={reminder.id}
             className="flex items-baseline gap-3 rounded-lg px-3 py-2 transition-colors hover:bg-surface/80"

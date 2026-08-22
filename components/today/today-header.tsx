@@ -1,5 +1,6 @@
 import type * as React from "react"
-import { activeWork, attentionItems, reminders, todayTasks } from "@/lib/mock-data"
+import { activeWork, attentionItems, todayTasks } from "@/lib/mock-data"
+import { todayReminders } from "@/lib/automations-data"
 
 /**
  * One inline fact: emphasised count + quiet noun. Facts are separated by space
@@ -16,7 +17,7 @@ function Count({ children }: { children: React.ReactNode }) {
 export function TodayHeader() {
   const openTasks = todayTasks.filter((task) => task.state !== "done").length
   const overdue = attentionItems.filter((item) => item.overdue).length
-  const nextReminder = reminders[0]
+  const nextReminder = todayReminders[0]
 
   return (
     <header className="flex flex-col gap-2">
