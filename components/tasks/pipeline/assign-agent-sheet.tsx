@@ -59,11 +59,13 @@ export function AssignAgentSheet({
         </header>
 
         <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-4">
-          <ul className="flex flex-col gap-1">
+          <ul role="radiogroup" aria-label="Выберите агента" className="flex flex-col gap-1">
             {selectable.map((agent) => (
               <li key={agent.id}>
                 <button
                   type="button"
+                  role="radio"
+                  aria-checked={selected === agent.id}
                   onClick={() => setSelected(agent.id)}
                   className={cn(
                     "flex w-full items-start gap-3 rounded-lg px-2.5 py-2.5 text-left transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/60",
