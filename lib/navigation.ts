@@ -1,6 +1,5 @@
 import {
   Activity,
-  Bot,
   Brain,
   CalendarDays,
   FolderKanban,
@@ -11,6 +10,7 @@ import {
   Zap,
   type LucideIcon,
 } from "lucide-react"
+import { taskCounts } from "@/lib/tasks-data"
 
 export type NavItem = {
   id: string
@@ -22,10 +22,10 @@ export type NavItem = {
 }
 
 export const primaryNav: NavItem[] = [
-  { id: "today", label: "Сегодня", icon: CalendarDays, badge: "3", href: "/" },
-  { id: "chats", label: "Чаты", icon: MessageSquare },
+  { id: "today", label: "Сегодня", icon: CalendarDays, badge: String(taskCounts.myToday), href: "/" },
+  { id: "chats", label: "Чаты", icon: MessageSquare, href: "/chats" },
   { id: "projects", label: "Проекты", icon: FolderKanban, href: "/projects" },
-  { id: "tasks", label: "Задачи", icon: ListChecks, badge: "12" },
+  { id: "tasks", label: "Задачи", icon: ListChecks, badge: String(taskCounts.active), href: "/tasks" },
   { id: "codex", label: "Codex", icon: Terminal },
   { id: "memory", label: "Память", icon: Brain },
   { id: "automations", label: "Автоматизации", icon: Zap },
@@ -39,8 +39,8 @@ export const secondaryNav: NavItem[] = [
 export const mobileNav: NavItem[] = [
   { id: "today", label: "Сегодня", icon: CalendarDays, href: "/" },
   { id: "projects", label: "Проекты", icon: FolderKanban, href: "/projects" },
-  { id: "tasks", label: "Задачи", icon: ListChecks },
-  { id: "hermes", label: "Hermes", icon: Bot },
+  { id: "tasks", label: "Задачи", icon: ListChecks, href: "/tasks" },
+  { id: "chats", label: "Чаты", icon: MessageSquare, href: "/chats" },
 ]
 
 const allNav = [...primaryNav, ...secondaryNav]
