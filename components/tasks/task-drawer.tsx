@@ -56,12 +56,15 @@ export function TaskDrawer({
   onToggleChecklistItem,
   onChangeStatus,
   onChangeExecutor,
+  pipelineSlot,
 }: {
   task: Task | null
   onClose: () => void
   onToggleChecklistItem: (taskId: string, itemId: string) => void
   onChangeStatus: (taskId: string, status: TaskStatus) => void
   onChangeExecutor: (taskId: string, executorId: string) => void
+  /** Agent Pipeline block, rendered only when the task has an execution. */
+  pipelineSlot?: React.ReactNode
 }) {
   // Escape closes the panel — expected for an overlay that keeps page context.
   useEffect(() => {
@@ -176,6 +179,8 @@ export function TaskDrawer({
               </button>
             </div>
           )}
+
+          {pipelineSlot}
 
           {/* Properties. Status and executor are locally editable. */}
           <div className="grid grid-cols-2 gap-x-4 gap-y-4">

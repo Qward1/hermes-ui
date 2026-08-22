@@ -7,6 +7,9 @@ import { TaskRow } from "@/components/tasks/task-row"
 import { TaskColumn } from "@/components/tasks/task-column"
 import { TaskDrawer } from "@/components/tasks/task-drawer"
 import { TasksToolbar, emptyFilters, type TaskFilters, type TaskView } from "@/components/tasks/tasks-toolbar"
+import { PipelineBoard } from "@/components/tasks/pipeline/pipeline-board"
+import { PipelineProvider } from "@/components/tasks/pipeline/pipeline-store"
+import { TaskPipelineSection } from "@/components/tasks/pipeline/task-pipeline-section"
 import {
   tasks as initialTasks,
   taskStatuses,
@@ -28,6 +31,14 @@ function groupByDue(list: Task[]) {
 }
 
 export function TasksPage({ linkedTaskId }: { linkedTaskId?: string }) {
+  return (
+    <PipelineProvider>
+      <TasksPageInner linkedTaskId={linkedTaskId} />
+    </PipelineProvider>
+  )
+}
+
+function TasksPageInner({ linkedTaskId }: { linkedTaskId?: string }) {
   const [allTasks, setAllTasks] = useState<Task[]>(initialTasks)
   const [view, setView] = useState<TaskView>("list")
   const [query, setQuery] = useState("")
@@ -49,7 +60,7 @@ export function TasksPage({ linkedTaskId }: { linkedTaskId?: string }) {
       if (filters.status !== "all" && task.status !== filters.status) return false
       if (filters.executor !== "all" && task.executorId !== filters.executor) return false
       if (filters.priority !== "all" && task.priority !== filters.priority) return false
-      // "Мои" hides agent-owned work; "Все" shows everything.
+      // "Мои" hides agent-owned work; "Доска", "Agent Pipeline" and "Все" show everything.
       if (view === "list" && task.executorId !== "me" && !task.run) return false
       return true
     })
@@ -91,6 +102,7 @@ export function TasksPage({ linkedTaskId }: { linkedTaskId?: string }) {
     )
 
   const isBoard = view === "board"
+  const isPipeline = view === "pipeline"
   const activeCount = selectActiveTasks(filtered).length
 
   return (
@@ -133,7 +145,9 @@ export function TasksPage({ linkedTaskId }: { linkedTaskId?: string }) {
           onFiltersOpenChange={setFiltersOpen}
         />
 
-        {filtered.length === 0 ? (
+        {isPipeline ? (
+          <PipelineBoard tasks={filtered} selectedId={selectedId} onOpenTask={setSelectedId} />
+        ) : filtered.length === 0 ? (
           <p className="rounded-xl bg-surface/60 px-4 py-10 text-center text-[0.8125rem] text-subtle">
             Ничего не найдено
           </p>
@@ -219,6 +233,7 @@ export function TasksPage({ linkedTaskId }: { linkedTaskId?: string }) {
         onToggleChecklistItem={toggleChecklistItem}
         onChangeStatus={changeStatus}
         onChangeExecutor={changeExecutor}
+        pipelineSlot={selectedTask ? <TaskPipelineSection task={selectedTask} /> : null}
       />
     </>
   )

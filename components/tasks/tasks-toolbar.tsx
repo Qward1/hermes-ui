@@ -6,7 +6,7 @@ import { taskStatuses, executors, type TaskStatus } from "@/lib/tasks-data"
 import { priorityLabel, type Priority } from "@/lib/mock-data"
 import { projects } from "@/lib/projects-data"
 
-export type TaskView = "list" | "board" | "all"
+export type TaskView = "list" | "board" | "pipeline" | "all"
 
 export type TaskFilters = {
   project: string
@@ -25,6 +25,7 @@ export const emptyFilters: TaskFilters = {
 const views: { id: TaskView; label: string }[] = [
   { id: "list", label: "Мои" },
   { id: "board", label: "Доска" },
+  { id: "pipeline", label: "Agent Pipeline" },
   { id: "all", label: "Все" },
 ]
 
