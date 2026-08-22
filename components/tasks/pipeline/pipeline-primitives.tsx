@@ -208,7 +208,8 @@ export function ApprovalBlock({
             event.stopPropagation()
             onResolve(true)
           }}
-          className="w-full min-w-0"
+          variant="outline"
+          className="w-full min-w-0 border-brand/35 bg-brand/10 text-brand transition-[transform,background-color,border-color,box-shadow] duration-200 hover:[transform:translateY(-1px)] hover:border-brand/55 hover:bg-brand/15 hover:text-brand hover:shadow-sm active:[transform:translateY(0)]"
         >
           Подтвердить
         </Button>
@@ -220,7 +221,7 @@ export function ApprovalBlock({
             event.stopPropagation()
             onResolve(false)
           }}
-          className="w-full min-w-0"
+          className="w-full min-w-0 border border-destructive/30 transition-[transform,background-color,border-color,box-shadow] duration-200 hover:[transform:translateY(-1px)] hover:border-destructive/50 hover:shadow-sm active:[transform:translateY(0)]"
         >
           Отклонить
         </Button>

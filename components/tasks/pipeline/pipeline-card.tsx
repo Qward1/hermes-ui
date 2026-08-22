@@ -134,13 +134,16 @@ function CardAction({
     <Button
       type="button"
       size="sm"
-      variant={primary ? "secondary" : "ghost"}
+      variant="outline"
       aria-label={accessibleLabel}
       onClick={(event) => {
         event.stopPropagation()
         onClick()
       }}
-      className="min-w-0 w-full"
+      className={cn(
+        "min-w-0 w-full border-brand/35 bg-brand/10 text-brand transition-[transform,background-color,border-color,box-shadow] duration-200 hover:[transform:translateY(-1px)] hover:border-brand/55 hover:bg-brand/15 hover:text-brand hover:shadow-sm active:[transform:translateY(0)]",
+        primary && "border-brand/45 bg-brand/15 font-semibold",
+      )}
     >
       {label}
     </Button>
