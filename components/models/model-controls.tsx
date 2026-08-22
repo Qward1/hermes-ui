@@ -3,7 +3,7 @@
 import { models, effortLabels, modelById, providers, type EffortId, type ModelId, type ModelPreference, type ProviderId } from "@/lib/models-data"
 import { cn } from "@/lib/utils"
 
-const selectClass = "h-9 min-w-0 rounded-lg border border-input bg-surface px-2.5 text-[0.8125rem] text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring/60 disabled:cursor-not-allowed disabled:opacity-50"
+const selectClass = "h-9 w-full min-w-0 truncate rounded-lg border border-input bg-surface pl-3 pr-8 text-[0.8125rem] text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring/60 disabled:cursor-not-allowed disabled:opacity-50"
 
 export function ModelControls({ value, onChange, compact = false, stacked = false, showProvider = true }: { value: ModelPreference; onChange: (value: ModelPreference) => void; compact?: boolean; stacked?: boolean; showProvider?: boolean }) {
   const selectedModel = modelById(value.modelId)
