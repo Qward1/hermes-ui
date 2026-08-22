@@ -12,7 +12,7 @@ export function ProjectDetailPage({ project }: { project: ProjectDetail }) {
   const [tab, setTab] = useState<ProjectTabId>("overview")
 
   return (
-    <div className="mx-auto w-full max-w-[1180px] px-3 py-6 md:px-7 md:py-8">
+    <div className="mx-auto w-full max-w-[1320px] px-3 py-6 md:px-7 md:py-8">
       <div className="px-2">
         <ProjectHeader project={project} />
       </div>

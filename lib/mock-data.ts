@@ -40,14 +40,6 @@ export type ActiveWorkItem = {
   state: "running" | "thinking" | "waiting"
 }
 
-export type Reminder = {
-  id: string
-  at: string
-  label: string
-  title: string
-  soon?: boolean
-}
-
 export type ActivityEvent = {
   id: string
   at: string
@@ -145,13 +137,6 @@ export const activeWork: ActiveWorkItem[] = [
     lastStep: "Сравнивает когорты по неделям",
     state: "thinking",
   },
-]
-
-export const reminders: Reminder[] = [
-  { id: "rem-1", at: "15:00", label: "15:00", title: "Проверить deployment", soon: true },
-  { id: "rem-2", at: "18:30", label: "18:30", title: "Вернуться к LTV эксперименту" },
-  { id: "rem-3", at: "tomorrow", label: "Завтра", title: "Позвонить по OCR проекту" },
-  { id: "rem-4", at: "tomorrow", label: "Завтра", title: "Ревью планов на неделю" },
 ]
 
 export const recentActivity: ActivityEvent[] = [

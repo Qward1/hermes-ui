@@ -8,7 +8,7 @@ import { RecentActivity } from "@/components/today/recent-activity"
 
 export function TodayPage() {
   return (
-    <div className="mx-auto w-full max-w-[1180px] px-3 py-6 md:px-7 md:py-8">
+    <div className="mx-auto w-full max-w-[1320px] px-3 py-6 md:px-7 md:py-8">
       <div className="px-2">
         <TodayHeader />
       </div>

@@ -44,8 +44,8 @@ export function TaskColumn({
       )}
     >
       <header className="flex items-baseline justify-between gap-2 px-1.5 pt-1 pb-2">
-        <h3 className="truncate text-[11px] font-medium tracking-wide text-muted-foreground uppercase">{label}</h3>
-        <span className="shrink-0 text-[11px] text-subtle tabular-nums">{tasks.length}</span>
+        <h3 className="truncate text-[0.6875rem] font-medium tracking-wide text-muted-foreground uppercase">{label}</h3>
+        <span className="shrink-0 text-[0.6875rem] text-subtle tabular-nums">{tasks.length}</span>
       </header>
 
       <div className="flex flex-col gap-1.5">
@@ -62,7 +62,7 @@ export function TaskColumn({
         ))}
 
         {tasks.length === 0 ? (
-          <p className="px-1.5 py-6 text-center text-[11px] text-subtle/70">Пусто</p>
+          <p className="px-1.5 py-6 text-center text-[0.6875rem] text-subtle/70">Пусто</p>
         ) : null}
       </div>
     </section>

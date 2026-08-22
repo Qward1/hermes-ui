@@ -14,8 +14,8 @@ export function ProjectDecisions({ decisions }: { decisions: Decision[] }) {
               type="button"
               className="w-full rounded-lg px-3 py-2 text-left transition-colors outline-none hover:bg-elevated/60 focus-visible:ring-2 focus-visible:ring-ring/60"
             >
-              <span className="block text-[13px] leading-snug text-foreground">{decision.title}</span>
-              <span className="mt-0.5 block text-[11px] text-subtle">{decision.when}</span>
+              <span className="block text-[0.8125rem] leading-snug text-foreground">{decision.title}</span>
+              <span className="mt-0.5 block text-[0.6875rem] text-subtle">{decision.when}</span>
             </button>
           </li>
         ))}

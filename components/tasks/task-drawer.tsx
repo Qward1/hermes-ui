@@ -12,7 +12,7 @@ import { taskStatuses, executors, type Task, type TaskStatus } from "@/lib/tasks
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="flex min-w-0 flex-col gap-1">
-      <span className="text-[11px] text-subtle">{label}</span>
+      <span className="text-[0.6875rem] text-subtle">{label}</span>
       {children}
     </div>
   )
@@ -30,8 +30,8 @@ function DrawerSection({
   return (
     <section className="flex flex-col gap-2.5">
       <div className="flex items-baseline justify-between gap-2">
-        <h3 className="text-[13px] font-medium text-foreground">{title}</h3>
-        {meta ? <span className="text-[11px] text-subtle tabular-nums">{meta}</span> : null}
+        <h3 className="text-[0.8125rem] font-medium text-foreground">{title}</h3>
+        {meta ? <span className="text-[0.6875rem] text-subtle tabular-nums">{meta}</span> : null}
       </div>
       {children}
     </section>
@@ -56,12 +56,15 @@ export function TaskDrawer({
   onToggleChecklistItem,
   onChangeStatus,
   onChangeExecutor,
+  pipelineSlot,
 }: {
   task: Task | null
   onClose: () => void
   onToggleChecklistItem: (taskId: string, itemId: string) => void
   onChangeStatus: (taskId: string, status: TaskStatus) => void
   onChangeExecutor: (taskId: string, executorId: string) => void
+  /** Agent Pipeline block, rendered only when the task has an execution. */
+  pipelineSlot?: React.ReactNode
 }) {
   // Escape closes the panel — expected for an overlay that keeps page context.
   useEffect(() => {
@@ -100,10 +103,10 @@ export function TaskDrawer({
       >
         <header className="flex shrink-0 items-start gap-3 px-4 pt-4 pb-3 md:px-5">
           <div className="min-w-0 flex-1">
-            <h2 className="text-[15px] leading-snug font-semibold text-pretty text-foreground">{task.title}</h2>
+            <h2 className="text-[0.9375rem] leading-snug font-semibold text-pretty text-foreground">{task.title}</h2>
             <Link
               href={`/projects/${task.projectSlug}`}
-              className="mt-1 inline-flex items-center gap-0.5 rounded-md text-[11px] text-subtle transition-colors outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/60"
+              className="mt-1 inline-flex items-center gap-0.5 rounded-md text-[0.6875rem] text-subtle transition-colors outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/60"
             >
               {task.projectName}
               <ChevronRight className="size-3" />
@@ -129,7 +132,7 @@ export function TaskDrawer({
                   <AgentIcon className="size-3.5" />
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className="text-[13px] leading-snug text-foreground">
+                  <p className="text-[0.8125rem] leading-snug text-foreground">
                     <span className="font-medium">{task.run.status === "Выполняет" ? "Codex" : "Hermes"}</span>{" "}
                     {task.run.status.toLowerCase()} задачу
                     <span aria-hidden className="mx-1.5 text-subtle/70">
@@ -137,19 +140,19 @@ export function TaskDrawer({
                     </span>
                     <span className="text-muted-foreground tabular-nums">{task.run.elapsed}</span>
                   </p>
-                  <p className="mt-1.5 text-[11px] text-subtle">Последнее:</p>
-                  <p className="text-[12px] leading-snug text-muted-foreground">{task.run.lastStep}</p>
+                  <p className="mt-1.5 text-[0.6875rem] text-subtle">Последнее:</p>
+                  <p className="text-[0.75rem] leading-snug text-muted-foreground">{task.run.lastStep}</p>
 
                   <div className="mt-2 flex items-center gap-1">
                     <button
                       type="button"
-                      className="h-7 rounded-md px-2 text-[12px] text-muted-foreground transition-colors outline-none hover:bg-surface hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/60"
+                      className="h-7 rounded-md px-2 text-[0.75rem] text-muted-foreground transition-colors outline-none hover:bg-surface hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/60"
                     >
                       Подробнее
                     </button>
                     <button
                       type="button"
-                      className="h-7 rounded-md px-2 text-[12px] text-subtle transition-colors outline-none hover:bg-danger/10 hover:text-danger focus-visible:ring-2 focus-visible:ring-ring/60"
+                      className="h-7 rounded-md px-2 text-[0.75rem] text-subtle transition-colors outline-none hover:bg-danger/10 hover:text-danger focus-visible:ring-2 focus-visible:ring-ring/60"
                     >
                       Остановить
                     </button>
@@ -162,20 +165,22 @@ export function TaskDrawer({
             <div className="flex flex-wrap items-center gap-1.5">
               <button
                 type="button"
-                className="flex h-8 items-center gap-1.5 rounded-lg bg-brand-muted px-2.5 text-[13px] font-medium text-brand transition-colors outline-none hover:bg-brand/20 focus-visible:ring-2 focus-visible:ring-ring/60"
+                className="flex h-8 items-center gap-1.5 rounded-lg bg-brand-muted px-2.5 text-[0.8125rem] font-medium text-brand transition-colors outline-none hover:bg-brand/20 focus-visible:ring-2 focus-visible:ring-ring/60"
               >
                 <Terminal className="size-3.5" />
                 Запустить Codex
               </button>
               <button
                 type="button"
-                className="flex h-8 items-center gap-1.5 rounded-lg bg-elevated px-2.5 text-[13px] text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/60"
+                className="flex h-8 items-center gap-1.5 rounded-lg bg-elevated px-2.5 text-[0.8125rem] text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/60"
               >
                 <Sparkles className="size-3.5" />
                 Спросить Hermes
               </button>
             </div>
           )}
+
+          {pipelineSlot}
 
           {/* Properties. Status and executor are locally editable. */}
           <div className="grid grid-cols-2 gap-x-4 gap-y-4">
@@ -184,7 +189,7 @@ export function TaskDrawer({
                 aria-label="Статус"
                 value={task.status}
                 onChange={(event) => onChangeStatus(task.id, event.target.value as TaskStatus)}
-                className="h-8 w-full rounded-lg bg-elevated px-2 text-[13px] text-foreground transition-colors outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring/60"
+                className="h-8 w-full rounded-lg bg-elevated px-2 text-[0.8125rem] text-foreground transition-colors outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring/60"
               >
                 {taskStatuses.map((status) => (
                   <option key={status.id} value={status.id}>
@@ -199,7 +204,7 @@ export function TaskDrawer({
                 aria-label="Исполнитель"
                 value={task.executorId}
                 onChange={(event) => onChangeExecutor(task.id, event.target.value)}
-                className="h-8 w-full rounded-lg bg-elevated px-2 text-[13px] text-foreground transition-colors outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring/60"
+                className="h-8 w-full rounded-lg bg-elevated px-2 text-[0.8125rem] text-foreground transition-colors outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring/60"
               >
                 {executors.map((executor) => (
                   <option key={executor.id} value={executor.id}>
@@ -217,14 +222,14 @@ export function TaskDrawer({
 
             <Field label="Срок">
               <span className="flex h-8 items-center">
-                {task.due ? <DueDate due={task.due} className="text-[13px]" /> : <span className="text-[13px] text-subtle">—</span>}
+                {task.due ? <DueDate due={task.due} className="text-[0.8125rem]" /> : <span className="text-[0.8125rem] text-subtle">—</span>}
               </span>
             </Field>
           </div>
 
           {task.description ? (
             <DrawerSection title="Описание">
-              <p className="text-[13px] leading-relaxed text-muted-foreground">{task.description}</p>
+              <p className="text-[0.8125rem] leading-relaxed text-muted-foreground">{task.description}</p>
             </DrawerSection>
           ) : null}
 
@@ -241,7 +246,7 @@ export function TaskDrawer({
                       />
                       <span
                         className={cn(
-                          "min-w-0 flex-1 text-[13px] leading-snug",
+                          "min-w-0 flex-1 text-[0.8125rem] leading-snug",
                           item.done ? "text-subtle line-through" : "text-foreground",
                         )}
                       >
@@ -263,7 +268,7 @@ export function TaskDrawer({
                   return (
                     <li key={link.id} className="flex items-start gap-2">
                       <Icon className="mt-0.5 size-3 shrink-0 text-subtle" />
-                      <p className="min-w-0 text-[12px] leading-snug text-muted-foreground">
+                      <p className="min-w-0 text-[0.75rem] leading-snug text-muted-foreground">
                         <span className="text-subtle">{linkLabel[link.kind]}: </span>
                         {link.label}
                       </p>
@@ -279,16 +284,16 @@ export function TaskDrawer({
               <ul className="flex flex-col gap-1.5">
                 {task.activity.map((event) => (
                   <li key={event.id} className="flex items-baseline gap-2.5">
-                    <span className="w-12 shrink-0 text-[11px] text-subtle/80 tabular-nums">{event.at}</span>
-                    <span className="min-w-0 text-[12px] leading-snug text-subtle">{event.text}</span>
+                    <span className="w-12 shrink-0 text-[0.6875rem] text-subtle/80 tabular-nums">{event.at}</span>
+                    <span className="min-w-0 text-[0.75rem] leading-snug text-subtle">{event.text}</span>
                   </li>
                 ))}
               </ul>
             </DrawerSection>
           ) : null}
 
-          <p className="flex items-center gap-2 text-[11px] text-subtle/70">
-            <TaskStatusTag status={task.status} className="text-[11px] text-subtle/70" />
+          <p className="flex items-center gap-2 text-[0.6875rem] text-subtle/70">
+            <TaskStatusTag status={task.status} className="text-[0.6875rem] text-subtle/70" />
             <span aria-hidden>·</span>
             Создана {task.createdAt}
           </p>

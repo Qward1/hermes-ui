@@ -8,7 +8,7 @@ export function ProjectHeader({ project }: { project: ProjectDetail }) {
     <header className="flex flex-col gap-3">
       <Link
         href="/projects"
-        className="-ml-1 inline-flex w-fit items-center gap-1 rounded-md px-1 py-0.5 text-[11px] text-subtle transition-colors outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/60"
+        className="-ml-1 inline-flex w-fit items-center gap-1 rounded-md px-1 py-0.5 text-[0.6875rem] text-subtle transition-colors outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/60"
       >
         <ChevronLeft className="size-3" />
         Проекты
@@ -16,9 +16,9 @@ export function ProjectHeader({ project }: { project: ProjectDetail }) {
 
       <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between md:gap-6">
         <div className="min-w-0 flex-col">
-          <h1 className="text-[22px] leading-tight font-semibold tracking-tight text-balance">{project.name}</h1>
-          <p className="mt-1 text-[13px] text-muted-foreground">{project.description}</p>
-          <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px]">
+          <h1 className="text-[1.375rem] leading-tight font-semibold tracking-tight text-balance">{project.name}</h1>
+          <p className="mt-1 text-[0.8125rem] text-muted-foreground">{project.description}</p>
+          <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.6875rem]">
             <ProjectStatus status={project.status} />
             <span aria-hidden className="text-subtle/60">
               ·
@@ -30,14 +30,14 @@ export function ProjectHeader({ project }: { project: ProjectDetail }) {
         <div className="flex shrink-0 items-center gap-1.5">
           <button
             type="button"
-            className="flex h-8 items-center gap-1.5 rounded-lg bg-brand-muted px-2.5 text-[13px] font-medium text-brand transition-colors outline-none hover:bg-brand/20 focus-visible:ring-2 focus-visible:ring-ring/60"
+            className="flex h-8 items-center gap-1.5 rounded-lg bg-brand-muted px-2.5 text-[0.8125rem] font-medium text-brand transition-colors outline-none hover:bg-brand/20 focus-visible:ring-2 focus-visible:ring-ring/60"
           >
             <Sparkles className="size-3.5" />
             Спросить Hermes
           </button>
           <button
             type="button"
-            className="flex h-8 items-center gap-1.5 rounded-lg bg-surface px-2.5 text-[13px] text-muted-foreground transition-colors outline-none hover:bg-elevated hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/60"
+            className="flex h-8 items-center gap-1.5 rounded-lg bg-surface px-2.5 text-[0.8125rem] text-muted-foreground transition-colors outline-none hover:bg-elevated hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/60"
           >
             <Plus className="size-3.5" />
             Задача

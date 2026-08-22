@@ -7,6 +7,9 @@ import { TaskRow } from "@/components/tasks/task-row"
 import { TaskColumn } from "@/components/tasks/task-column"
 import { TaskDrawer } from "@/components/tasks/task-drawer"
 import { TasksToolbar, emptyFilters, type TaskFilters, type TaskView } from "@/components/tasks/tasks-toolbar"
+import { PipelineBoard } from "@/components/tasks/pipeline/pipeline-board"
+import { PipelineProvider } from "@/components/tasks/pipeline/pipeline-store"
+import { TaskPipelineSection } from "@/components/tasks/pipeline/task-pipeline-section"
 import {
   tasks as initialTasks,
   taskStatuses,
@@ -27,13 +30,23 @@ function groupByDue(list: Task[]) {
     .filter((group) => group.items.length > 0)
 }
 
-export function TasksPage() {
+export function TasksPage({ linkedTaskId }: { linkedTaskId?: string }) {
+  return (
+    <PipelineProvider>
+      <TasksPageInner linkedTaskId={linkedTaskId} />
+    </PipelineProvider>
+  )
+}
+
+function TasksPageInner({ linkedTaskId }: { linkedTaskId?: string }) {
   const [allTasks, setAllTasks] = useState<Task[]>(initialTasks)
   const [view, setView] = useState<TaskView>("list")
   const [query, setQuery] = useState("")
   const [filters, setFilters] = useState<TaskFilters>(emptyFilters)
   const [filtersOpen, setFiltersOpen] = useState(false)
-  const [selectedId, setSelectedId] = useState<string | null>(null)
+  const [selectedId, setSelectedId] = useState<string | null>(() =>
+    linkedTaskId && initialTasks.some((task) => task.id === linkedTaskId) ? linkedTaskId : null,
+  )
   const [draggingId, setDraggingId] = useState<string | null>(null)
 
   const filtered = useMemo(() => {
@@ -47,7 +60,7 @@ export function TasksPage() {
       if (filters.status !== "all" && task.status !== filters.status) return false
       if (filters.executor !== "all" && task.executorId !== filters.executor) return false
       if (filters.priority !== "all" && task.priority !== filters.priority) return false
-      // "Мои" hides agent-owned work; "Все" shows everything.
+      // "Мои" hides agent-owned work; "Доска", "Agent Pipeline" and "Все" show everything.
       if (view === "list" && task.executorId !== "me" && !task.run) return false
       return true
     })
@@ -89,15 +102,16 @@ export function TasksPage() {
     )
 
   const isBoard = view === "board"
+  const isPipeline = view === "pipeline"
   const activeCount = selectActiveTasks(filtered).length
 
   return (
     <>
-      <div className="mx-auto flex w-full max-w-[1180px] flex-col gap-6 px-3 py-6 md:px-7 md:py-8">
+      <div className="mx-auto flex w-full max-w-[1320px] flex-col gap-6 px-3 py-6 md:px-7 md:py-8">
         <header className="flex items-start justify-between gap-4 px-2">
           <div className="flex flex-col gap-1">
-            <h1 className="text-[22px] leading-tight font-semibold tracking-tight">Задачи</h1>
-            <p className="text-[13px] text-muted-foreground">
+            <h1 className="text-[1.375rem] leading-tight font-semibold tracking-tight">Задачи</h1>
+            <p className="text-[0.8125rem] text-muted-foreground">
               <span className="tabular-nums">{activeCount}</span> активных
               {doneTasks.length > 0 ? (
                 <>
@@ -112,7 +126,7 @@ export function TasksPage() {
 
           <button
             type="button"
-            className="flex h-8 shrink-0 items-center gap-1.5 rounded-lg bg-brand px-2.5 text-[13px] font-medium text-brand-foreground transition-opacity outline-none hover:opacity-90 focus-visible:ring-2 focus-visible:ring-ring/60"
+            className="flex h-8 shrink-0 items-center gap-1.5 rounded-lg bg-brand px-2.5 text-[0.8125rem] font-medium text-brand-foreground transition-opacity outline-none hover:opacity-90 focus-visible:ring-2 focus-visible:ring-ring/60"
           >
             <Plus className="size-3.5" />
             <span className="hidden sm:inline">Новая задача</span>
@@ -131,8 +145,10 @@ export function TasksPage() {
           onFiltersOpenChange={setFiltersOpen}
         />
 
-        {filtered.length === 0 ? (
-          <p className="rounded-xl bg-surface/60 px-4 py-10 text-center text-[13px] text-subtle">
+        {isPipeline ? (
+          <PipelineBoard tasks={filtered} selectedId={selectedId} onOpenTask={setSelectedId} />
+        ) : filtered.length === 0 ? (
+          <p className="rounded-xl bg-surface/60 px-4 py-10 text-center text-[0.8125rem] text-subtle">
             Ничего не найдено
           </p>
         ) : isBoard ? (
@@ -217,6 +233,7 @@ export function TasksPage() {
         onToggleChecklistItem={toggleChecklistItem}
         onChangeStatus={changeStatus}
         onChangeExecutor={changeExecutor}
+        pipelineSlot={selectedTask ? <TaskPipelineSection task={selectedTask} /> : null}
       />
     </>
   )

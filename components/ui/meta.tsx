@@ -38,7 +38,7 @@ export function Tag({
   return (
     <span
       className={cn(
-        "inline-flex shrink-0 items-center gap-1 text-[11px] leading-4 font-medium whitespace-nowrap",
+        "inline-flex shrink-0 items-center gap-1 text-[0.6875rem] leading-4 font-medium whitespace-nowrap",
         toneStyles[tone],
         filled && "rounded px-1.5 py-0.5",
         filled && tone === "danger" && "bg-danger/12",
@@ -62,7 +62,7 @@ export function PriorityTag({ priority }: { priority: Priority }) {
   return (
     <span
       className={cn(
-        "inline-flex shrink-0 items-center gap-1.5 text-[11px] leading-4 whitespace-nowrap",
+        "inline-flex shrink-0 items-center gap-1.5 text-[0.6875rem] leading-4 whitespace-nowrap",
         priority === "high" ? "font-medium text-muted-foreground" : "text-subtle",
       )}
     >

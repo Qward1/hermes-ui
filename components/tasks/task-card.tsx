@@ -55,14 +55,14 @@ export function TaskCard({
     >
       <p
         className={cn(
-          "text-[13px] leading-snug text-pretty",
+          "text-[0.8125rem] leading-snug text-pretty",
           isDone ? "text-subtle line-through" : "text-foreground",
         )}
       >
         {task.title}
       </p>
 
-      <p className="mt-1 truncate text-[11px] text-subtle">{task.projectName}</p>
+      <p className="mt-1 truncate text-[0.6875rem] text-subtle">{task.projectName}</p>
 
       <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1">
         {!isDone ? <PriorityTag priority={task.priority} /> : null}

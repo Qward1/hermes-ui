@@ -54,12 +54,12 @@ export function TasksToday() {
                 <span className="min-w-0 flex-1">
                   <span className="flex items-baseline gap-2">
                     <span className={cn("truncate text-sm", isDone ? "text-subtle line-through" : "text-foreground")}>{task.title}</span>
-                    {isDoing ? <span className="shrink-0 text-[11px] font-medium text-brand">в работе</span> : null}
+                    {isDoing ? <span className="shrink-0 text-[0.6875rem] font-medium text-brand">в работе</span> : null}
                   </span>
-                  <ProjectTag name={task.projectName} className={cn("mt-px block text-[11px]", isDone && "text-subtle/70")} />
+                  <ProjectTag name={task.projectName} className={cn("mt-px block text-[0.6875rem]", isDone && "text-subtle/70")} />
                 </span>
                 {!isDone ? <span className="hidden sm:inline"><PriorityTag priority={task.priority} /></span> : null}
-                {time ? <span className={cn("shrink-0 text-[11px] tabular-nums", isDone ? "text-subtle/60" : "text-subtle")}>{time}</span> : null}
+                {time ? <span className={cn("shrink-0 text-[0.6875rem] tabular-nums", isDone ? "text-subtle/60" : "text-subtle")}>{time}</span> : null}
               </div>
             </li>
           )

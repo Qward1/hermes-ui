@@ -10,7 +10,7 @@ export function ProjectActivity({ events, title = "Последняя актив
       <ul className="flex flex-col">
         {events.map((event) => (
           <li key={event.id} className="flex items-baseline gap-3 rounded-lg px-3 py-1.5">
-            <span className="min-w-14 shrink-0 text-[11px] whitespace-nowrap text-subtle tabular-nums">
+            <span className="min-w-14 shrink-0 text-[0.6875rem] whitespace-nowrap text-subtle tabular-nums">
               {event.at}
             </span>
             <span className="min-w-0 flex-1 truncate text-xs text-muted-foreground">{event.title}</span>

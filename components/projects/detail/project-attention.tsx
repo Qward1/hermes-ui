@@ -24,7 +24,7 @@ export function ProjectAttention({ rows }: { rows: AttentionRow[] }) {
                   )}
                 />
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-[13px] leading-snug font-medium text-foreground">
+                  <span className="block truncate text-[0.8125rem] leading-snug font-medium text-foreground">
                     {row.title}
                   </span>
                   <span className={cn("mt-0.5 block truncate text-xs", row.overdue ? "text-danger" : "text-subtle")}>

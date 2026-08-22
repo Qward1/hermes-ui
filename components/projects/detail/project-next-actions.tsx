@@ -14,7 +14,7 @@ export function ProjectNextActions({ actions }: { actions: NextAction[] }) {
     return (
       <Section title="Следующие действия">
         <Panel className="px-3.5 py-8">
-          <p className="text-center text-[13px] text-muted-foreground">Активных действий нет</p>
+          <p className="text-center text-[0.8125rem] text-muted-foreground">Активных действий нет</p>
           <p className="mt-1 text-center text-xs text-subtle">Проект вернётся в работу позже</p>
         </Panel>
       </Section>
@@ -52,7 +52,7 @@ export function ProjectNextActions({ actions }: { actions: NextAction[] }) {
                   <span className="min-w-0 flex-1">
                     <span
                       className={cn(
-                        "block truncate text-[13px] leading-snug",
+                        "block truncate text-[0.8125rem] leading-snug",
                         checked ? "text-subtle line-through" : "text-foreground",
                       )}
                     >
@@ -64,7 +64,7 @@ export function ProjectNextActions({ actions }: { actions: NextAction[] }) {
                     {action.priority ? <PriorityTag priority={action.priority} /> : null}
                     <span
                       className={cn(
-                        "text-[11px] whitespace-nowrap",
+                        "text-[0.6875rem] whitespace-nowrap",
                         overdue ? "font-medium text-danger" : "text-subtle",
                       )}
                     >

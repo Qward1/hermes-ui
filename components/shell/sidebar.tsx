@@ -20,7 +20,7 @@ function NavRow({ item, active, collapsed }: { item: NavItem; active: boolean; c
       {!collapsed ? (
         <>
           <span className="truncate">{item.label}</span>
-          {item.badge ? <span className="ml-auto text-[11px] text-subtle tabular-nums">{item.badge}</span> : null}
+          {item.badge ? <span className="ml-auto text-[0.6875rem] text-subtle tabular-nums">{item.badge}</span> : null}
         </>
       ) : null}
     </>
@@ -59,9 +59,9 @@ export function Sidebar({
 }) {
   return (
     <aside className={cn("flex h-full flex-col bg-sidebar", collapsed ? "w-[60px]" : "w-[236px]", className)}>
-      <div className={cn("flex h-14 items-center gap-2 px-3", collapsed && "justify-center px-0")}>
+      <div className={cn("flex h-[58px] items-center gap-2 px-3", collapsed && "justify-center px-0")}>
         {!collapsed ? (
-          <span className="flex items-center gap-2 px-1 text-[15px] font-semibold tracking-tight">
+          <span className="flex items-center gap-2 px-1 text-[0.9375rem] font-semibold tracking-tight">
             <span aria-hidden className="size-1.5 rotate-45 bg-brand" />
             Hermes
           </span>
@@ -99,13 +99,13 @@ export function Sidebar({
           )}
           title={collapsed ? "Артём Ковалёв" : undefined}
         >
-          <span className="grid size-6 shrink-0 place-items-center rounded-full bg-brand-muted text-[11px] font-medium text-brand">
+          <span className="grid size-6 shrink-0 place-items-center rounded-full bg-brand-muted text-[0.6875rem] font-medium text-brand">
             АК
           </span>
           {!collapsed ? (
             <span className="min-w-0 flex-1">
-              <span className="block truncate text-[13px] leading-tight font-medium">Артём Ковалёв</span>
-              <span className="block truncate text-[11px] text-subtle">Личное пространство</span>
+              <span className="block truncate text-[0.8125rem] leading-tight font-medium">Артём Ковалёв</span>
+              <span className="block truncate text-[0.6875rem] text-subtle">Личное пространство</span>
             </span>
           ) : null}
         </button>

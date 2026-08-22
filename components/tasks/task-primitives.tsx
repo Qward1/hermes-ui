@@ -13,7 +13,7 @@ const statusTone: Record<TaskStatus, string> = {
 
 export function TaskStatusTag({ status, className }: { status: TaskStatus; className?: string }) {
   return (
-    <span className={cn("flex items-center gap-1.5 text-[11px] whitespace-nowrap text-muted-foreground", className)}>
+    <span className={cn("flex items-center gap-1.5 text-[0.6875rem] whitespace-nowrap text-muted-foreground", className)}>
       <span aria-hidden className={cn("size-1.5 shrink-0 rounded-full", statusTone[status])} />
       {taskStatusLabel[status]}
     </span>
@@ -36,7 +36,7 @@ export function ExecutorLabel({
   const Icon = executor.name === "Codex" ? Terminal : executor.kind === "agent" ? Sparkles : User
 
   return (
-    <span className={cn("flex items-center gap-1 text-[11px] whitespace-nowrap text-muted-foreground", className)}>
+    <span className={cn("flex items-center gap-1 text-[0.6875rem] whitespace-nowrap text-muted-foreground", className)}>
       {withIcon ? <Icon className="size-3 shrink-0" /> : null}
       {executor.name}
     </span>
@@ -48,7 +48,7 @@ export function DueDate({ due, className }: { due?: Task["due"]; className?: str
   return (
     <span
       className={cn(
-        "text-[11px] whitespace-nowrap",
+        "text-[0.6875rem] whitespace-nowrap",
         due.bucket === "overdue" ? "font-medium text-danger" : "text-subtle",
         className,
       )}
@@ -62,7 +62,7 @@ export function DueDate({ due, className }: { due?: Task["due"]; className?: str
 export function RunIndicator({ run, className }: { run: NonNullable<Task["run"]>; className?: string }) {
   const dot = run.state === "running" ? "bg-success" : run.state === "thinking" ? "bg-brand" : "bg-subtle"
   return (
-    <span className={cn("flex items-center gap-1.5 text-[11px] whitespace-nowrap", className)}>
+    <span className={cn("flex items-center gap-1.5 text-[0.6875rem] whitespace-nowrap", className)}>
       <span aria-hidden className={cn("size-1.5 shrink-0 rounded-full", dot)} />
       <span className="font-medium text-muted-foreground">{run.status}</span>
       <span aria-hidden className="text-subtle/70">

@@ -6,7 +6,7 @@ export function ProjectStatus({ status, className }: { status: Status; className
   return (
     <span
       className={cn(
-        "inline-flex shrink-0 items-center gap-1.5 text-[11px] leading-4 whitespace-nowrap",
+        "inline-flex shrink-0 items-center gap-1.5 text-[0.6875rem] leading-4 whitespace-nowrap",
         status === "active" ? "text-muted-foreground" : "text-subtle",
         className,
       )}
