@@ -9,6 +9,7 @@ import { AgentStatusTag, Chip } from "@/components/agents/agent-primitives"
 import { AgentForm } from "@/components/agents/agent-form"
 import { GiveTask } from "@/components/agents/give-task"
 import { useAgents } from "@/components/agents/agents-store"
+import { useSkills } from "@/components/skills/skills-store"
 import { outcomeLabel, projectNameBySlug, projectScopeLabel, type Agent } from "@/lib/agents-data"
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
@@ -72,10 +73,12 @@ function CurrentWork({ agent, onStop }: { agent: Agent; onStop: () => void }) {
 
 export function AgentDetailPage({ agentId }: { agentId: string }) {
   const { agents, save, toggleEnabled, assign, stop } = useAgents()
+  const { skills } = useSkills()
   const [editOpen, setEditOpen] = useState(false)
   const [taskOpen, setTaskOpen] = useState(false)
 
   const agent = agents.find((entry) => entry.id === agentId)
+  const agentSkills = skills.filter((skill) => skill.agentIds.includes(agentId))
 
   if (!agent) {
     return (
@@ -162,15 +165,30 @@ export function AgentDetailPage({ agentId }: { agentId: string }) {
               )}
             </Section>
 
-            <Section title="Skills">
-              {agent.skills.length ? (
-                <div className="flex flex-wrap gap-1.5">
-                  {agent.skills.map((skill) => (
-                    <Chip key={skill}>{skill}</Chip>
-                  ))}
+            <Section title="Навыки">
+              {agentSkills.length ? (
+                <div className="flex flex-col gap-2">
+                  <div className="flex flex-wrap gap-1.5">
+                    {agentSkills.map((skill) => (
+                      <Link key={skill.id} href="/skills">
+                        <Chip>{skill.name}</Chip>
+                      </Link>
+                    ))}
+                  </div>
+                  <Link
+                    href="/skills"
+                    className="text-[0.75rem] text-brand transition-colors hover:text-brand/80"
+                  >
+                    Все навыки →
+                  </Link>
                 </div>
               ) : (
-                <p className="text-[0.75rem] text-subtle">Навыки не назначены.</p>
+                <p className="text-[0.75rem] text-subtle">
+                  Навыки не назначены.{" "}
+                  <Link href="/skills" className="text-brand transition-colors hover:text-brand/80">
+                    Открыть библиотеку
+                  </Link>
+                </p>
               )}
             </Section>
 

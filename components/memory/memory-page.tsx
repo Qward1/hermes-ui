@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils"
 import { MemoryRow } from "@/components/memory/memory-primitives"
 import { MemoryDrawer } from "@/components/memory/memory-drawer"
 import { AskMemory } from "@/components/memory/ask-memory"
+import { VaultView, ViewTabs } from "@/components/memory/vault-view"
 import {
   bucketAge,
   memories as initialMemories,
@@ -178,6 +179,7 @@ function FilterSelect({
 }
 
 export function MemoryPage() {
+  const [view, setView] = useState<"records" | "vault">("records")
   const [items, setItems] = useState<MemoryItem[]>(initialMemories)
   const [query, setQuery] = useState("")
   const [type, setType] = useState<TypeFilter>("all")
@@ -255,6 +257,8 @@ export function MemoryPage() {
     </>
   )
 
+  if (view === "vault") return <VaultView onViewChange={setView} />
+
   return (
     <>
       <div className="mx-auto flex w-full max-w-[1180px] flex-col gap-5 px-4 py-6 md:px-8 md:py-8">
@@ -276,6 +280,8 @@ export function MemoryPage() {
             </Button>
           </div>
         </header>
+
+        <ViewTabs active="records" onChange={setView} />
 
         <div className="flex flex-col gap-3">
           <div className="flex gap-2">
