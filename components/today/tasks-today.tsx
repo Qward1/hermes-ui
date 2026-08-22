@@ -5,13 +5,15 @@ import { Check, Plus } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { RowList, Section } from "@/components/ui/section"
 import { PriorityTag, ProjectTag } from "@/components/ui/meta"
-import { todayTasks } from "@/lib/mock-data"
+import { selectMyTodayTasks, tasks } from "@/lib/tasks-data"
+
+const todayTasks = selectMyTodayTasks(tasks)
 
 export function TasksToday() {
-  const [done, setDone] = useState<string[]>(todayTasks.filter((t) => t.state === "done").map((t) => t.id))
+  const [done, setDone] = useState<string[]>([])
 
   const toggle = (id: string) =>
-    setDone((current) => (current.includes(id) ? current.filter((x) => x !== id) : [...current, id]))
+    setDone((current) => (current.includes(id) ? current.filter((item) => item !== id) : [...current, id]))
 
   const remaining = todayTasks.length - done.length
 
@@ -20,10 +22,7 @@ export function TasksToday() {
       title="Сегодня"
       meta={`осталось ${remaining}`}
       action={
-        <button
-          type="button"
-          className="flex items-center gap-1 text-xs text-subtle transition-colors hover:text-foreground"
-        >
+        <button type="button" className="flex items-center gap-1 text-xs text-subtle transition-colors hover:text-foreground">
           <Plus className="size-3.5" />
           Задача
         </button>
@@ -32,7 +31,8 @@ export function TasksToday() {
       <RowList className="gap-0.5">
         {todayTasks.map((task) => {
           const isDone = done.includes(task.id)
-          const isDoing = task.state === "doing" && !isDone
+          const isDoing = task.status === "doing" && !isDone
+          const time = task.due?.label.includes(", ") ? task.due.label.split(", ")[1] : task.due?.label
           return (
             <li key={task.id}>
               <div className="flex items-center gap-3 rounded-lg px-3 py-2 transition-colors hover:bg-surface/80">
@@ -51,43 +51,15 @@ export function TasksToday() {
                 >
                   <Check className="size-3" strokeWidth={3} />
                 </button>
-
                 <span className="min-w-0 flex-1">
                   <span className="flex items-baseline gap-2">
-                    <span
-                      className={cn(
-                        "truncate text-sm",
-                        isDone ? "text-subtle line-through" : "text-foreground",
-                      )}
-                    >
-                      {task.title}
-                    </span>
-                    {isDoing ? (
-                      <span className="shrink-0 text-[11px] font-medium text-brand">в работе</span>
-                    ) : null}
+                    <span className={cn("truncate text-sm", isDone ? "text-subtle line-through" : "text-foreground")}>{task.title}</span>
+                    {isDoing ? <span className="shrink-0 text-[11px] font-medium text-brand">в работе</span> : null}
                   </span>
-                  <ProjectTag
-                    name={task.project}
-                    className={cn("mt-px block text-[11px]", isDone && "text-subtle/70")}
-                  />
+                  <ProjectTag name={task.projectName} className={cn("mt-px block text-[11px]", isDone && "text-subtle/70")} />
                 </span>
-
-                {task.priority && !isDone ? (
-                  <span className="hidden sm:inline">
-                    <PriorityTag priority={task.priority} />
-                  </span>
-                ) : null}
-
-                {task.time ? (
-                  <span
-                    className={cn(
-                      "shrink-0 text-[11px] tabular-nums",
-                      isDone ? "text-subtle/60" : "text-subtle",
-                    )}
-                  >
-                    {task.time}
-                  </span>
-                ) : null}
+                {!isDone ? <span className="hidden sm:inline"><PriorityTag priority={task.priority} /></span> : null}
+                {time ? <span className={cn("shrink-0 text-[11px] tabular-nums", isDone ? "text-subtle/60" : "text-subtle")}>{time}</span> : null}
               </div>
             </li>
           )

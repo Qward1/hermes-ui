@@ -7,7 +7,15 @@ import { TaskRow } from "@/components/tasks/task-row"
 import { TaskColumn } from "@/components/tasks/task-column"
 import { TaskDrawer } from "@/components/tasks/task-drawer"
 import { TasksToolbar, emptyFilters, type TaskFilters, type TaskView } from "@/components/tasks/tasks-toolbar"
-import { tasks as initialTasks, taskStatuses, dueBuckets, type Task, type TaskStatus } from "@/lib/tasks-data"
+import {
+  tasks as initialTasks,
+  taskStatuses,
+  dueBuckets,
+  selectActiveTasks,
+  selectClosedTasks,
+  type Task,
+  type TaskStatus,
+} from "@/lib/tasks-data"
 
 /** Groups for the list view: due-based, because the list answers "what now". */
 function groupByDue(list: Task[]) {
@@ -47,7 +55,7 @@ export function TasksPage() {
 
   const selectedTask = allTasks.find((task) => task.id === selectedId) ?? null
   const dueGroups = useMemo(() => groupByDue(filtered), [filtered])
-  const doneTasks = useMemo(() => filtered.filter((task) => task.status === "done"), [filtered])
+  const doneTasks = useMemo(() => selectClosedTasks(filtered), [filtered])
   const undated = useMemo(
     () => filtered.filter((task) => task.status !== "done" && !task.due),
     [filtered],
@@ -81,7 +89,7 @@ export function TasksPage() {
     )
 
   const isBoard = view === "board"
-  const activeCount = filtered.filter((task) => task.status !== "done").length
+  const activeCount = selectActiveTasks(filtered).length
 
   return (
     <>

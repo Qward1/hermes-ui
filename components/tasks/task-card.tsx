@@ -9,6 +9,10 @@ import type { Task } from "@/lib/tasks-data"
  * Board card. Deliberately compact so a 1440px screen shows many tasks at once —
  * title, project, then a single meta line.
  */
+function isInteractiveTarget(target: EventTarget | null) {
+  return target instanceof Element && Boolean(target.closest("button, a, input, select, textarea, [role='checkbox']"))
+}
+
 export function TaskCard({
   task,
   selected,
@@ -33,9 +37,11 @@ export function TaskCard({
       draggable={Boolean(onDragStart)}
       onDragStart={() => onDragStart?.(task.id)}
       onDragEnd={onDragEnd}
-      onClick={() => onOpen(task.id)}
+      onClick={(event) => {
+        if (!isInteractiveTarget(event.target)) onOpen(task.id)
+      }}
       onKeyDown={(event) => {
-        if (event.key === "Enter" || event.key === " ") {
+        if (!isInteractiveTarget(event.target) && (event.key === "Enter" || event.key === " ")) {
           event.preventDefault()
           onOpen(task.id)
         }

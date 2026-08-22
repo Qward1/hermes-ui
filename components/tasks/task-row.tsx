@@ -9,6 +9,10 @@ import type { Task } from "@/lib/tasks-data"
  * One line per task. Only the fields that help you decide what to do next —
  * project, due, priority, executor, and a live run state when one exists.
  */
+function isInteractiveTarget(target: EventTarget | null) {
+  return target instanceof Element && Boolean(target.closest("button, a, input, select, textarea, [role='checkbox']"))
+}
+
 export function TaskRow({
   task,
   selected,
@@ -30,9 +34,11 @@ export function TaskRow({
         role="button"
         tabIndex={0}
         aria-current={selected ? "true" : undefined}
-        onClick={() => onOpen(task.id)}
+        onClick={(event) => {
+          if (!isInteractiveTarget(event.target)) onOpen(task.id)
+        }}
         onKeyDown={(event) => {
-          if (event.key === "Enter" || event.key === " ") {
+          if (!isInteractiveTarget(event.target) && (event.key === "Enter" || event.key === " ")) {
             event.preventDefault()
             onOpen(task.id)
           }

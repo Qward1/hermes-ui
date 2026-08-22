@@ -62,19 +62,19 @@ export type Task = {
 }
 
 export const taskStatuses: { id: TaskStatus; label: string }[] = [
-  { id: "backlog", label: "Backlog" },
-  { id: "ready", label: "Ready" },
+  { id: "backlog", label: "Бэклог" },
+  { id: "ready", label: "Готово к работе" },
   { id: "doing", label: "В работе" },
-  { id: "review", label: "Review" },
-  { id: "done", label: "Done" },
+  { id: "review", label: "На проверке" },
+  { id: "done", label: "Завершено" },
 ]
 
 export const taskStatusLabel: Record<TaskStatus, string> = {
-  backlog: "Backlog",
-  ready: "Ready",
+  backlog: "Бэклог",
+  ready: "Готово к работе",
   doing: "В работе",
-  review: "Review",
-  done: "Done",
+  review: "На проверке",
+  done: "Завершено",
 }
 
 export const executors: TaskExecutor[] = [
@@ -404,3 +404,25 @@ export const dueBuckets: { id: "overdue" | "today" | "week" | "later"; label: st
   { id: "week", label: "На этой неделе" },
   { id: "later", label: "Позже" },
 ]
+
+export const selectActiveTasks = (items: Task[]) => items.filter((task) => task.status !== "done")
+export const selectClosedTasks = (items: Task[]) => items.filter((task) => task.status === "done")
+export const selectTodayTasks = (items: Task[]) =>
+  items.filter((task) => task.status !== "done" && task.due?.bucket === "today")
+export const selectOverdueTasks = (items: Task[]) =>
+  items.filter((task) => task.status !== "done" && task.due?.bucket === "overdue")
+export const selectMyTodayTasks = (items: Task[]) =>
+  selectTodayTasks(items).filter((task) => task.executorId === "me")
+export const selectTaskStatusCounts = (items: Task[]) =>
+  taskStatuses.reduce<Record<TaskStatus, number>>(
+    (counts, status) => ({ ...counts, [status.id]: items.filter((task) => task.status === status.id).length }),
+    { backlog: 0, ready: 0, doing: 0, review: 0, done: 0 },
+  )
+
+export const taskCounts = {
+  active: selectActiveTasks(tasks).length,
+  closed: selectClosedTasks(tasks).length,
+  today: selectTodayTasks(tasks).length,
+  myToday: selectMyTodayTasks(tasks).length,
+  overdue: selectOverdueTasks(tasks).length,
+}
