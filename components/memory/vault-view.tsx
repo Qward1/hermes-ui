@@ -25,10 +25,12 @@ function MarkdownDocument({ content }: { content: string }) {
   )
 }
 
-function ViewTabs({ active, onChange }: { active: "records" | "vault"; onChange: (view: "records" | "vault") => void }) {
+export type MemoryView = "records" | "vault" | "sources"
+
+function ViewTabs({ active, onChange }: { active: MemoryView; onChange: (view: MemoryView) => void }) {
   return (
     <div className="flex border-b border-border" role="tablist" aria-label="Раздел памяти">
-      {([['records', 'Записи'], ['vault', 'Vault']] as const).map(([id, label]) => (
+      {([['records', 'Записи'], ['vault', 'Vault'], ['sources', 'Источники']] as const).map(([id, label]) => (
         <button
           key={id}
           type="button"
@@ -49,7 +51,7 @@ function ViewTabs({ active, onChange }: { active: "records" | "vault"; onChange:
 
 export { ViewTabs }
 
-export function VaultView({ onViewChange }: { onViewChange: (view: "records" | "vault") => void }) {
+export function VaultView({ onViewChange }: { onViewChange: (view: MemoryView) => void }) {
   const [files, setFiles] = useState<VaultFile[]>(initialVaultFiles)
   const [folder, setFolder] = useState<VaultFolder>("Projects")
   const [query, setQuery] = useState("")

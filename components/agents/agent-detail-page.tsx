@@ -9,6 +9,9 @@ import { AgentStatusTag, Chip } from "@/components/agents/agent-primitives"
 import { AgentForm } from "@/components/agents/agent-form"
 import { GiveTask } from "@/components/agents/give-task"
 import { useAgents } from "@/components/agents/agents-store"
+import { ModelControls } from "@/components/models/model-controls"
+import { useModels } from "@/components/models/models-store"
+import { preferenceLabel } from "@/lib/models-data"
 import { useSkills } from "@/components/skills/skills-store"
 import { outcomeLabel, projectNameBySlug, projectScopeLabel, type Agent } from "@/lib/agents-data"
 
@@ -73,6 +76,7 @@ function CurrentWork({ agent, onStop }: { agent: Agent; onStop: () => void }) {
 
 export function AgentDetailPage({ agentId }: { agentId: string }) {
   const { agents, save, toggleEnabled, assign, stop } = useAgents()
+  const { getPreference, setPreference } = useModels()
   const { skills } = useSkills()
   const [editOpen, setEditOpen] = useState(false)
   const [taskOpen, setTaskOpen] = useState(false)
@@ -203,9 +207,13 @@ export function AgentDetailPage({ agentId }: { agentId: string }) {
             </Section>
           </div>
 
-          <aside className="flex flex-col gap-3 lg:sticky lg:top-6">
-            <div className="flex flex-col divide-y divide-border/60 rounded-xl bg-surface px-3.5 py-1">
-              <MetaRow label="Модель">{agent.model}</MetaRow>
+<aside className="flex flex-col gap-3 lg:sticky lg:top-6">
+  <div className="rounded-xl bg-surface p-3.5">
+  <p className="mb-2 text-[0.6875rem] text-subtle">Модель агента</p>
+  <ModelControls stacked value={getPreference(agent.id)} onChange={(value) => setPreference(agent.id, value)} />
+  </div>
+  <div className="flex flex-col divide-y divide-border/60 rounded-xl bg-surface px-3.5 py-1">
+              <MetaRow label="Модель">{preferenceLabel(getPreference(agent.id))}</MetaRow>
               <MetaRow label="Проекты">{projectScopeLabel(agent.projectSlugs)}</MetaRow>
               <MetaRow label="Статус">{agent.status === "disabled" ? "Отключён" : "Активен"}</MetaRow>
               <MetaRow label="Задач сегодня">

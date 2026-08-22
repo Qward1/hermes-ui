@@ -7,7 +7,8 @@ import { cn } from "@/lib/utils"
 import { MemoryRow } from "@/components/memory/memory-primitives"
 import { MemoryDrawer } from "@/components/memory/memory-drawer"
 import { AskMemory } from "@/components/memory/ask-memory"
-import { VaultView, ViewTabs } from "@/components/memory/vault-view"
+import { VaultView, ViewTabs, type MemoryView } from "@/components/memory/vault-view"
+import { SourcesView } from "@/components/memory/sources-view"
 import {
   bucketAge,
   memories as initialMemories,
@@ -179,7 +180,7 @@ function FilterSelect({
 }
 
 export function MemoryPage() {
-  const [view, setView] = useState<"records" | "vault">("records")
+  const [view, setView] = useState<MemoryView>("records")
   const [items, setItems] = useState<MemoryItem[]>(initialMemories)
   const [query, setQuery] = useState("")
   const [type, setType] = useState<TypeFilter>("all")
@@ -258,6 +259,7 @@ export function MemoryPage() {
   )
 
   if (view === "vault") return <VaultView onViewChange={setView} />
+  if (view === "sources") return <SourcesView onViewChange={setView} />
 
   return (
     <>
