@@ -4,6 +4,7 @@ import { Geist, Geist_Mono } from 'next/font/google'
 import { AgentsProvider } from '@/components/agents/agents-store'
 import { SkillsProvider } from '@/components/skills/skills-store'
 import { ModelsProvider } from '@/components/models/models-store'
+import { TasksProvider } from '@/components/tasks/tasks-store'
 import './globals.css'
 
 const geistSans = Geist({ subsets: ['latin'], variable: '--font-geist-sans' })
@@ -48,7 +49,9 @@ export default function RootLayout({
       <body className="bg-background font-sans antialiased">
         <ModelsProvider>
           <AgentsProvider>
-            <SkillsProvider>{children}</SkillsProvider>
+            <SkillsProvider>
+              <TasksProvider>{children}</TasksProvider>
+            </SkillsProvider>
           </AgentsProvider>
         </ModelsProvider>
         {process.env.NODE_ENV === 'production' && <Analytics />}

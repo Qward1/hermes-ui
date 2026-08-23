@@ -1,28 +1,27 @@
 "use client"
 
-import { useState } from "react"
+import { useMemo, useState } from "react"
 import { Check, Plus } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { RowList, Section } from "@/components/ui/section"
 import { PriorityTag, ProjectTag } from "@/components/ui/meta"
-import { selectMyTodayTasks, tasks } from "@/lib/tasks-data"
-
-const todayTasks = selectMyTodayTasks(tasks)
-
+import { CreateTaskSheet } from "@/components/tasks/create-task-sheet"
+import { useTasks } from "@/components/tasks/tasks-store"
 export function TasksToday() {
-  const [done, setDone] = useState<string[]>([])
-
-  const toggle = (id: string) =>
-    setDone((current) => (current.includes(id) ? current.filter((item) => item !== id) : [...current, id]))
-
-  const remaining = todayTasks.length - done.length
+  const { tasks, toggleDone } = useTasks()
+  const [createOpen, setCreateOpen] = useState(false)
+  const todayTasks = useMemo(
+    () => tasks.filter((task) => task.due?.bucket === "today" && task.executorId === "me"),
+    [tasks],
+  )
+  const remaining = todayTasks.filter((task) => task.status !== "done").length
 
   return (
     <Section
       title="Сегодня"
       meta={`осталось ${remaining}`}
       action={
-        <button type="button" className="flex items-center gap-1 text-xs text-subtle transition-colors hover:text-foreground">
+        <button type="button" onClick={() => setCreateOpen(true)} className="flex items-center gap-1 text-xs text-subtle transition-colors hover:text-foreground">
           <Plus className="size-3.5" />
           Задача
         </button>
@@ -30,7 +29,7 @@ export function TasksToday() {
     >
       <RowList className="gap-0.5">
         {todayTasks.map((task) => {
-          const isDone = done.includes(task.id)
+          const isDone = task.status === "done"
           const isDoing = task.status === "doing" && !isDone
           const time = task.due?.label.includes(", ") ? task.due.label.split(", ")[1] : task.due?.label
           return (
@@ -41,7 +40,7 @@ export function TasksToday() {
                   role="checkbox"
                   aria-checked={isDone}
                   aria-label={`Отметить «${task.title}»`}
-                  onClick={() => toggle(task.id)}
+                  onClick={() => toggleDone(task.id)}
                   className={cn(
                     "grid size-[17px] shrink-0 place-items-center rounded-full border transition-colors",
                     isDone
@@ -65,6 +64,7 @@ export function TasksToday() {
           )
         })}
       </RowList>
+      <CreateTaskSheet open={createOpen} onClose={() => setCreateOpen(false)} />
     </Section>
   )
 }

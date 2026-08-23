@@ -6,18 +6,18 @@ import { Section } from "@/components/ui/section"
 import { TaskRow } from "@/components/tasks/task-row"
 import { TaskColumn } from "@/components/tasks/task-column"
 import { TaskDrawer } from "@/components/tasks/task-drawer"
+import { CreateTaskSheet } from "@/components/tasks/create-task-sheet"
+import { useTasks } from "@/components/tasks/tasks-store"
 import { TasksToolbar, emptyFilters, type TaskFilters, type TaskView } from "@/components/tasks/tasks-toolbar"
 import { PipelineBoard } from "@/components/tasks/pipeline/pipeline-board"
 import { PipelineProvider } from "@/components/tasks/pipeline/pipeline-store"
 import { TaskPipelineSection } from "@/components/tasks/pipeline/task-pipeline-section"
 import {
-  tasks as initialTasks,
   taskStatuses,
   dueBuckets,
   selectActiveTasks,
   selectClosedTasks,
   type Task,
-  type TaskStatus,
 } from "@/lib/tasks-data"
 
 /** Groups for the list view: due-based, because the list answers "what now". */
@@ -39,15 +39,14 @@ export function TasksPage({ linkedTaskId }: { linkedTaskId?: string }) {
 }
 
 function TasksPageInner({ linkedTaskId }: { linkedTaskId?: string }) {
-  const [allTasks, setAllTasks] = useState<Task[]>(initialTasks)
+  const { tasks: allTasks, toggleDone, changeStatus, changeExecutor, toggleChecklistItem, addChecklistItem } = useTasks()
   const [view, setView] = useState<TaskView>("list")
   const [query, setQuery] = useState("")
   const [filters, setFilters] = useState<TaskFilters>(emptyFilters)
   const [filtersOpen, setFiltersOpen] = useState(false)
-  const [selectedId, setSelectedId] = useState<string | null>(() =>
-    linkedTaskId && initialTasks.some((task) => task.id === linkedTaskId) ? linkedTaskId : null,
-  )
+  const [selectedId, setSelectedId] = useState<string | null>(() => linkedTaskId ?? null)
   const [draggingId, setDraggingId] = useState<string | null>(null)
+  const [createOpen, setCreateOpen] = useState(false)
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -74,33 +73,6 @@ function TasksPageInner({ linkedTaskId }: { linkedTaskId?: string }) {
     [filtered],
   )
 
-  const toggleDone = (id: string) =>
-    setAllTasks((prev) =>
-      prev.map((task) =>
-        task.id === id ? { ...task, status: task.status === "done" ? "ready" : ("done" as TaskStatus) } : task,
-      ),
-    )
-
-  const changeStatus = (id: string, status: TaskStatus) =>
-    setAllTasks((prev) => prev.map((task) => (task.id === id ? { ...task, status } : task)))
-
-  const changeExecutor = (id: string, executorId: string) =>
-    setAllTasks((prev) => prev.map((task) => (task.id === id ? { ...task, executorId } : task)))
-
-  const toggleChecklistItem = (taskId: string, itemId: string) =>
-    setAllTasks((prev) =>
-      prev.map((task) =>
-        task.id === taskId
-          ? {
-              ...task,
-              checklist: task.checklist?.map((item) =>
-                item.id === itemId ? { ...item, done: !item.done } : item,
-              ),
-            }
-          : task,
-      ),
-    )
-
   const isBoard = view === "board"
   const isPipeline = view === "pipeline"
   const activeCount = selectActiveTasks(filtered).length
@@ -126,6 +98,7 @@ function TasksPageInner({ linkedTaskId }: { linkedTaskId?: string }) {
 
           <button
             type="button"
+            onClick={() => setCreateOpen(true)}
             className="flex h-8 shrink-0 items-center gap-1.5 rounded-lg bg-brand px-2.5 text-[0.8125rem] font-medium text-brand-foreground transition-opacity outline-none hover:opacity-90 focus-visible:ring-2 focus-visible:ring-ring/60"
           >
             <Plus className="size-3.5" />
@@ -233,7 +206,13 @@ function TasksPageInner({ linkedTaskId }: { linkedTaskId?: string }) {
         onToggleChecklistItem={toggleChecklistItem}
         onChangeStatus={changeStatus}
         onChangeExecutor={changeExecutor}
+        onAddChecklistItem={addChecklistItem}
         pipelineSlot={selectedTask ? <TaskPipelineSection task={selectedTask} /> : null}
+      />
+      <CreateTaskSheet
+        open={createOpen}
+        onClose={() => setCreateOpen(false)}
+        onCreated={setSelectedId}
       />
     </>
   )
