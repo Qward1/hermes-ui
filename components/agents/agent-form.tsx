@@ -14,7 +14,9 @@ import {
   type AgentModel,
   type AgentTool,
 } from "@/lib/agents-data"
-import { projects } from "@/lib/projects-data"
+import { services } from "@/data/services"
+
+const projects = services.projects.list()
 
 function Field({ label, hint, children }: { label: string; hint?: string; children: React.ReactNode }) {
   return (

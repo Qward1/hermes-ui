@@ -7,7 +7,7 @@ import { SelectField } from "@/components/ui/select"
 import { PageAction, PageContainer, PageHeader } from "@/components/ui/section"
 import { cn } from "@/lib/utils"
 import { agentNameById, skillFilters, workflowFilters, type Skill, type SkillFilter, type Workflow, type WorkflowFilter } from "@/lib/skills-data"
-import { projects } from "@/lib/projects-data"
+import { services } from "@/data/services"
 import { useSkills } from "@/components/skills/skills-store"
 import { SkillRow, WorkflowRow } from "@/components/skills/skills-primitives"
 import { SkillDrawer } from "@/components/skills/skill-drawer"
@@ -17,6 +17,8 @@ import { SkillProposalCard } from "@/components/skills/skill-proposal-card"
 import { WorkflowDrawer } from "@/components/skills/workflow-drawer"
 import { WorkflowEditor } from "@/components/skills/workflow-editor"
 import { RunWorkflowSheet } from "@/components/skills/run-workflow-sheet"
+
+const projects = services.projects.list()
 
 type View = "skills" | "workflows"
 

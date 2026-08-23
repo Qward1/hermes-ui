@@ -4,9 +4,10 @@ import { useMemo, useState } from "react"
 import { ConversationList } from "@/components/chats/conversation-list"
 import { ConversationView } from "@/components/chats/conversation-view"
 import { ContextPanel } from "@/components/chats/context-panel"
-import { conversations } from "@/lib/conversations-data"
+import { services } from "@/data/services"
 
 export function ChatsPage({ linkedConversationId }: { linkedConversationId?: string }) {
+  const conversations = services.chats.list()
   const initialId = linkedConversationId && conversations.some((item) => item.id === linkedConversationId) ? linkedConversationId : conversations[0].id
   const [selectedId, setSelectedId] = useState(initialId)
   const [query, setQuery] = useState("")

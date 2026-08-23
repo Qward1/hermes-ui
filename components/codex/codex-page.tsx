@@ -7,7 +7,8 @@ import { Button } from "@/components/ui/button"
 import { SelectField } from "@/components/ui/select"
 import { PageContainer, PageHeader } from "@/components/ui/section"
 import { cn } from "@/lib/utils"
-import { codexJobs, codexStatusLabel, type CodexJob, type CodexJobStatus } from "@/lib/codex-data"
+import { services } from "@/data/services"
+import { codexStatusLabel, type CodexJob, type CodexJobStatus } from "@/lib/codex-data"
 
 const filters = [
   { id: "all", label: "Все" },
@@ -91,6 +92,7 @@ function RecentRow({ job }: { job: CodexJob }) {
 }
 
 export function CodexPage() {
+  const codexJobs = services.codex.listJobs()
   const [filter, setFilter] = useState<Filter>("all")
   const [runningStatus, setRunningStatus] = useState<CodexJobStatus>("running")
   const [stopOpen, setStopOpen] = useState(false)

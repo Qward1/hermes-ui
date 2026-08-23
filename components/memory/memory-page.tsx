@@ -11,9 +11,9 @@ import { MemoryDrawer } from "@/components/memory/memory-drawer"
 import { AskMemory } from "@/components/memory/ask-memory"
 import { VaultView, ViewTabs, type MemoryView } from "@/components/memory/vault-view"
 import { SourcesView } from "@/components/memory/sources-view"
+import { services } from "@/data/services"
 import {
   bucketAge,
-  memories as initialMemories,
   memoryBucketLabel,
   memoryBuckets,
   memoryDateFilters,
@@ -28,7 +28,7 @@ import {
   type MemorySource,
   type MemoryType,
 } from "@/lib/memory-data"
-import { projects } from "@/lib/projects-data"
+const projects = services.projects.list()
 
 type TypeFilter = MemoryType | "all"
 
@@ -171,7 +171,7 @@ function FilterSelect({
 
 export function MemoryPage() {
   const [view, setView] = useState<MemoryView>("records")
-  const [items, setItems] = useState<MemoryItem[]>(initialMemories)
+  const [items, setItems] = useState<MemoryItem[]>(() => services.memory.listRecords())
   const [query, setQuery] = useState("")
   const [type, setType] = useState<TypeFilter>("all")
   const [project, setProject] = useState("all")

@@ -3,13 +3,13 @@
 import { useMemo, useRef, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { PageContainer, PageHeader } from "@/components/ui/section"
+import { services } from "@/data/services"
 import { cn } from "@/lib/utils"
 import { SourceRow } from "@/components/memory/source-primitives"
 import { SourceDrawer } from "@/components/memory/source-drawer"
 import { ViewTabs, type MemoryView } from "@/components/memory/vault-view"
 import {
   isActiveStatus,
-  memorySourceEntries,
   needsAttention,
   sourceFilters,
   sourcesSummary,
@@ -19,7 +19,7 @@ import {
 import type { VaultFolder } from "@/lib/vault-data"
 
 export function SourcesView({ onViewChange }: { onViewChange: (view: MemoryView) => void }) {
-  const [sources, setSources] = useState<MemorySourceEntry[]>(memorySourceEntries)
+  const [sources, setSources] = useState<MemorySourceEntry[]>(() => services.memory.listSources())
   const [filter, setFilter] = useState<SourceFilter>("all")
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const timers = useRef<Record<string, ReturnType<typeof setTimeout>>>({})

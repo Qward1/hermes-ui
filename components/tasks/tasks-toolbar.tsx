@@ -5,7 +5,9 @@ import { SelectField } from "@/components/ui/select"
 import { cn } from "@/lib/utils"
 import { taskStatuses, executors, type TaskStatus } from "@/lib/tasks-data"
 import { priorityLabel, type Priority } from "@/lib/mock-data"
-import { projects } from "@/lib/projects-data"
+import { services } from "@/data/services"
+
+const projects = services.projects.list()
 
 export type TaskView = "list" | "board" | "pipeline" | "all"
 

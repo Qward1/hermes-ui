@@ -8,7 +8,8 @@ import { cn } from "@/lib/utils"
 import { AutomationRow } from "@/components/automations/automation-primitives"
 import { AutomationDrawer } from "@/components/automations/automation-drawer"
 import { CreateAutomation } from "@/components/automations/create-automation"
-import { automations as initialAutomations, countsLabel, type Automation } from "@/lib/automations-data"
+import { services } from "@/data/services"
+import { countsLabel, type Automation } from "@/lib/automations-data"
 
 const views = [
   { id: "all", label: "Все" },
@@ -25,7 +26,7 @@ const groups = [
 ] as const
 
 export function AutomationsPage() {
-  const [items, setItems] = useState<Automation[]>(initialAutomations)
+  const [items, setItems] = useState<Automation[]>(() => services.automations.list())
   const [view, setView] = useState<View>("all")
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [createOpen, setCreateOpen] = useState(false)

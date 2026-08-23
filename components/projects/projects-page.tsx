@@ -4,9 +4,14 @@ import { useMemo, useState } from "react"
 import { PageContainer, PageHeader } from "@/components/ui/section"
 import { ProjectList } from "@/components/projects/project-list"
 import { ProjectsToolbar, type ProjectFilter } from "@/components/projects/projects-toolbar"
-import { projectCounts, projects } from "@/lib/projects-data"
+import { services } from "@/data/services"
 
 export function ProjectsPage() {
+  const projects = services.projects.list()
+  const projectCounts = {
+    active: projects.filter((project) => project.status === "active").length,
+    paused: projects.filter((project) => project.status === "paused").length,
+  }
   const [query, setQuery] = useState("")
   const [filter, setFilter] = useState<ProjectFilter>("all")
 

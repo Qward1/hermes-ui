@@ -4,11 +4,13 @@ import { useEffect, useMemo, useState } from "react"
 import { useRouter } from "next/navigation"
 import { Bell, Check, Search, Sparkles, X } from "lucide-react"
 import { useTasks } from "@/components/tasks/tasks-store"
-import { projects } from "@/lib/projects-data"
-import { conversations } from "@/lib/conversations-data"
-import { agents } from "@/lib/agents-data"
-import { skills } from "@/lib/skills-data"
-import { codexJobs } from "@/lib/codex-data"
+import { services } from "@/data/services"
+
+const projects = services.projects.list()
+const conversations = services.chats.list()
+const agents = services.agents.list()
+const skills = services.skills.listSkills()
+const codexJobs = services.codex.listJobs()
 
 const initialNotifications = [
   { id: "overdue", title: "Просрочена задача", detail: "Проверить migration scripts", href: "/tasks?task=t-04" },

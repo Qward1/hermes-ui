@@ -1,8 +1,8 @@
 "use client"
 
 import { createContext, useCallback, useContext, useMemo, useState } from "react"
+import { services } from "@/data/services"
 import {
-  initialAssignments,
   normalizePreference,
   type EffortId,
   type ModelId,
@@ -23,7 +23,7 @@ const fallback: ModelPreference = { providerId: "auto", modelId: "auto", effort:
 const ModelsContext = createContext<Store | null>(null)
 
 export function ModelsProvider({ children }: { children: React.ReactNode }) {
-  const [assignments, setAssignments] = useState(initialAssignments)
+  const [assignments, setAssignments] = useState(() => services.models.getAssignments())
   const getPreference = useCallback((id: string) => assignments[id] ?? fallback, [assignments])
   const setPreference = useCallback((id: string, preference: ModelPreference) => {
     setAssignments((current) => ({ ...current, [id]: normalizePreference(preference) }))

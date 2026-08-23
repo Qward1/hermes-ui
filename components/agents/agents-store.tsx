@@ -1,7 +1,8 @@
 "use client"
 
 import { createContext, useCallback, useContext, useMemo, useState } from "react"
-import { agents as initialAgents, projectNameBySlug, type Agent } from "@/lib/agents-data"
+import { services } from "@/data/services"
+import { projectNameBySlug, type Agent } from "@/lib/agents-data"
 
 type Store = {
   agents: Agent[]
@@ -16,7 +17,7 @@ const AgentsContext = createContext<Store | null>(null)
 
 /** Kept at the /agents layout so list and detail share one local state. */
 export function AgentsProvider({ children }: { children: React.ReactNode }) {
-  const [agents, setAgents] = useState<Agent[]>(initialAgents)
+  const [agents, setAgents] = useState<Agent[]>(() => services.agents.list())
 
   const save = useCallback((agent: Agent) => {
     setAgents((current) =>

@@ -12,7 +12,9 @@ import {
   type Automation,
   type Interpretation,
 } from "@/lib/automations-data"
-import { projects } from "@/lib/projects-data"
+import { services } from "@/data/services"
+
+const projects = services.projects.list()
 
 const destinations = [
   { value: "telegram|Inbox", label: "Telegram · Inbox" },

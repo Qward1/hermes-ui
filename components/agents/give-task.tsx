@@ -5,7 +5,9 @@ import { X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { SelectField } from "@/components/ui/select"
 import type { Agent } from "@/lib/agents-data"
-import { projects } from "@/lib/projects-data"
+import { services } from "@/data/services"
+
+const projects = services.projects.list()
 
 export function GiveTask({
   agent,

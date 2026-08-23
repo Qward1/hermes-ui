@@ -5,8 +5,10 @@ import { X } from "lucide-react"
 import { SelectField } from "@/components/ui/select"
 import { useTasks } from "@/components/tasks/tasks-store"
 import { executors, taskStatuses, type TaskStatus } from "@/lib/tasks-data"
-import { projects } from "@/lib/projects-data"
+import { services } from "@/data/services"
 import type { Priority } from "@/lib/mock-data"
+
+const projects = services.projects.list()
 
 const priorities = [
   { value: "high", label: "Высокий" },

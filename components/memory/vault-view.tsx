@@ -5,8 +5,9 @@ import Link from "next/link"
 import { ChevronLeft, FilePlus2, FileText, Folder, Search, Sparkles, Trash2, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { PageContainer, PageHeader } from "@/components/ui/section"
+import { services } from "@/data/services"
 import { cn } from "@/lib/utils"
-import { initialVaultFiles, vaultFilesLabel, vaultFolders, type VaultFile, type VaultFolder } from "@/lib/vault-data"
+import { vaultFilesLabel, vaultFolders, type VaultFile, type VaultFolder } from "@/lib/vault-data"
 
 function MarkdownDocument({ content }: { content: string }) {
   const lines = content.split("\n")
@@ -53,10 +54,11 @@ function ViewTabs({ active, onChange }: { active: MemoryView; onChange: (view: M
 export { ViewTabs }
 
 export function VaultView({ onViewChange }: { onViewChange: (view: MemoryView) => void }) {
-  const [files, setFiles] = useState<VaultFile[]>(initialVaultFiles)
+  const initialFiles = services.memory.listVaultFiles()
+  const [files, setFiles] = useState<VaultFile[]>(initialFiles)
   const [folder, setFolder] = useState<VaultFolder>("Projects")
   const [query, setQuery] = useState("")
-  const [selectedId, setSelectedId] = useState<string | null>(initialVaultFiles[0]?.id ?? null)
+  const [selectedId, setSelectedId] = useState<string | null>(initialFiles[0]?.id ?? null)
   const [editing, setEditing] = useState(false)
   const [draft, setDraft] = useState("")
   const [savedDraft, setSavedDraft] = useState("")

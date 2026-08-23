@@ -15,8 +15,10 @@ import {
   type Automation,
   type AutomationExecution,
 } from "@/lib/automations-data"
-import { projects } from "@/lib/projects-data"
-import { tasks } from "@/lib/tasks-data"
+import { services } from "@/data/services"
+
+const projects = services.projects.list()
+const tasks = services.tasks.list()
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (

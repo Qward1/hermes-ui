@@ -1,8 +1,8 @@
 "use client"
 
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from "react"
+import { services } from "@/data/services"
 import {
-  tasks as initialTasks,
   type ChecklistItem,
   type Task,
   type TaskStatus,
@@ -47,6 +47,7 @@ const dueLabels: Record<NonNullable<NewTaskInput["dueBucket"]>, string> = {
 }
 
 export function TasksProvider({ children }: { children: ReactNode }) {
+  const initialTasks = services.tasks.list()
   const [tasks, setTasks] = useState<Task[]>(initialTasks)
 
   const updateTask = useCallback((id: string, patch: (task: Task) => Task) => {

@@ -1,10 +1,8 @@
 "use client"
 
 import { createContext, useCallback, useContext, useMemo, useState } from "react"
+import { services } from "@/data/services"
 import {
-  skills as initialSkills,
-  workflows as initialWorkflows,
-  skillProposals as initialProposals,
   agentNameById,
   type Skill,
   type SkillProposal,
@@ -56,9 +54,9 @@ type Store = {
 const SkillsContext = createContext<Store | null>(null)
 
 export function SkillsProvider({ children }: { children: React.ReactNode }) {
-  const [skills, setSkills] = useState<Skill[]>(initialSkills)
-  const [workflows, setWorkflows] = useState<Workflow[]>(initialWorkflows)
-  const [proposals, setProposals] = useState<SkillProposal[]>(initialProposals)
+  const [skills, setSkills] = useState<Skill[]>(() => services.skills.listSkills())
+  const [workflows, setWorkflows] = useState<Workflow[]>(() => services.skills.listWorkflows())
+  const [proposals, setProposals] = useState<SkillProposal[]>(() => services.skills.listProposals())
 
   const saveSkill = useCallback((skill: Skill) => {
     setSkills((current) =>

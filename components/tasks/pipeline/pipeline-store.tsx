@@ -1,8 +1,8 @@
 "use client"
 
 import { createContext, useCallback, useContext, useMemo, useState } from "react"
+import { services } from "@/data/services"
 import {
-  executions as initialExecutions,
   agentName,
   type AgentExecution,
   type AgentStep,
@@ -40,7 +40,7 @@ type Store = {
 const PipelineContext = createContext<Store | null>(null)
 
 export function PipelineProvider({ children }: { children: React.ReactNode }) {
-  const [executions, setExecutions] = useState<AgentExecution[]>(initialExecutions)
+  const [executions, setExecutions] = useState<AgentExecution[]>(() => services.pipeline.listExecutions())
 
   const patch = useCallback((taskId: string, update: (current: AgentExecution) => AgentExecution) => {
     setExecutions((current) =>
