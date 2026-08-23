@@ -5,6 +5,7 @@ import { ProjectHeader } from "@/components/projects/detail/project-header"
 import { ProjectTabs, type ProjectTabId } from "@/components/projects/detail/project-tabs"
 import { ProjectOverview } from "@/components/projects/detail/project-overview"
 import { ProjectActivity } from "@/components/projects/detail/project-activity"
+import { ProjectTasks } from "@/components/projects/detail/project-tasks"
 import { TabPlaceholder } from "@/components/projects/detail/tab-placeholder"
 import type { ProjectDetail } from "@/lib/projects-data"
 
@@ -24,12 +25,7 @@ export function ProjectDetailPage({ project }: { project: ProjectDetail }) {
       <div className="mt-7">
         {tab === "overview" ? <ProjectOverview project={project} /> : null}
 
-        {tab === "tasks" ? (
-          <TabPlaceholder
-            title="Задачи проекта"
-            note={`Полная доска задач появится позже. Сейчас открытых задач: ${project.openTasks}.`}
-          />
-        ) : null}
+        {tab === "tasks" ? <ProjectTasks projectSlug={project.slug} /> : null}
 
         {tab === "activity" ? (
           <div className="max-w-[560px]">

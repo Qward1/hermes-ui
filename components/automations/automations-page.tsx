@@ -47,20 +47,17 @@ export function AutomationsPage() {
 
   return (
     <>
-      <div className="mx-auto flex w-full max-w-[1180px] flex-col gap-5 px-4 py-6 md:px-8 md:py-8">
-        <header className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-          <div className="flex flex-col gap-1">
-            <h1 className="text-[1.375rem] font-semibold tracking-tight">Автоматизации</h1>
-            <p className="text-[0.8125rem] text-muted-foreground">{countsLabel(items)}</p>
-          </div>
-          <Button size="sm" onClick={() => setCreateOpen(true)}>
-            <Plus />
-            Автоматизация
-          </Button>
-        </header>
+      <PageContainer width="narrow">
+        <PageHeader
+          title="Автоматизации"
+          meta={countsLabel(items)}
+          actions={
+            <PageAction icon={<Plus />} label="Автоматизация" onClick={() => setCreateOpen(true)} />
+          }
+        />
 
         <div
-          className="-mx-4 flex gap-1 overflow-x-auto border-b border-border px-4 [scrollbar-width:none] md:mx-0 md:px-0"
+          className="-mx-3 flex gap-1 overflow-x-auto border-b border-border px-6 [scrollbar-width:none] md:mx-0 md:px-3"
           role="tablist"
           aria-label="Тип автоматизации"
         >
@@ -87,11 +84,11 @@ export function AutomationsPage() {
           <div className="flex flex-col gap-6">
             {grouped.map((group) => (
               <section key={group.id} className="flex flex-col gap-1.5">
-                <div className="flex items-baseline justify-between gap-2 px-2.5">
+                <div className="flex items-baseline justify-between gap-2 px-3">
                   <h2 className="text-[0.75rem] font-medium text-subtle">{group.label}</h2>
-                  <span className="text-[0.6875rem] text-subtle tabular-nums">{group.items.length}</span>
+                  <span className="text-[0.75rem] text-subtle tabular-nums">{group.items.length}</span>
                 </div>
-                <ul className="flex flex-col divide-y divide-border/60">
+                <ul className="-mx-1 flex flex-col divide-y divide-border/60">
                   {group.items.map((automation) => (
                     <AutomationRow
                       key={automation.id}
@@ -116,7 +113,7 @@ export function AutomationsPage() {
             </Button>
           </div>
         )}
-      </div>
+      </PageContainer>
 
       <AutomationDrawer
         automation={selected}

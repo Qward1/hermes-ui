@@ -14,7 +14,7 @@ export function ProjectAttention({ rows }: { rows: AttentionRow[] }) {
             <li key={row.id}>
               <button
                 type="button"
-                className="group flex w-full items-center gap-3 px-3.5 py-2.5 text-left transition-colors outline-none hover:bg-elevated/70 focus-visible:ring-2 focus-visible:ring-ring/60 focus-visible:ring-inset"
+                className="group flex w-full items-center gap-3 px-4 py-2.5 text-left transition-colors outline-none hover:bg-elevated/70 focus-visible:ring-2 focus-visible:ring-ring/60 focus-visible:ring-inset"
               >
                 <span
                   aria-hidden

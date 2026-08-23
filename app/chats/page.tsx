@@ -7,10 +7,16 @@ export const metadata: Metadata = {
   description: "Рабочие разговоры Hermes, связанные с проектами, задачами и агентами.",
 }
 
-export default function Page() {
+export default async function Page({
+  searchParams,
+}: {
+  searchParams: Promise<{ conversation?: string }>
+}) {
+  const { conversation } = await searchParams
+
   return (
     <AppShell>
-      <ChatsPage />
+      <ChatsPage linkedConversationId={conversation} />
     </AppShell>
   )
 }

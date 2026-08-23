@@ -6,8 +6,9 @@ import { ConversationView } from "@/components/chats/conversation-view"
 import { ContextPanel } from "@/components/chats/context-panel"
 import { conversations } from "@/lib/conversations-data"
 
-export function ChatsPage() {
-  const [selectedId, setSelectedId] = useState(conversations[0].id)
+export function ChatsPage({ linkedConversationId }: { linkedConversationId?: string }) {
+  const initialId = linkedConversationId && conversations.some((item) => item.id === linkedConversationId) ? linkedConversationId : conversations[0].id
+  const [selectedId, setSelectedId] = useState(initialId)
   const [query, setQuery] = useState("")
   const [mobileConversationOpen, setMobileConversationOpen] = useState(false)
   const [contextOpen, setContextOpen] = useState(false)

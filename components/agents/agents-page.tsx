@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react"
 import { Plus, Search } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { PageAction, PageContainer, PageHeader } from "@/components/ui/section"
 import { cn } from "@/lib/utils"
 import { AgentRow } from "@/components/agents/agent-primitives"
 import { AgentForm } from "@/components/agents/agent-form"
@@ -44,19 +44,14 @@ export function AgentsPage() {
 
   return (
     <>
-      <div className="mx-auto flex w-full max-w-[1180px] flex-col gap-5 px-4 py-6 md:px-8 md:py-8">
-        <header className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-          <div className="flex flex-col gap-1">
-            <h1 className="text-[1.375rem] font-semibold tracking-tight">Агенты</h1>
-            <p className="text-[0.8125rem] text-muted-foreground">{countsLabel(agents)}</p>
-          </div>
-          <Button size="sm" onClick={() => setCreateOpen(true)}>
-            <Plus />
-            Агент
-          </Button>
-        </header>
+      <PageContainer width="narrow">
+        <PageHeader
+          title="Агенты"
+          meta={countsLabel(agents)}
+          actions={<PageAction icon={<Plus />} label="Агент" onClick={() => setCreateOpen(true)} />}
+        />
 
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+        <div className="flex flex-col gap-3 px-3 sm:flex-row sm:items-center">
           <div
             className="flex shrink-0 gap-1 rounded-lg bg-surface p-0.5"
             role="tablist"
@@ -93,12 +88,12 @@ export function AgentsPage() {
           </label>
         </div>
 
-        <p className="text-[0.6875rem] leading-relaxed text-subtle">
+        <p className="px-3 text-[0.75rem] leading-relaxed text-subtle">
           Hermes подключает агентов сам, когда работа этого требует. Задачу можно передать и вручную.
         </p>
 
         {ordered.length ? (
-          <ul className="flex flex-col divide-y divide-border/60">
+          <ul className="-mx-1 flex flex-col divide-y divide-border/60">
             {ordered.map((agent) => (
               <AgentRow key={agent.id} agent={agent} />
             ))}
@@ -111,7 +106,7 @@ export function AgentsPage() {
             </p>
           </div>
         )}
-      </div>
+      </PageContainer>
 
       <AgentForm
         open={createOpen}

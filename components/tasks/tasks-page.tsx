@@ -2,22 +2,22 @@
 
 import { useMemo, useState } from "react"
 import { Plus } from "lucide-react"
-import { Section } from "@/components/ui/section"
+import { PageAction, PageContainer, PageHeader, RowList, Section } from "@/components/ui/section"
 import { TaskRow } from "@/components/tasks/task-row"
 import { TaskColumn } from "@/components/tasks/task-column"
 import { TaskDrawer } from "@/components/tasks/task-drawer"
+import { CreateTaskSheet } from "@/components/tasks/create-task-sheet"
+import { useTasks } from "@/components/tasks/tasks-store"
 import { TasksToolbar, emptyFilters, type TaskFilters, type TaskView } from "@/components/tasks/tasks-toolbar"
 import { PipelineBoard } from "@/components/tasks/pipeline/pipeline-board"
 import { PipelineProvider } from "@/components/tasks/pipeline/pipeline-store"
 import { TaskPipelineSection } from "@/components/tasks/pipeline/task-pipeline-section"
 import {
-  tasks as initialTasks,
   taskStatuses,
   dueBuckets,
   selectActiveTasks,
   selectClosedTasks,
   type Task,
-  type TaskStatus,
 } from "@/lib/tasks-data"
 
 /** Groups for the list view: due-based, because the list answers "what now". */
@@ -39,15 +39,14 @@ export function TasksPage({ linkedTaskId }: { linkedTaskId?: string }) {
 }
 
 function TasksPageInner({ linkedTaskId }: { linkedTaskId?: string }) {
-  const [allTasks, setAllTasks] = useState<Task[]>(initialTasks)
+  const { tasks: allTasks, toggleDone, changeStatus, changeExecutor, toggleChecklistItem, addChecklistItem } = useTasks()
   const [view, setView] = useState<TaskView>("list")
   const [query, setQuery] = useState("")
   const [filters, setFilters] = useState<TaskFilters>(emptyFilters)
   const [filtersOpen, setFiltersOpen] = useState(false)
-  const [selectedId, setSelectedId] = useState<string | null>(() =>
-    linkedTaskId && initialTasks.some((task) => task.id === linkedTaskId) ? linkedTaskId : null,
-  )
+  const [selectedId, setSelectedId] = useState<string | null>(() => linkedTaskId ?? null)
   const [draggingId, setDraggingId] = useState<string | null>(null)
+  const [createOpen, setCreateOpen] = useState(false)
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -74,44 +73,17 @@ function TasksPageInner({ linkedTaskId }: { linkedTaskId?: string }) {
     [filtered],
   )
 
-  const toggleDone = (id: string) =>
-    setAllTasks((prev) =>
-      prev.map((task) =>
-        task.id === id ? { ...task, status: task.status === "done" ? "ready" : ("done" as TaskStatus) } : task,
-      ),
-    )
-
-  const changeStatus = (id: string, status: TaskStatus) =>
-    setAllTasks((prev) => prev.map((task) => (task.id === id ? { ...task, status } : task)))
-
-  const changeExecutor = (id: string, executorId: string) =>
-    setAllTasks((prev) => prev.map((task) => (task.id === id ? { ...task, executorId } : task)))
-
-  const toggleChecklistItem = (taskId: string, itemId: string) =>
-    setAllTasks((prev) =>
-      prev.map((task) =>
-        task.id === taskId
-          ? {
-              ...task,
-              checklist: task.checklist?.map((item) =>
-                item.id === itemId ? { ...item, done: !item.done } : item,
-              ),
-            }
-          : task,
-      ),
-    )
-
   const isBoard = view === "board"
   const isPipeline = view === "pipeline"
   const activeCount = selectActiveTasks(filtered).length
 
   return (
     <>
-      <div className="mx-auto flex w-full max-w-[1320px] flex-col gap-6 px-3 py-6 md:px-7 md:py-8">
-        <header className="flex items-start justify-between gap-4 px-2">
-          <div className="flex flex-col gap-1">
-            <h1 className="text-[1.375rem] leading-tight font-semibold tracking-tight">Задачи</h1>
-            <p className="text-[0.8125rem] text-muted-foreground">
+      <PageContainer>
+        <PageHeader
+          title="Задачи"
+          meta={
+            <>
               <span className="tabular-nums">{activeCount}</span> активных
               {doneTasks.length > 0 ? (
                 <>
@@ -121,18 +93,17 @@ function TasksPageInner({ linkedTaskId }: { linkedTaskId?: string }) {
                   <span className="tabular-nums">{doneTasks.length}</span> закрыто
                 </>
               ) : null}
-            </p>
-          </div>
-
-          <button
-            type="button"
-            className="flex h-8 shrink-0 items-center gap-1.5 rounded-lg bg-brand px-2.5 text-[0.8125rem] font-medium text-brand-foreground transition-opacity outline-none hover:opacity-90 focus-visible:ring-2 focus-visible:ring-ring/60"
-          >
-            <Plus className="size-3.5" />
-            <span className="hidden sm:inline">Новая задача</span>
-            <span className="sr-only sm:hidden">Новая задача</span>
-          </button>
-        </header>
+            </>
+          }
+          actions={
+            <PageAction
+              variant="brand"
+              icon={<Plus />}
+              label="Новая задача"
+              onClick={() => setCreateOpen(true)}
+            />
+          }
+        />
 
         <TasksToolbar
           query={query}
@@ -153,7 +124,7 @@ function TasksPageInner({ linkedTaskId }: { linkedTaskId?: string }) {
           </p>
         ) : isBoard ? (
           /* Board: horizontal scroll on narrow screens, five columns on desktop. */
-          <div className="-mx-4 overflow-x-auto px-4 pb-1 md:mx-0 md:px-0 [scrollbar-width:thin]">
+          <div className="-mx-3 overflow-x-auto px-3 pb-1 md:mx-0 md:px-0 [scrollbar-width:thin]">
             <div className="grid min-w-[860px] grid-cols-5 gap-2 md:min-w-0">
               {taskStatuses.map((status) => (
                 <TaskColumn
@@ -178,7 +149,7 @@ function TasksPageInner({ linkedTaskId }: { linkedTaskId?: string }) {
           <div className="flex flex-col gap-6">
             {dueGroups.map((group) => (
               <Section key={group.id} title={group.label} meta={`${group.items.length}`}>
-                <ul className="-mx-1 flex flex-col">
+                <RowList>
                   {group.items.map((task) => (
                     <TaskRow
                       key={task.id}
@@ -188,13 +159,13 @@ function TasksPageInner({ linkedTaskId }: { linkedTaskId?: string }) {
                       onToggleDone={toggleDone}
                     />
                   ))}
-                </ul>
+                </RowList>
               </Section>
             ))}
 
             {undated.length > 0 ? (
               <Section title="Без срока" meta={`${undated.length}`}>
-                <ul className="-mx-1 flex flex-col">
+                <RowList>
                   {undated.map((task) => (
                     <TaskRow
                       key={task.id}
@@ -204,13 +175,13 @@ function TasksPageInner({ linkedTaskId }: { linkedTaskId?: string }) {
                       onToggleDone={toggleDone}
                     />
                   ))}
-                </ul>
+                </RowList>
               </Section>
             ) : null}
 
             {doneTasks.length > 0 ? (
               <Section title="Закрыто" meta={`${doneTasks.length}`}>
-                <ul className="-mx-1 flex flex-col">
+                <RowList>
                   {doneTasks.map((task) => (
                     <TaskRow
                       key={task.id}
@@ -220,12 +191,12 @@ function TasksPageInner({ linkedTaskId }: { linkedTaskId?: string }) {
                       onToggleDone={toggleDone}
                     />
                   ))}
-                </ul>
+                </RowList>
               </Section>
             ) : null}
           </div>
         )}
-      </div>
+      </PageContainer>
 
       <TaskDrawer
         task={selectedTask}
@@ -233,7 +204,13 @@ function TasksPageInner({ linkedTaskId }: { linkedTaskId?: string }) {
         onToggleChecklistItem={toggleChecklistItem}
         onChangeStatus={changeStatus}
         onChangeExecutor={changeExecutor}
+        onAddChecklistItem={addChecklistItem}
         pipelineSlot={selectedTask ? <TaskPipelineSection task={selectedTask} /> : null}
+      />
+      <CreateTaskSheet
+        open={createOpen}
+        onClose={() => setCreateOpen(false)}
+        onCreated={setSelectedId}
       />
     </>
   )

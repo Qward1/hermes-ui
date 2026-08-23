@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect } from "react"
+import { useEffect, useState } from "react"
 import Link from "next/link"
 import { X, Sparkles, Terminal, ChevronRight, FileText, Lightbulb, StickyNote } from "lucide-react"
 import { cn } from "@/lib/utils"
@@ -57,6 +57,7 @@ export function TaskDrawer({
   onToggleChecklistItem,
   onChangeStatus,
   onChangeExecutor,
+  onAddChecklistItem,
   pipelineSlot,
 }: {
   task: Task | null
@@ -64,9 +65,13 @@ export function TaskDrawer({
   onToggleChecklistItem: (taskId: string, itemId: string) => void
   onChangeStatus: (taskId: string, status: TaskStatus) => void
   onChangeExecutor: (taskId: string, executorId: string) => void
+  onAddChecklistItem: (taskId: string, title: string) => void
   /** Agent Pipeline block, rendered only when the task has an execution. */
   pipelineSlot?: React.ReactNode
 }) {
+  const [checklistDraft, setChecklistDraft] = useState("")
+  const [prototypeNotice, setPrototypeNotice] = useState<string | null>(null)
+
   // Escape closes the panel — expected for an overlay that keeps page context.
   useEffect(() => {
     if (!task) return
@@ -147,12 +152,14 @@ export function TaskDrawer({
                   <div className="mt-2 flex items-center gap-1">
                     <button
                       type="button"
+                      onClick={() => setPrototypeNotice("Подробный журнал появится после подключения Hermes")}
                       className="h-7 rounded-md px-2 text-[0.75rem] text-muted-foreground transition-colors outline-none hover:bg-surface hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/60"
                     >
                       Подробнее
                     </button>
                     <button
                       type="button"
+                      onClick={() => setPrototypeNotice("Остановка станет доступна после подключения исполнителя")}
                       className="h-7 rounded-md px-2 text-[0.75rem] text-subtle transition-colors outline-none hover:bg-danger/10 hover:text-danger focus-visible:ring-2 focus-visible:ring-ring/60"
                     >
                       Остановить
@@ -166,6 +173,7 @@ export function TaskDrawer({
             <div className="flex flex-wrap items-center gap-1.5">
               <button
                 type="button"
+                onClick={() => setPrototypeNotice("Запуск станет доступен после подключения Codex")}
                 className="flex h-8 items-center gap-1.5 rounded-lg bg-brand-muted px-2.5 text-[0.8125rem] font-medium text-brand transition-colors outline-none hover:bg-brand/20 focus-visible:ring-2 focus-visible:ring-ring/60"
               >
                 <Terminal className="size-3.5" />
@@ -173,6 +181,7 @@ export function TaskDrawer({
               </button>
               <button
                 type="button"
+                onClick={() => setPrototypeNotice("Вопрос будет отправлен после подключения Hermes")}
                 className="flex h-8 items-center gap-1.5 rounded-lg bg-elevated px-2.5 text-[0.8125rem] text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/60"
               >
                 <Sparkles className="size-3.5" />
@@ -180,6 +189,13 @@ export function TaskDrawer({
               </button>
             </div>
           )}
+
+          {prototypeNotice ? (
+            <div role="status" className="flex items-start justify-between gap-3 rounded-lg bg-brand-muted px-3 py-2 text-[0.75rem] leading-relaxed text-brand">
+              <span>{prototypeNotice}</span>
+              <button type="button" onClick={() => setPrototypeNotice(null)} className="shrink-0 font-medium">Понятно</button>
+            </div>
+          ) : null}
 
           {pipelineSlot}
 
@@ -226,9 +242,8 @@ export function TaskDrawer({
             </DrawerSection>
           ) : null}
 
-          {task.checklist && task.checklist.length > 0 ? (
-            <DrawerSection title="Чеклист" meta={`${checklistDone}/${task.checklist.length}`}>
-              <ul className="flex flex-col gap-0.5">
+          <DrawerSection title="Чеклист" meta={task.checklist?.length ? `${checklistDone}/${task.checklist.length}` : undefined}>
+              {task.checklist?.length ? <ul className="flex flex-col gap-0.5">
                 {task.checklist.map((item) => (
                   <li key={item.id}>
                     <div className="flex items-center gap-2.5 rounded-lg px-1.5 py-2 transition-colors hover:bg-elevated/60 md:py-1.5">
@@ -248,9 +263,27 @@ export function TaskDrawer({
                     </div>
                   </li>
                 ))}
-              </ul>
+              </ul> : <p className="text-[0.75rem] text-subtle">Пунктов пока нет</p>}
+              <form
+                onSubmit={(event) => {
+                  event.preventDefault()
+                  const title = checklistDraft.trim()
+                  if (!title) return
+                  onAddChecklistItem(task.id, title)
+                  setChecklistDraft("")
+                }}
+                className="flex items-center gap-2"
+              >
+                <input
+                  value={checklistDraft}
+                  onChange={(event) => setChecklistDraft(event.target.value)}
+                  placeholder="Добавить пункт"
+                  aria-label="Новый пункт чеклиста"
+                  className="h-8 min-w-0 flex-1 rounded-lg border border-border bg-elevated px-2.5 text-[0.8125rem] text-foreground outline-none placeholder:text-subtle focus:border-ring focus:ring-3 focus:ring-ring/30"
+                />
+                <button type="submit" className="h-8 rounded-lg bg-elevated px-2.5 text-xs text-muted-foreground transition-colors hover:text-foreground">Добавить</button>
+              </form>
             </DrawerSection>
-          ) : null}
 
           {/* Small preview of future Memory integration — intentionally minimal. */}
           {task.links && task.links.length > 0 ? (
