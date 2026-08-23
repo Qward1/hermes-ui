@@ -4,6 +4,7 @@ import { useState } from "react"
 import Link from "next/link"
 import { ArrowLeft, Power } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { PageContainer } from "@/components/ui/section"
 import { cn } from "@/lib/utils"
 import { AgentStatusTag, Chip } from "@/components/agents/agent-primitives"
 import { AgentForm } from "@/components/agents/agent-form"
@@ -86,31 +87,31 @@ export function AgentDetailPage({ agentId }: { agentId: string }) {
 
   if (!agent) {
     return (
-      <div className="mx-auto flex w-full max-w-[1180px] flex-col items-start gap-3 px-4 py-10 md:px-8">
-        <p className="text-[0.875rem] font-medium">Агент не найден</p>
+      <PageContainer width="narrow" className="items-start gap-3">
+        <p className="px-3 text-[0.875rem] font-medium">Агент не найден</p>
         <Link
           href="/agents"
-          className="flex items-center gap-1.5 text-[0.8125rem] text-muted-foreground transition-colors hover:text-foreground"
+          className="flex items-center gap-1.5 px-3 text-[0.8125rem] text-muted-foreground transition-colors hover:text-foreground"
         >
           <ArrowLeft className="size-3.5" />
           Все агенты
         </Link>
-      </div>
+      </PageContainer>
     )
   }
 
   return (
     <>
-      <div className="mx-auto flex w-full max-w-[1180px] flex-col gap-6 px-4 py-6 md:px-8 md:py-8">
+      <PageContainer width="narrow">
         <Link
           href="/agents"
-          className="flex w-fit items-center gap-1.5 text-[0.75rem] text-subtle transition-colors hover:text-foreground"
+          className="flex w-fit items-center gap-1.5 px-3 text-[0.75rem] text-subtle transition-colors hover:text-foreground"
         >
           <ArrowLeft className="size-3.5" />
           Агенты
         </Link>
 
-        <header className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+        <header className="flex flex-col gap-4 px-3 lg:flex-row lg:items-start lg:justify-between">
           <div className="flex min-w-0 flex-col gap-2">
             <h1 className="text-[1.375rem] font-semibold tracking-tight">{agent.name}</h1>
             <p className="max-w-[560px] text-[0.8125rem] leading-relaxed text-muted-foreground">{agent.purpose}</p>
@@ -127,7 +128,7 @@ export function AgentDetailPage({ agentId }: { agentId: string }) {
           </div>
         </header>
 
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_260px] lg:gap-8">
+        <div className="grid gap-6 px-3 lg:grid-cols-[minmax(0,1fr)_260px] lg:gap-8">
           <div className="flex min-w-0 flex-col gap-7">
             <Section title="Роль">
               <p className="max-w-[640px] text-[0.8125rem] leading-relaxed text-muted-foreground">{agent.role}</p>
@@ -236,7 +237,7 @@ export function AgentDetailPage({ agentId }: { agentId: string }) {
             )}
           </aside>
         </div>
-      </div>
+      </PageContainer>
 
       <AgentForm
         open={editOpen}

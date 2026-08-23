@@ -2,6 +2,7 @@
 
 import { useMemo, useRef, useState } from "react"
 import { Button } from "@/components/ui/button"
+import { PageContainer, PageHeader } from "@/components/ui/section"
 import { cn } from "@/lib/utils"
 import { SourceRow } from "@/components/memory/source-primitives"
 import { SourceDrawer } from "@/components/memory/source-drawer"
@@ -70,11 +71,8 @@ export function SourcesView({ onViewChange }: { onViewChange: (view: MemoryView)
 
   return (
     <>
-      <div className="mx-auto flex w-full max-w-[1180px] flex-col gap-5 px-4 py-6 md:px-8 md:py-8">
-        <header className="flex flex-col gap-1">
-          <h1 className="text-[1.375rem] font-semibold tracking-tight">Память</h1>
-          <p className="text-[0.8125rem] text-muted-foreground">{sourcesSummary(sources)}</p>
-        </header>
+      <PageContainer width="narrow">
+        <PageHeader title="Память" meta={sourcesSummary(sources)} />
 
         <ViewTabs active="sources" onChange={onViewChange} />
 
@@ -137,7 +135,7 @@ export function SourcesView({ onViewChange }: { onViewChange: (view: MemoryView)
             решения, факты и договорённости.
           </p>
         </section>
-      </div>
+      </PageContainer>
 
       <SourceDrawer
         source={selected}

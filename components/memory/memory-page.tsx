@@ -4,6 +4,7 @@ import { useMemo, useState } from "react"
 import { Plus, Search, SlidersHorizontal, Sparkles, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { SelectField } from "@/components/ui/select"
+import { PageAction, PageContainer, PageHeader } from "@/components/ui/section"
 import { cn } from "@/lib/utils"
 import { MemoryRow } from "@/components/memory/memory-primitives"
 import { MemoryDrawer } from "@/components/memory/memory-drawer"
@@ -252,25 +253,17 @@ export function MemoryPage() {
 
   return (
     <>
-      <div className="mx-auto flex w-full max-w-[1180px] flex-col gap-5 px-4 py-6 md:px-8 md:py-8">
-        <header className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-          <div className="flex flex-col gap-1">
-            <h1 className="text-[1.375rem] font-semibold tracking-tight">Память</h1>
-            <p className="text-[0.8125rem] text-muted-foreground">
-              {recordsLabel(items.length)} · {projectsLabel(projectOptions.length)}
-            </p>
-          </div>
-          <div className="flex gap-2">
-            <Button variant="outline" size="sm" onClick={() => setAskOpen(true)}>
-              <Sparkles />
-              Спросить память
-            </Button>
-            <Button variant="ghost" size="sm" onClick={() => setCreateOpen(true)}>
-              <Plus />
-              Запись
-            </Button>
-          </div>
-        </header>
+      <PageContainer width="narrow">
+        <PageHeader
+          title="Память"
+          meta={`${recordsLabel(items.length)} · ${projectsLabel(projectOptions.length)}`}
+          actions={
+            <>
+              <PageAction icon={<Sparkles />} label="Спросить память" onClick={() => setAskOpen(true)} />
+              <PageAction icon={<Plus />} label="Запись" onClick={() => setCreateOpen(true)} />
+            </>
+          }
+        />
 
         <ViewTabs active="records" onChange={setView} />
 
@@ -357,7 +350,7 @@ export function MemoryPage() {
             </Button>
           </div>
         )}
-      </div>
+      </PageContainer>
 
       {filtersOpen ? (
         <div className="fixed inset-0 z-50 flex items-end md:hidden">

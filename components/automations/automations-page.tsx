@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react"
 import { Plus } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { PageAction, PageContainer, PageHeader } from "@/components/ui/section"
 import { cn } from "@/lib/utils"
 import { AutomationRow } from "@/components/automations/automation-primitives"
 import { AutomationDrawer } from "@/components/automations/automation-drawer"
@@ -57,7 +58,7 @@ export function AutomationsPage() {
         />
 
         <div
-          className="-mx-3 flex gap-1 overflow-x-auto border-b border-border px-6 [scrollbar-width:none] md:mx-0 md:px-3"
+          className="flex gap-1 overflow-x-auto border-b border-border px-3 [scrollbar-width:none]"
           role="tablist"
           aria-label="Тип автоматизации"
         >

@@ -3,6 +3,7 @@
 import { useState } from "react"
 import { AlertTriangle, Check } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { PageContainer, PageHeader } from "@/components/ui/section"
 import {
   ComponentRow,
   ResourceBar,
@@ -80,17 +81,19 @@ export function SystemPage() {
 
   return (
     <>
-      <div className="mx-auto flex w-full max-w-[1180px] flex-col gap-7 px-4 py-6 md:px-8 md:py-8">
-        <header className="flex flex-col gap-1">
-          <h1 className="text-[1.375rem] font-semibold tracking-tight">Система</h1>
-          <p className="flex items-center gap-2 text-[0.8125rem] text-muted-foreground">
-            <span
-              className={cn("size-1.5 rounded-full", summary.healthy ? "bg-success" : "bg-warning")}
-              aria-hidden
-            />
-            {summary.text}
-          </p>
-        </header>
+      <PageContainer width="narrow">
+        <PageHeader
+          title="Система"
+          meta={
+            <span className="flex items-center gap-2">
+              <span
+                className={cn("size-1.5 rounded-full", summary.healthy ? "bg-success" : "bg-warning")}
+                aria-hidden
+              />
+              {summary.text}
+            </span>
+          }
+        />
 
         <SystemSection title="Компоненты">
           <ul className="flex flex-col divide-y divide-border/60">
@@ -200,7 +203,7 @@ export function SystemPage() {
             </ul>
           </SystemSection>
         </div>
-      </div>
+      </PageContainer>
 
       <SystemDrawer component={selected} onClose={() => setSelectedId(null)} />
     </>

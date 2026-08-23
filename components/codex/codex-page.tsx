@@ -5,6 +5,7 @@ import Link from "next/link"
 import { ArrowRight, Clock3, Play, Square, Terminal, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { SelectField } from "@/components/ui/select"
+import { PageContainer, PageHeader } from "@/components/ui/section"
 import { cn } from "@/lib/utils"
 import { codexJobs, codexStatusLabel, type CodexJob, type CodexJobStatus } from "@/lib/codex-data"
 
@@ -104,20 +105,26 @@ export function CodexPage() {
   }), [filter])
 
   return <>
-    <div className="mx-auto flex w-full max-w-[1260px] flex-col gap-7 px-4 py-6 md:px-8 md:py-8">
-      <header className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-        <div className="flex flex-col gap-1"><h1 className="text-[1.375rem] font-semibold tracking-tight">Codex</h1><p className="text-[0.8125rem] text-muted-foreground">{runningStatus === "running" ? "1 выполняется" : "Нет активных"} · 1 в очереди</p></div>
-        <Button size="sm" onClick={() => setStartOpen(true)}><Play />Запустить Codex</Button>
-      </header>
-      <div className="flex gap-1 border-b border-border" role="tablist" aria-label="Фильтр задач">
+    <PageContainer>
+      <PageHeader
+        title="Codex"
+        meta={`${runningStatus === "running" ? "1 выполняется" : "Нет активных"} · 1 в очереди`}
+        actions={
+          <Button size="sm" onClick={() => setStartOpen(true)}>
+            <Play />
+            Запустить Codex
+          </Button>
+        }
+      />
+      <div className="flex gap-1 border-b border-border px-3" role="tablist" aria-label="Фильтр задач">
         {filters.map((item) => <button key={item.id} role="tab" aria-selected={filter === item.id} onClick={() => setFilter(item.id)} className={cn("border-b-2 px-3 py-2 text-[0.75rem] transition-colors", filter === item.id ? "border-brand text-foreground" : "border-transparent text-muted-foreground hover:text-foreground")}>{item.label}</button>)}
       </div>
-      {filter !== "completed" ? <div className="flex flex-col gap-7">
+      {filter !== "completed" ? <div className="flex flex-col gap-7 px-3">
         <section className="flex flex-col gap-3"><h2 className="text-[0.8125rem] font-medium">Сейчас</h2>{runningStatus === "running" ? <ActiveJob job={running} onStop={() => setStopOpen(true)} /> : <div className="rounded-xl bg-surface/60 p-5"><p className="text-[0.875rem] font-medium">Codex свободен</p><p className="mt-1 text-[0.75rem] text-muted-foreground">Нет активных задач.</p></div>}</section>
         <section className="flex flex-col gap-3"><h2 className="text-[0.8125rem] font-medium">В очереди</h2><QueuedJob job={queued} /></section>
       </div> : null}
-      {filter !== "working" ? <section className="flex flex-col gap-2"><div className="flex items-baseline justify-between"><h2 className="text-[0.8125rem] font-medium">Недавние</h2><span className="text-[0.6875rem] text-subtle tabular-nums">{recent.length}</span></div>{recent.length ? <ul className="flex flex-col divide-y divide-border">{recent.map((job) => <RecentRow key={job.id} job={job} />)}</ul> : <p className="rounded-xl bg-surface/60 px-4 py-8 text-center text-[0.75rem] text-subtle">Нет задач в этом фильтре</p>}</section> : null}
-    </div>
+      {filter !== "working" ? <section className="flex flex-col gap-2 px-3"><div className="flex items-baseline justify-between"><h2 className="text-[0.8125rem] font-medium">Недавние</h2><span className="text-[0.6875rem] text-subtle tabular-nums">{recent.length}</span></div>{recent.length ? <ul className="flex flex-col divide-y divide-border">{recent.map((job) => <RecentRow key={job.id} job={job} />)}</ul> : <p className="rounded-xl bg-surface/60 px-4 py-8 text-center text-[0.75rem] text-subtle">Нет задач в этом фильтре</p>}</section> : null}
+    </PageContainer>
     <StopDialog open={stopOpen} onClose={() => setStopOpen(false)} onConfirm={() => { setRunningStatus("stopped"); setStopOpen(false) }} />
     <StartDialog open={startOpen} queueFull={runningStatus === "running"} onClose={() => setStartOpen(false)} />
   </>

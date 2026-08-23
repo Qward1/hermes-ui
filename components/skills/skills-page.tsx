@@ -3,8 +3,8 @@
 import { useMemo, useState } from "react"
 import { useRouter } from "next/navigation"
 import { Plus, Search } from "lucide-react"
-import { Button } from "@/components/ui/button"
 import { SelectField } from "@/components/ui/select"
+import { PageAction, PageContainer, PageHeader } from "@/components/ui/section"
 import { cn } from "@/lib/utils"
 import { agentNameById, skillFilters, workflowFilters, type Skill, type SkillFilter, type Workflow, type WorkflowFilter } from "@/lib/skills-data"
 import { projects } from "@/lib/projects-data"
@@ -179,28 +179,33 @@ export function SkillsPage() {
   }
 
   return (
-    <PageContainer width="narrow">
-      <PageHeader
-        title="Навыки"
-        meta={`${skills.length} доступно · ${hermesCount} создано Hermes`}
-        actions={<PageAction icon={<Plus />} label={createLabel} onClick={startCreate} />}
-      />
+    <>
+      <PageContainer width="narrow">
+        <PageHeader
+          title="Навыки"
+          meta={`${skills.length} доступно · ${hermesCount} создано Hermes`}
+          actions={<PageAction icon={<Plus />} label={createLabel} onClick={startCreate} />}
+        />
 
-      <div className="flex flex-col gap-3 px-3">
-        <ViewSwitcher view={view} onChange={setView} />
+        <div className="flex flex-col gap-3 px-3">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+            <ViewSwitcher view={view} onChange={setView} />
 
-        <div className="flex flex-col gap-2">
-          <div className="relative">
-            <Search className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-subtle" />
-            <input
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder={
-                view === "skills" ? "Поиск по названию, агенту или инструменту" : "Поиск по названию или шагу"
-              }
-              aria-label="Поиск"
-              className="h-9 w-full rounded-lg border border-input bg-surface pr-2.5 pl-8 text-[0.8125rem] text-foreground transition-colors outline-none placeholder:text-subtle focus-visible:ring-2 focus-visible:ring-ring/60"
-            />
+            <label className="relative flex min-w-0 flex-1 items-center">
+              <Search
+                className="pointer-events-none absolute left-2.5 size-3.5 text-subtle"
+                aria-hidden
+              />
+              <span className="sr-only">Поиск</span>
+              <input
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                placeholder={
+                  view === "skills" ? "Поиск по названию, агенту или инструменту" : "Поиск по названию или шагу"
+                }
+                className="h-9 w-full rounded-lg border border-input bg-surface pr-2.5 pl-8 text-[0.8125rem] text-foreground transition-colors outline-none placeholder:text-subtle focus-visible:ring-2 focus-visible:ring-ring/60"
+              />
+            </label>
           </div>
 
           {view === "skills" ? (
@@ -233,59 +238,59 @@ export function SkillsPage() {
             </div>
           )}
         </div>
-      </header>
 
-      {view === "skills" ? (
-        <div className="flex flex-col gap-4">
-          {proposals.length && !query.trim() ? (
-            <div className="flex flex-col gap-2">
-              {proposals.map((proposal) => (
-                <SkillProposalCard
-                  key={proposal.id}
-                  proposal={proposal}
-                  onAccept={() => {
-                    const created = acceptProposal(proposal.id)
-                    if (created) setOpenSkillId(created.id)
-                  }}
-                  onDismiss={() => dismissProposal(proposal.id)}
-                />
-              ))}
-            </div>
-          ) : null}
+        {view === "skills" ? (
+          <div className="flex flex-col gap-4">
+            {proposals.length && !query.trim() ? (
+              <div className="flex flex-col gap-2 px-3">
+                {proposals.map((proposal) => (
+                  <SkillProposalCard
+                    key={proposal.id}
+                    proposal={proposal}
+                    onAccept={() => {
+                      const created = acceptProposal(proposal.id)
+                      if (created) setOpenSkillId(created.id)
+                    }}
+                    onDismiss={() => dismissProposal(proposal.id)}
+                  />
+                ))}
+              </div>
+            ) : null}
 
-          {filteredSkills.length ? (
-            <ul className="-mx-2.5 flex flex-col divide-y divide-border/50">
-              {filteredSkills.map((skill) => (
-                <SkillRow key={skill.id} skill={skill} onOpen={() => setOpenSkillId(skill.id)} />
-              ))}
-            </ul>
-          ) : (
-            <EmptyState
-              title="Навыки не найдены"
-              hint="Измените фильтр или поисковый запрос. Можно также создать новый навык."
-            />
-          )}
-        </div>
-      ) : (
-        <div className="flex flex-col gap-4">
-          {filteredWorkflows.length ? (
-            <ul className="-mx-2.5 flex flex-col divide-y divide-border/50">
-              {filteredWorkflows.map((workflow) => (
-                <WorkflowRow
-                  key={workflow.id}
-                  workflow={workflow}
-                  onOpen={() => setOpenWorkflowId(workflow.id)}
-                />
-              ))}
-            </ul>
-          ) : (
-            <EmptyState
-              title="Workflows не найдены"
-              hint="Workflow — это последовательность шагов, которую можно запускать повторно."
-            />
-          )}
-        </div>
-      )}
+            {filteredSkills.length ? (
+              <ul className="-mx-1 flex flex-col divide-y divide-border/50">
+                {filteredSkills.map((skill) => (
+                  <SkillRow key={skill.id} skill={skill} onOpen={() => setOpenSkillId(skill.id)} />
+                ))}
+              </ul>
+            ) : (
+              <EmptyState
+                title="Навыки не найдены"
+                hint="Измените фильтр или поисковый запрос. Можно также создать новый навык."
+              />
+            )}
+          </div>
+        ) : (
+          <div className="flex flex-col gap-4">
+            {filteredWorkflows.length ? (
+              <ul className="-mx-1 flex flex-col divide-y divide-border/50">
+                {filteredWorkflows.map((workflow) => (
+                  <WorkflowRow
+                    key={workflow.id}
+                    workflow={workflow}
+                    onOpen={() => setOpenWorkflowId(workflow.id)}
+                  />
+                ))}
+              </ul>
+            ) : (
+              <EmptyState
+                title="Workflows не найдены"
+                hint="Workflow — это последовательность шагов, которую можно запускать повторно."
+              />
+            )}
+          </div>
+        )}
+      </PageContainer>
 
       <SkillDrawer
         skill={openSkill}
@@ -375,6 +380,6 @@ export function SkillsPage() {
         onLaunch={(input) => runWorkflow({ workflowId: runningWorkflow!.id, ...input })}
         onOpenPipeline={() => router.push("/tasks/pipeline")}
       />
-    </div>
+    </>
   )
 }
