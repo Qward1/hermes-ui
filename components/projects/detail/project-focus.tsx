@@ -4,7 +4,7 @@ import type { ProjectDetail } from "@/lib/projects-data"
 export function ProjectFocus({ project }: { project: ProjectDetail }) {
   return (
     <Section title="Текущий фокус">
-      <Panel className="px-3.5 py-3.5">
+      <Panel className="px-4 py-4">
         <p className="text-[0.8125rem] leading-relaxed text-foreground">{project.focusSummary}</p>
 
         {project.focusDirections.length > 0 ? (

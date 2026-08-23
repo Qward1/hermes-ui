@@ -9,7 +9,7 @@ export function RemindersList() {
         {todayReminders.map((reminder) => (
           <li
             key={reminder.id}
-            className="flex items-baseline gap-3 rounded-lg px-3 py-2 transition-colors hover:bg-surface/80"
+            className="flex items-baseline gap-3 rounded-lg px-4 py-2 transition-colors hover:bg-surface/80"
           >
             <span
               className={cn(

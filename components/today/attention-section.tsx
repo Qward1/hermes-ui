@@ -12,7 +12,7 @@ export function AttentionSection() {
             <li key={item.id}>
               <button
                 type="button"
-                className="group flex w-full items-start gap-3 px-3 py-2.5 text-left transition-colors hover:bg-elevated/70 sm:items-center"
+                className="group flex w-full items-start gap-3 px-4 py-2.5 text-left transition-colors outline-none hover:bg-elevated/70 focus-visible:ring-2 focus-visible:ring-ring/60 focus-visible:ring-inset sm:items-center"
               >
                 <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                   <span className="text-sm leading-snug font-medium text-foreground">{item.action}</span>

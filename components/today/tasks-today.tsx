@@ -34,7 +34,7 @@ export function TasksToday() {
           const time = task.due?.label.includes(", ") ? task.due.label.split(", ")[1] : task.due?.label
           return (
             <li key={task.id}>
-              <div className="flex items-center gap-3 rounded-lg px-3 py-2 transition-colors hover:bg-surface/80">
+              <div className="flex items-center gap-3 rounded-lg px-4 py-2 transition-colors hover:bg-surface/80">
                 <button
                   type="button"
                   role="checkbox"

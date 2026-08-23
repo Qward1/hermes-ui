@@ -72,7 +72,7 @@ export function ProjectListItem({ project }: { project: ProjectSummary }) {
       <Link
         href={`/projects/${project.slug}`}
         className={cn(
-          "group flex flex-col gap-2 rounded-xl px-3.5 py-3 transition-colors outline-none",
+          "group flex flex-col gap-2 rounded-xl px-4 py-3 transition-colors outline-none",
           "hover:bg-elevated/70 focus-visible:ring-2 focus-visible:ring-ring/60",
           paused && "opacity-75 hover:opacity-100",
         )}
