@@ -179,22 +179,14 @@ export function SkillsPage() {
   }
 
   return (
-    <div className="flex flex-col gap-4 px-4 py-4 sm:px-6 md:gap-5 md:py-6">
-      <header className="flex flex-col gap-3">
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div className="min-w-0">
-            <h1 className="text-[1.0625rem] font-semibold text-foreground">Навыки</h1>
-            <p className="mt-0.5 text-[0.75rem] text-muted-foreground">
-              {skills.length} доступно · {hermesCount} создано Hermes
-            </p>
-          </div>
+    <PageContainer width="narrow">
+      <PageHeader
+        title="Навыки"
+        meta={`${skills.length} доступно · ${hermesCount} создано Hermes`}
+        actions={<PageAction icon={<Plus />} label={createLabel} onClick={startCreate} />}
+      />
 
-          <Button size="sm" onClick={startCreate} className="min-w-24 px-3">
-            <Plus className="size-3.5" />
-            {createLabel}
-          </Button>
-        </div>
-
+      <div className="flex flex-col gap-3 px-3">
         <ViewSwitcher view={view} onChange={setView} />
 
         <div className="flex flex-col gap-2">
