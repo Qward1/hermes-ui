@@ -4,6 +4,7 @@ import { useMemo, useState } from "react"
 import { useRouter } from "next/navigation"
 import { Plus, Search } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { SelectField } from "@/components/ui/select"
 import { cn } from "@/lib/utils"
 import { agentNameById, skillFilters, workflowFilters, type Skill, type SkillFilter, type Workflow, type WorkflowFilter } from "@/lib/skills-data"
 import { projects } from "@/lib/projects-data"
@@ -226,19 +227,16 @@ export function SkillsPage() {
                 onChange={setWorkflowFilter}
               />
               {workflowFilter === "project" ? (
-                <select
-                  value={projectScope}
-                  onChange={(event) => setProjectScope(event.target.value)}
+                <SelectField
                   aria-label="Проект"
-                  className="h-9 w-full rounded-lg border border-input bg-surface px-2.5 text-[0.8125rem] text-foreground transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/60 sm:max-w-xs"
-                >
-                  <option value="all">Все проекты</option>
-                  {projects.map((project) => (
-                    <option key={project.slug} value={project.slug}>
-                      {project.name}
-                    </option>
-                  ))}
-                </select>
+                  value={projectScope}
+                  onValueChange={setProjectScope}
+                  className="sm:max-w-xs"
+                  options={[
+                    { value: "all", label: "Все проекты" },
+                    ...projects.map((project) => ({ value: project.slug, label: project.name })),
+                  ]}
+                />
               ) : null}
             </div>
           )}

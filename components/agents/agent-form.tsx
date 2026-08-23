@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react"
 import { X } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { SelectField } from "@/components/ui/select"
 import { cn } from "@/lib/utils"
 import {
   availableModels,
@@ -159,34 +160,30 @@ export function AgentForm({
 
           <div className="grid gap-4 sm:grid-cols-2">
             <Field label="Модель">
-              <select
+              <SelectField
+                aria-label="Модель"
                 value={draft.model}
-                onChange={(event) => patch({ model: event.target.value as AgentModel })}
-                className={inputClass}
-              >
-                {availableModels.map((model) => (
-                  <option key={model} value={model}>
-                    {model}
-                  </option>
-                ))}
-              </select>
+                onValueChange={(value) => patch({ model: value as AgentModel })}
+                options={availableModels.map((model) => ({ value: model, label: model }))}
+              />
             </Field>
 
             <Field label="Статус">
-              <select
+              <SelectField
+                aria-label="Статус"
                 value={draft.status === "disabled" ? "disabled" : "active"}
-                onChange={(event) =>
+                onValueChange={(value) =>
                   patch({
-                    status: event.target.value === "disabled" ? "disabled" : draft.current ? "working" : "idle",
-                    current: event.target.value === "disabled" ? undefined : draft.current,
+                    status: value === "disabled" ? "disabled" : draft.current ? "working" : "idle",
+                    current: value === "disabled" ? undefined : draft.current,
                   })
                 }
                 disabled={draft.locked}
-                className={cn(inputClass, draft.locked && "opacity-60")}
-              >
-                <option value="active">Активен</option>
-                <option value="disabled">Отключён</option>
-              </select>
+                options={[
+                  { value: "active", label: "Активен" },
+                  { value: "disabled", label: "Отключён" },
+                ]}
+              />
             </Field>
           </div>
 

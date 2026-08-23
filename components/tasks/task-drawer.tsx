@@ -5,6 +5,7 @@ import Link from "next/link"
 import { X, Sparkles, Terminal, ChevronRight, FileText, Lightbulb, StickyNote } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { PriorityTag } from "@/components/ui/meta"
+import { SelectField } from "@/components/ui/select"
 import { TaskCheck, TaskStatusTag, ExecutorLabel, DueDate } from "@/components/tasks/task-primitives"
 import { taskStatuses, executors, type Task, type TaskStatus } from "@/lib/tasks-data"
 
@@ -185,33 +186,25 @@ export function TaskDrawer({
           {/* Properties. Status and executor are locally editable. */}
           <div className="grid grid-cols-2 gap-x-4 gap-y-4">
             <Field label="Статус">
-              <select
+              <SelectField
                 aria-label="Статус"
+                size="sm"
                 value={task.status}
-                onChange={(event) => onChangeStatus(task.id, event.target.value as TaskStatus)}
-                className="h-8 w-full rounded-lg bg-elevated px-2 text-[0.8125rem] text-foreground transition-colors outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring/60"
-              >
-                {taskStatuses.map((status) => (
-                  <option key={status.id} value={status.id}>
-                    {status.label}
-                  </option>
-                ))}
-              </select>
+                onValueChange={(value) => onChangeStatus(task.id, value as TaskStatus)}
+                options={taskStatuses.map((status) => ({ value: status.id, label: status.label }))}
+                className="border-transparent bg-elevated text-[0.8125rem] hover:border-transparent hover:bg-accent"
+              />
             </Field>
 
             <Field label="Исполнитель">
-              <select
+              <SelectField
                 aria-label="Исполнитель"
+                size="sm"
                 value={task.executorId}
-                onChange={(event) => onChangeExecutor(task.id, event.target.value)}
-                className="h-8 w-full rounded-lg bg-elevated px-2 text-[0.8125rem] text-foreground transition-colors outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring/60"
-              >
-                {executors.map((executor) => (
-                  <option key={executor.id} value={executor.id}>
-                    {executor.name}
-                  </option>
-                ))}
-              </select>
+                onValueChange={(value) => onChangeExecutor(task.id, value)}
+                options={executors.map((executor) => ({ value: executor.id, label: executor.name }))}
+                className="border-transparent bg-elevated text-[0.8125rem] hover:border-transparent hover:bg-accent"
+              />
             </Field>
 
             <Field label="Приоритет">

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react"
 import Link from "next/link"
 import { ChevronRight, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { SelectField } from "@/components/ui/select"
 import { cn } from "@/lib/utils"
 import { MemoryTypeTag, StatusLabel, memorySourceIcon } from "@/components/memory/memory-primitives"
 import { memorySourceLabel, memoryTypeFilters, type MemoryItem, type MemoryType } from "@/lib/memory-data"
@@ -121,38 +122,30 @@ function EditForm({
       </label>
 
       <div className="grid grid-cols-2 gap-3">
-        <label className="flex flex-col gap-1.5 text-[0.6875rem] text-subtle">
+        <div className="flex flex-col gap-1.5 text-[0.6875rem] text-subtle">
           Тип
-          <select
+          <SelectField
+            aria-label="Тип записи"
             value={type}
-            onChange={(event) => setType(event.target.value as MemoryType)}
-            className="h-9 rounded-lg border border-input bg-elevated px-2 text-[0.8125rem] text-foreground"
-          >
-            {memoryTypeFilters
+            onValueChange={(value) => setType(value as MemoryType)}
+            options={memoryTypeFilters
               .filter((option) => option.id !== "all")
-              .map((option) => (
-                <option key={option.id} value={option.id}>
-                  {option.label}
-                </option>
-              ))}
-          </select>
-        </label>
+              .map((option) => ({ value: option.id, label: option.label }))}
+          />
+        </div>
 
-        <label className="flex flex-col gap-1.5 text-[0.6875rem] text-subtle">
+        <div className="flex flex-col gap-1.5 text-[0.6875rem] text-subtle">
           Проект
-          <select
-            value={projectSlug}
-            onChange={(event) => setProjectSlug(event.target.value)}
-            className="h-9 rounded-lg border border-input bg-elevated px-2 text-[0.8125rem] text-foreground"
-          >
-            <option value="">Без проекта</option>
-            {projects.map((project) => (
-              <option key={project.slug} value={project.slug}>
-                {project.name}
-              </option>
-            ))}
-          </select>
-        </label>
+          <SelectField
+            aria-label="Проект"
+            value={projectSlug || "none"}
+            onValueChange={(value) => setProjectSlug(value === "none" ? "" : value)}
+            options={[
+              { value: "none", label: "Без проекта" },
+              ...projects.map((project) => ({ value: project.slug, label: project.name })),
+            ]}
+          />
+        </div>
       </div>
 
       <div className="flex justify-end gap-2">

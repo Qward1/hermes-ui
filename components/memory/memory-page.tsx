@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react"
 import { Plus, Search, SlidersHorizontal, Sparkles, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { SelectField } from "@/components/ui/select"
 import { cn } from "@/lib/utils"
 import { MemoryRow } from "@/components/memory/memory-primitives"
 import { MemoryDrawer } from "@/components/memory/memory-drawer"
@@ -78,38 +79,30 @@ function CreateDialog({ open, onClose, onCreate }: { open: boolean; onClose: () 
           }}
         >
           <div className="grid grid-cols-2 gap-3">
-            <label className="flex flex-col gap-1.5 text-[0.6875rem] text-subtle">
+            <div className="flex flex-col gap-1.5 text-[0.6875rem] text-subtle">
               Тип
-              <select
+              <SelectField
+                aria-label="Тип записи"
                 value={type}
-                onChange={(event) => setType(event.target.value as MemoryType)}
-                className="h-9 rounded-lg border border-input bg-surface px-2 text-[0.8125rem] text-foreground"
-              >
-                {memoryTypeFilters
+                onValueChange={(value) => setType(value as MemoryType)}
+                options={memoryTypeFilters
                   .filter((option) => option.id !== "all")
-                  .map((option) => (
-                    <option key={option.id} value={option.id}>
-                      {option.label}
-                    </option>
-                  ))}
-              </select>
-            </label>
+                  .map((option) => ({ value: option.id, label: option.label }))}
+              />
+            </div>
 
-            <label className="flex flex-col gap-1.5 text-[0.6875rem] text-subtle">
+            <div className="flex flex-col gap-1.5 text-[0.6875rem] text-subtle">
               Проект
-              <select
-                value={projectSlug}
-                onChange={(event) => setProjectSlug(event.target.value)}
-                className="h-9 rounded-lg border border-input bg-surface px-2 text-[0.8125rem] text-foreground"
-              >
-                <option value="">Без проекта</option>
-                {projects.map((project) => (
-                  <option key={project.slug} value={project.slug}>
-                    {project.name}
-                  </option>
-                ))}
-              </select>
-            </label>
+              <SelectField
+                aria-label="Проект"
+                value={projectSlug || "none"}
+                onValueChange={(value) => setProjectSlug(value === "none" ? "" : value)}
+                options={[
+                  { value: "none", label: "Без проекта" },
+                  ...projects.map((project) => ({ value: project.slug, label: project.name })),
+                ]}
+              />
+            </div>
           </div>
 
           <label className="flex flex-col gap-1.5 text-[0.6875rem] text-subtle">
@@ -162,20 +155,16 @@ function FilterSelect({
   className?: string
 }) {
   return (
-    <label className={cn("flex min-w-0 flex-col gap-1 text-[0.6875rem] text-subtle sm:flex-row sm:items-center sm:gap-2", className)}>
+    <div className={cn("flex min-w-0 flex-col gap-1 text-[0.6875rem] text-subtle sm:flex-row sm:items-center sm:gap-2", className)}>
       <span className="shrink-0">{label}</span>
-      <select
+      <SelectField
+        aria-label={label}
         value={value}
-        onChange={(event) => onChange(event.target.value)}
-        className="h-9 min-w-0 rounded-lg border border-input bg-surface px-2 text-[0.75rem] text-foreground transition-colors hover:bg-elevated sm:h-8"
-      >
-        {options.map((option) => (
-          <option key={option.value} value={option.value}>
-            {option.label}
-          </option>
-        ))}
-      </select>
-    </label>
+        onValueChange={onChange}
+        options={options}
+        className="min-w-0 sm:h-8"
+      />
+    </div>
   )
 }
 

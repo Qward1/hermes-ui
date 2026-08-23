@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react"
 import { X } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { SelectField } from "@/components/ui/select"
 import type { Agent } from "@/lib/agents-data"
 import { projects } from "@/lib/projects-data"
 
@@ -85,20 +86,15 @@ export function GiveTask({
             />
           </label>
 
-          <label className="flex flex-col gap-1.5 text-[0.6875rem] text-subtle">
+          <div className="flex flex-col gap-1.5 text-[0.6875rem] text-subtle">
             Проект
-            <select
+            <SelectField
+              aria-label="Проект"
               value={projectSlug}
-              onChange={(event) => setProjectSlug(event.target.value)}
-              className="h-9 rounded-lg border border-input bg-surface px-2.5 text-[0.8125rem] text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
-            >
-              {scoped.map((project) => (
-                <option key={project.slug} value={project.slug}>
-                  {project.name}
-                </option>
-              ))}
-            </select>
-          </label>
+              onValueChange={setProjectSlug}
+              options={scoped.map((project) => ({ value: project.slug, label: project.name }))}
+            />
+          </div>
 
           <div className="flex items-center justify-end gap-2">
             <Button variant="ghost" size="sm" type="button" onClick={onClose}>

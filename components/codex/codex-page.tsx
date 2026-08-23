@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react"
 import Link from "next/link"
 import { ArrowRight, Clock3, Play, Square, Terminal, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { SelectField } from "@/components/ui/select"
 import { cn } from "@/lib/utils"
 import { codexJobs, codexStatusLabel, type CodexJob, type CodexJobStatus } from "@/lib/codex-data"
 
@@ -45,7 +46,9 @@ function StopDialog({ open, onClose, onConfirm }: { open: boolean; onClose: () =
 
 function StartDialog({ open, queueFull, onClose }: { open: boolean; queueFull: boolean; onClose: () => void }) {
   const [submitted, setSubmitted] = useState(false)
-  useEffect(() => { if (!open) setSubmitted(false) }, [open])
+  const [project, setProject] = useState("contact-center")
+  const [linkedTask, setLinkedTask] = useState("none")
+  useEffect(() => { if (!open) { setSubmitted(false); setProject("contact-center"); setLinkedTask("none") } }, [open])
   if (!open) return null
   return (
     <div className="fixed inset-0 z-50 grid place-items-center p-4">
@@ -53,10 +56,10 @@ function StartDialog({ open, queueFull, onClose }: { open: boolean; queueFull: b
       <section role="dialog" aria-modal="true" aria-labelledby="start-title" className="relative flex w-full max-w-lg flex-col gap-5 rounded-xl border border-border bg-elevated p-5 shadow-2xl">
         <div className="flex items-start justify-between gap-4"><div className="flex flex-col gap-1"><h2 id="start-title" className="text-[0.9375rem] font-semibold">{queueFull ? "Codex занят" : "Запустить Codex"}</h2><p className="text-[0.75rem] text-muted-foreground">{queueFull ? "1 задача выполняется · 1 ожидает" : "Новая локальная mock-задача"}</p></div><Button variant="ghost" size="icon-sm" onClick={onClose} aria-label="Закрыть"><X /></Button></div>
         {queueFull ? <p className="rounded-lg bg-surface p-4 text-[0.8125rem] leading-relaxed text-muted-foreground">Освободите очередь, чтобы добавить ещё одну задачу.</p> : submitted ? <p className="rounded-lg bg-brand-muted p-4 text-[0.8125rem] text-brand">Задача добавлена в очередь.</p> : <form className="flex flex-col gap-4" onSubmit={(event) => { event.preventDefault(); setSubmitted(true) }}>
-          <label className="flex flex-col gap-1.5 text-[0.75rem] text-muted-foreground">Проект<select className="h-9 rounded-lg border border-input bg-surface px-3 text-[0.8125rem] text-foreground"><option>Contact Center</option><option>LTV Hackathon</option><option>OCR Registry</option></select></label>
+          <div className="flex flex-col gap-1.5 text-[0.75rem] text-muted-foreground">Проект<SelectField aria-label="Проект" value={project} onValueChange={setProject} options={[{ value: "contact-center", label: "Contact Center" }, { value: "ltv-hackathon", label: "LTV Hackathon" }, { value: "ocr-registry", label: "OCR Registry" }]} /></div>
           <label className="flex flex-col gap-1.5 text-[0.75rem] text-muted-foreground">Репозиторий<input defaultValue="contact-center" className="h-9 rounded-lg border border-input bg-surface px-3 text-[0.8125rem] text-foreground" /></label>
           <label className="flex flex-col gap-1.5 text-[0.75rem] text-muted-foreground">Задача / инструкция<textarea required rows={4} placeholder="Что нужно сделать?" className="resize-none rounded-lg border border-input bg-surface px-3 py-2 text-[0.8125rem] leading-relaxed text-foreground placeholder:text-subtle" /></label>
-          <label className="flex flex-col gap-1.5 text-[0.75rem] text-muted-foreground">Связанная задача <span className="sr-only">необязательно</span><select className="h-9 rounded-lg border border-input bg-surface px-3 text-[0.8125rem] text-foreground"><option value="">Не выбрана</option><option>Исправить auth gateway</option></select></label>
+          <div className="flex flex-col gap-1.5 text-[0.75rem] text-muted-foreground">Связанная задача <span className="sr-only">необязательно</span><SelectField aria-label="Связанная задача" value={linkedTask} onValueChange={setLinkedTask} options={[{ value: "none", label: "Не выбрана" }, { value: "auth-gateway", label: "Исправить auth gateway" }]} /></div>
           <div className="flex justify-end gap-2"><Button type="button" variant="ghost" size="sm" onClick={onClose}>Отмена</Button><Button type="submit" size="sm"><Play />Запустить</Button></div>
         </form>}
       </section>
